@@ -1,4 +1,6 @@
 import { l } from "@/lib/localize";
+import { isgScholarship } from "./project-isg-scholarship";
+
 export const projects = [
   {
     slug: "globoexpats",
@@ -7,6 +9,7 @@ export const projects = [
     year: "2025 - present",
     url: "https://globoexpats.com/",
     source: "https://globoexpats.com/about",
+    sourceDate: "22.10.2026",
     color: "#e8eaf0",
     cover: "/images/projects/globoexpats-desktop.webp",
     mobile: "/images/projects/globoexpats-mobile.webp",
@@ -93,6 +96,7 @@ export const projects = [
     year: "Live project",
     url: "https://iphoneservicetz.com/",
     source: "https://iphoneservicetz.com/",
+    sourceDate: "22.10.2026",
     color: "#dce7e8",
     cover: "/images/projects/iphone-service-tz-desktop.webp",
     mobile: "/images/projects/iphone-service-tz-mobile.webp",
@@ -172,4 +176,5 @@ export const projects = [
     roleConfirmed: true,
     github: null as string | null,
   },
+  isgScholarship,
 ] as const;

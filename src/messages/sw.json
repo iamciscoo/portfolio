@@ -81,7 +81,7 @@
     "journey": "Safari inaendelea.",
     "journeyIntro": "Elimu, uzoefu wa vitendo, na kazi za bidhaa zinazounda namna ninavyojenga.",
     "projects": "Tovuti nilizofanyia kazi.",
-    "projectsIntro": "GloboExpats na timu yangu, iPhone Service TZ peke yangu. Huu ndio mchango wangu kwa kila moja.",
+    "projectsIntro": "Fahamu majukwaa na tovuti nilizofanyia kazi, matumizi yake na mchango wangu kwa kila mradi.",
     "studio": "Ulimwengu mdogo.\nUwezekano mkubwa.",
     "studioIntro": "Sekta sita. Utambulisho sita. Jaribu dhana za tovuti ninazoweza kurekebisha kwa biashara yako.",
     "services": "Unahitaji tovuti?\nKompyuta inakusumbua?",
@@ -110,6 +110,7 @@
   },
   "projects": {
     "business": "Tovuti ya biashara",
+    "education": "Jukwaa la elimu",
     "marketplace": "Soko la mtandaoni",
     "challenge": "Changamoto iliyohitaji suluhisho",
     "contribution": "Nilichofanyia kazi",
@@ -335,7 +336,7 @@
     },
     "projects": {
       "title": "Miradi ya Tovuti | Francis Mwambene",
-      "description": "Angalia mchango wangu katika timu ya GloboExpats na utengenezaji wa iPhone Service TZ nilioufanya mwenyewe, pamoja na maelezo na viungo vya tovuti."
+      "description": "Fahamu kazi yangu kwenye International Scholarship Gateway, GloboExpats na iPhone Service TZ, pamoja na maelezo ya miradi na viungo vya tovuti."
     },
     "studio": {
       "title": "Dhana za Muundo wa Tovuti | Cisco Studio",

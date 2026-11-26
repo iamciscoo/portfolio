@@ -1,0 +1,91 @@
+import { l } from "@/lib/localize";
+
+const url = "https://www.isgscholarship.org/";
+
+export const isgScholarship = {
+  slug: "isg-scholarship",
+  name: "International Scholarship Gateway",
+  category: "education",
+  year: "2026",
+  url,
+  source: url,
+  sourceDate: "27.11.2026",
+  color: "#e8eaf0",
+  cover: "/images/projects/isg-scholarship-desktop.webp",
+  mobile: "/images/projects/isg-scholarship-mobile.webp",
+  tagline: l(
+    "From exploring study options to tracking an application.",
+    "От выбора программы до отслеживания заявки.",
+    "Kuanzia kutafuta fursa za masomo hadi kufuatilia ombi.",
+    "De la recherche d’études au suivi d’une candidature.",
+    "De explorar opciones de estudio a seguir una solicitud.",
+  ),
+  intro: l(
+    "International Scholarship Gateway (ISG) is a study-abroad advisory platform that helps students explore programmes, book consultations and track their applications.",
+    "International Scholarship Gateway (ISG) — платформа для тех, кто планирует учиться за рубежом. Она помогает подобрать программы, записаться на консультацию и отслеживать заявки.",
+    "International Scholarship Gateway (ISG) ni jukwaa la ushauri kuhusu masomo nje ya nchi. Linawasaidia wanafunzi kutafuta programu, kupanga mashauriano na kufuatilia maombi yao.",
+    "International Scholarship Gateway (ISG) est une plateforme de conseil pour les études à l’étranger. Elle aide les étudiants à explorer les programmes, à prendre rendez-vous et à suivre leurs candidatures.",
+    "International Scholarship Gateway (ISG) es una plataforma de orientación para estudiar en el extranjero. Ayuda a explorar programas, solicitar asesoría y seguir las solicitudes de admisión.",
+  ),
+  problem: l(
+    "Applying abroad means juggling programme requirements, documents and deadlines. Students needed a clear next step at each stage, and staff needed a shared place to review applications and communicate progress.",
+    "При поступлении за рубеж нужно учитывать требования программ, список документов и сроки. Студентам важно понимать следующий шаг, а сотрудникам — проверять заявки и сообщать об их статусе в одном месте.",
+    "Kuomba nafasi ya kusoma nje ya nchi kunahusisha masharti ya programu, nyaraka na tarehe za mwisho. Wanafunzi walihitaji kujua hatua inayofuata, huku wahudumu wakihitaji sehemu moja ya kukagua maombi na kutoa taarifa za maendeleo.",
+    "Candidater à l’étranger implique de jongler avec les critères d’admission, les documents et les échéances. Les étudiants devaient connaître la prochaine étape, et l’équipe avait besoin d’un espace commun pour examiner les dossiers et communiquer leur avancement.",
+    "Solicitar admisión en el extranjero implica coordinar requisitos, documentos y plazos. Los estudiantes necesitaban saber qué hacer en cada etapa, y el equipo necesitaba un espacio común para revisar expedientes y comunicar avances.",
+  ),
+  role: l(
+    "Full-stack contributor",
+    "Full-stack-разработчик проекта",
+    "Mchangiaji wa maendeleo ya full-stack",
+    "Développeur full-stack sur le projet",
+    "Colaborador full-stack",
+  ),
+  contributions: l(
+    "I contributed to the consultation and application workflows, including document uploads, status tracking and the staff tools used to review applications.",
+    "Я участвовал в разработке процессов консультации и подачи заявок, включая загрузку документов, отслеживание статусов и инструменты проверки заявок для сотрудников.",
+    "Nilichangia katika kutengeneza mifumo ya mashauriano na maombi, ikiwemo upakiaji wa nyaraka, ufuatiliaji wa hali ya maombi na zana za wahudumu za kuyakagua.",
+    "J’ai contribué aux parcours de consultation et de candidature, notamment au dépôt de documents, au suivi des statuts et aux outils d’examen des dossiers pour l’équipe.",
+    "Contribuí a los flujos de asesoría y solicitud, incluida la carga de documentos, el seguimiento de estados y las herramientas que usa el equipo para revisar expedientes.",
+  ),
+  approach: l(
+    "Students can browse study paths before creating an account. The initial consultation starts with their goals, with document uploads handled later in the private applicant workspace.",
+    "Студенты могут изучить варианты обучения до регистрации. На первом этапе консультации они рассказывают о своих целях, а документы загружают позднее в личном кабинете.",
+    "Wanafunzi wanaweza kuangalia njia za masomo kabla ya kufungua akaunti. Mashauriano ya kwanza huanza na malengo yao, kisha hupakia nyaraka katika eneo binafsi la mwombaji.",
+    "Les étudiants peuvent explorer les parcours d’études avant de créer un compte. La première consultation part de leurs objectifs. Le dépôt des documents se fait ensuite dans l’espace candidat privé.",
+    "Los estudiantes pueden explorar itinerarios antes de crear una cuenta. La primera consulta parte de sus objetivos y los documentos se cargan más adelante en el área privada del solicitante.",
+  ),
+  features: [
+    l(
+      "Study destinations and programme catalogue",
+      "Страны обучения и каталог программ",
+      "Nchi za kusomea na orodha ya programu",
+      "Destinations d’études et catalogue de programmes",
+      "Destinos de estudio y catálogo de programas",
+    ),
+    l(
+      "Consultation requests and advisor assignment",
+      "Запись на консультацию и назначение консультанта",
+      "Maombi ya mashauriano na uteuzi wa mshauri",
+      "Demandes de consultation et attribution d’un conseiller",
+      "Solicitudes de asesoría y asignación de un asesor",
+    ),
+    l(
+      "Private document and payment receipt uploads",
+      "Загрузка документов и квитанций в личном кабинете",
+      "Upakiaji wa nyaraka na risiti za malipo kwa faragha",
+      "Dépôt privé des documents et justificatifs de paiement",
+      "Carga privada de documentos y comprobantes de pago",
+    ),
+    l(
+      "Application tracking and staff review",
+      "Отслеживание заявок и проверка сотрудниками",
+      "Ufuatiliaji wa maombi na ukaguzi wa wahudumu",
+      "Suivi des candidatures et examen par l’équipe",
+      "Seguimiento de solicitudes y revisión por el equipo",
+    ),
+  ],
+  stack: ["Next.js", "React", "TypeScript", "Supabase"],
+  roleConfirmed: true,
+  github: null,
+} as const;

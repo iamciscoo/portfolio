@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 test("homepage rails are compact and can be browsed with buttons and keyboard", async ({
   page,
 }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en");
   const showcase = page.locator(".project-exhibits");
   const rail = showcase.locator(".showcase-rail");
@@ -16,7 +17,20 @@ test("homepage rails are compact and can be browsed with buttons and keyboard", 
     .toBeGreaterThan(100);
   await expect(
     showcase.getByRole("button", { name: "Next website" }),
+  ).toBeEnabled();
+  await showcase.getByRole("button", { name: "Next website" }).click();
+  await expect(
+    showcase.getByRole("button", { name: "Next website" }),
   ).toBeDisabled();
+  await expect(
+    showcase.getByRole("link", {
+      name: "International Scholarship Gateway - See how I built it",
+    }),
+  ).toBeInViewport();
+  await showcase.getByRole("button", { name: "Previous website" }).click();
+  await expect(
+    showcase.getByRole("button", { name: "Next website" }),
+  ).toBeEnabled();
   await showcase.getByRole("button", { name: "Previous website" }).click();
   await expect.poll(() => rail.evaluate((el) => el.scrollLeft)).toBeLessThan(2);
   await rail.focus();

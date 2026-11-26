@@ -136,7 +136,7 @@ export default async function CaseStudy({
             <a href={project.source} target="_blank" rel="noreferrer">
               {t("common.source")}: {project.name}
             </a>{" "}
-            · 22.10.2026
+            · {project.sourceDate}
           </p>
         </div>
         <Link href={`/projects/${next.slug}`} className="service-row">

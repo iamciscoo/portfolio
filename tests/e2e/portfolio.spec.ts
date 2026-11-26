@@ -20,6 +20,7 @@ const routes = [
   "/projects",
   "/projects/globoexpats",
   "/projects/iphone-service-tz",
+  "/projects/isg-scholarship",
   "/studio",
   "/services",
   "/contact",
@@ -108,6 +109,18 @@ test("project and timeline filters update their collections", async ({
   await page.getByRole("button", { name: "Marketplace", exact: true }).click();
   await expect(page.locator(".project-card")).toHaveCount(1);
   await expect(page.locator(".project-card")).toContainText("GloboExpats");
+  await page.getByRole("button", { name: "Education platform" }).click();
+  await expect(page.locator(".project-card")).toHaveCount(1);
+  await page
+    .getByRole("link", {
+      name: "International Scholarship Gateway",
+      exact: true,
+    })
+    .click();
+  await expect(page).toHaveURL(/\/en\/projects\/isg-scholarship$/);
+  await expect(
+    page.locator('.case-meta a[href="https://www.isgscholarship.org/"]'),
+  ).toBeVisible();
   await page.goto("/en/journey");
   await page.getByRole("button", { name: "Education", exact: true }).click();
   await expect(page.locator(".timeline-entry")).toHaveCount(4);

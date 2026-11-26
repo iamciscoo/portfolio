@@ -81,7 +81,7 @@
     "journey": "A journey in progress.",
     "journeyIntro": "The education, practical experience, and product work shaping how I build.",
     "projects": "Websites I've worked on.",
-    "projectsIntro": "GloboExpats with my team. iPhone Service TZ on my own. Here's what went into each one.",
+    "projectsIntro": "Explore the platforms and websites I’ve worked on, what they do, and my contribution to each.",
     "studio": "Small worlds.\nBig possibilities.",
     "studioIntro": "Six industries. Six identities. Explore working website concepts that I can adapt for your business.",
     "services": "Need a website?\nComputer giving you trouble?",
@@ -110,6 +110,7 @@
   },
   "projects": {
     "business": "Business website",
+    "education": "Education platform",
     "marketplace": "Marketplace",
     "challenge": "The problem worth solving",
     "contribution": "What I worked on",
@@ -335,7 +336,7 @@
     },
     "projects": {
       "title": "Web Development Projects | Francis Mwambene",
-      "description": "Explore my team contributions to GloboExpats and independent development of iPhone Service TZ, with project details, design decisions, and live websites."
+      "description": "Explore my work on International Scholarship Gateway, GloboExpats, and iPhone Service TZ, with case studies and links to the live websites."
     },
     "studio": {
       "title": "Website Design Concepts | Cisco Studio",

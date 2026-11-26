@@ -4,10 +4,11 @@ Current presentation: all published photos use WebP and Next Image serves WebP. 
 
 ## Real projects
 
-`public/images/projects/` contains actual browser screenshots captured 22 October 2026 from the owner-supplied live project URLs. Desktop viewport: 1440×1000. Mobile viewport: 390×844. Screenshots were converted to WebP without changing content. Browser/device frames in the case studies are CSS presentation around these captures.
+`public/images/projects/` contains actual browser screenshots captured from the owner-supplied live project URLs. Desktop viewport: 1440×1000. Mobile viewport: 390×844. Screenshots were converted to WebP without changing content. Browser/device frames in the case studies are CSS presentation around these captures.
 
-- `globoexpats-{desktop,mobile}.webp`: https://globoexpats.com/
-- `iphone-service-tz-{desktop,mobile}.webp`: https://iphoneservicetz.com/
+- `globoexpats-{desktop,mobile}.webp`, captured 22 October 2026 from https://globoexpats.com/
+- `iphone-service-tz-{desktop,mobile}.webp`, captured 22 October 2026 from https://iphoneservicetz.com/
+- `isg-scholarship-{desktop,mobile}.webp`, captured 27 November 2026 from https://www.isgscholarship.org/
 
 The photos, products and testimonials inside these captures belong to those live pages; they are not independent claims about portfolio results or testimonials for Francis.
 

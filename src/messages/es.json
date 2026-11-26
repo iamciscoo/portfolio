@@ -81,7 +81,7 @@
     "journey": "Una trayectoria en marcha.",
     "journeyIntro": "Los estudios, la experiencia práctica y los productos que dan forma a mi manera de crear.",
     "projects": "Sitios en los que he trabajado.",
-    "projectsIntro": "GloboExpats con mi equipo, iPhone Service TZ por mi cuenta. Esto hice en cada uno.",
+    "projectsIntro": "Explora las plataformas y los sitios en los que he trabajado, para qué sirven y cómo contribuí a cada proyecto.",
     "studio": "Pequeños mundos.\nGrandes posibilidades.",
     "studioIntro": "Seis sectores, seis identidades. Explora conceptos interactivos que puedo adaptar a tu negocio.",
     "services": "¿Necesitas un sitio?\n¿Tu equipo te da problemas?",
@@ -110,6 +110,7 @@
   },
   "projects": {
     "business": "Sitio empresarial",
+    "education": "Plataforma educativa",
     "marketplace": "Mercado digital",
     "challenge": "El problema que merece resolverse",
     "contribution": "Mi contribución",
@@ -335,7 +336,7 @@
     },
     "projects": {
       "title": "Proyectos de desarrollo web | Francis Mwambene",
-      "description": "Descubre mi contribución al equipo de GloboExpats y el desarrollo independiente de iPhone Service TZ, con detalles de diseño y enlaces a los sitios."
+      "description": "Descubre mi trabajo en International Scholarship Gateway, GloboExpats y iPhone Service TZ, con estudios de caso y enlaces a los sitios publicados."
     },
     "studio": {
       "title": "Conceptos de diseño web | Cisco Studio",
