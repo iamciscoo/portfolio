@@ -101,8 +101,8 @@
   .pricing-package-top {
     margin-bottom: 20px;
   }
-  .pricing-amount {
-    font-size: 34px;
+  .pricing-amount[data-currency="TZS"] {
+    font-size: clamp(27px, 9vw, 34px);
   }
   .pricing-package h2 {
     font-size: 28px;

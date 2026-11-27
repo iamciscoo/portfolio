@@ -23,7 +23,7 @@ test("pricing switches currency with language and keeps the package in a WhatsAp
   );
   expect(url.hostname).toBe("wa.me");
   expect(url.searchParams.get("text")).toContain("Business");
-  expect(url.searchParams.get("text")).toContain("340");
+  expect(url.searchParams.get("text")).toContain("$400");
   for (let tier = 0; tier < 4; tier++) {
     const features = page
       .locator(".pricing-package")
@@ -49,7 +49,7 @@ test("pricing switches currency with language and keeps the package in a WhatsAp
     .click();
   await expect(page).toHaveURL(/\/sw\/pricing$/);
   await expect(page.locator(".pricing-amount").first()).toContainText(
-    "TZS 450,000",
+    "TZS 550,000",
   );
   await expect(page.locator(".pricing-hosting-price")).toContainText("53,000");
   await page.getByRole("button", { name: "Lugha", exact: true }).click();
@@ -65,12 +65,33 @@ test("pricing remains readable across screen sizes, themes and all locales", asy
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const locale of ["en", "sw", "ru", "fr", "es"]) {
+  const usdPrices = ["$200", "$300", "$400", "$600"];
+  const pricesByLocale = {
+    en: usdPrices,
+    sw: ["TZS 550,000", "TZS 750,000", "TZS 1,000,000", "TZS 1,600,000"],
+    ru: ["17,000 ₽", "23,000 ₽", "30,000 ₽", "49,000 ₽"],
+    fr: usdPrices,
+    es: usdPrices,
+  };
+  for (const [locale, prices] of Object.entries(pricesByLocale)) {
     await page.goto(`/${locale}/pricing`);
+    await expect(page.locator(".pricing-amount")).toHaveText(prices);
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
     await expect(page.locator("body")).not.toContainText(/vercel/i);
     await expect(page.locator('a[href*="vercel.com"]')).toHaveCount(0);
     for (const width of [320, 768, 1024, 1200, 1440]) {
       await page.setViewportSize({ width, height: 900 });
+      const priceLineCounts = await page.locator(".pricing-amount").evaluateAll(
+        (items) =>
+          items.map((item) => {
+            const value = document.createRange();
+            value.selectNodeContents(item);
+            return value.getClientRects().length;
+          }),
+      );
+      expect(priceLineCounts, `${locale} prices at ${width}px`).toEqual([
+        1, 1, 1, 1,
+      ]);
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,

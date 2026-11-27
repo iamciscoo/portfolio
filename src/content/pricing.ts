@@ -11,10 +11,10 @@ export const exchangeRates = {
 } as const;
 
 export const pricingPackages = [
-  { id: "landing", tzs: 450000 },
-  { id: "email", tzs: 650000 },
-  { id: "whatsapp", tzs: 900000 },
-  { id: "portal", tzs: 1400000 },
+  { id: "landing", tzs: 550000 },
+  { id: "email", tzs: 750000 },
+  { id: "whatsapp", tzs: 1000000 },
+  { id: "portal", tzs: 1600000 },
 ] as const;
 
 export const pricingFeatures = [
@@ -41,7 +41,12 @@ export function pricingCurrencySymbol(locale: Locale) {
   return currency === "RUB" ? "₽" : currency === "USD" ? "$" : "TZS";
 }
 
-export function formatPrice(tzs: number, locale: Locale, roundUsdTo = 1) {
+export function formatPrice(
+  tzs: number,
+  locale: Locale,
+  roundUsdTo = 1,
+  roundRubTo = 100,
+) {
   const currency = pricingCurrency(locale);
   const value =
     currency === "TZS"
@@ -49,7 +54,7 @@ export function formatPrice(tzs: number, locale: Locale, roundUsdTo = 1) {
       : (tzs / exchangeRates.tzsPerUsd) *
         (currency === "RUB" ? exchangeRates.rubPerUsd : 1);
   const increment =
-    currency === "RUB" ? 100 : currency === "TZS" ? 1000 : roundUsdTo;
+    currency === "RUB" ? roundRubTo : currency === "TZS" ? 1000 : roundUsdTo;
   const number = new Intl.NumberFormat("en-US", {
     maximumFractionDigits: 0,
   }).format(Math.round(value / increment) * increment);
@@ -58,7 +63,7 @@ export function formatPrice(tzs: number, locale: Locale, roundUsdTo = 1) {
 }
 
 export function formatPackagePrice(tzs: number, locale: Locale) {
-  return formatPrice(tzs, locale, 10);
+  return formatPrice(tzs, locale, 100, 1000);
 }
 
 export function formatUsdPrice(usd: number, locale: Locale) {
