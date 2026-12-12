@@ -1,0 +1,95 @@
+.insights {
+  padding: 2px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.insight-title,
+.reader-range,
+.insight-title > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.insights .insight-title h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.insight-title a {
+  font-size: 13px;
+  font-weight: 650;
+  padding: 9px 11px;
+  border-radius: 10px;
+}
+.insight-title a[aria-current] {
+  background: var(--surface);
+  color: var(--ink);
+}
+.insights dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 18px 0;
+  gap: 14px;
+}
+.insights dt,
+.reader-range,
+.insights details,
+.insights-offline {
+  font-size: 13px;
+  color: var(--muted);
+}
+.insights dd {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 620;
+  letter-spacing: -0.05em;
+  line-height: 1.35;
+}
+.reader-bars {
+  height: 64px;
+  display: flex;
+  gap: clamp(2px, 0.55vw, 8px);
+  align-items: end;
+  background: linear-gradient(
+    transparent 49%,
+    var(--line) 50%,
+    transparent 51%
+  );
+}
+.reader-bars span {
+  flex: 1;
+  background: var(--ink);
+  border-radius: 4px 4px 0 0;
+}
+.reader-bars span[data-empty="true"] {
+  background: var(--line);
+}
+.reader-range {
+  margin: 8px 0 14px;
+  font-size: 12px;
+}
+.insights p {
+  font-size: 14px;
+  max-width: 70ch;
+  margin: 8px 0;
+}
+.insights strong {
+  color: var(--text);
+}
+.insights summary {
+  cursor: pointer;
+  width: fit-content;
+}
+@media (max-width: 530px) {
+  .insights dl {
+    grid-template-columns: 1fr 1fr;
+  }
+  .insights .insight-title h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+  .insight-title a {
+    padding: 10px 7px;
+  }
+}

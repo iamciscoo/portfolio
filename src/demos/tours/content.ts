@@ -82,6 +82,7 @@ export const tours = {
 export const trips = [
   {
     id: "savannah",
+    rate: 620,
     days: 3,
     category: l("Safari", "Сафари", "Safari", "Safari", "Safari"),
     title: l(
@@ -108,6 +109,7 @@ export const trips = [
   },
   {
     id: "coast",
+    rate: 480,
     days: 4,
     category: l("Coast", "Побережье", "Pwani", "Côte", "Costa"),
     title: l(

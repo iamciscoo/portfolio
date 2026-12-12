@@ -20,11 +20,21 @@ export async function StudioGrid({
     <>
       {demos.map((demo, index) => (
         <article className={`studio-tile tile-${demo.slug}`} key={demo.slug}>
-          <Link href={`/studio/${demo.slug}`} className="studio-image">
+          <Link
+            prefetch={false}
+            href={`/studio/${demo.slug}`}
+            className="studio-image"
+          >
             <Image
               src={demo.image}
               fill
-              sizes="(max-width: 700px) 92vw, 46vw"
+              sizes={
+                compact
+                  ? "(max-width: 900px) 84vw, 760px"
+                  : demo.slug === "hotel"
+                    ? "92vw"
+                    : "(max-width: 700px) 92vw, (max-width: 1400px) 46vw, 620px"
+              }
               alt={`${demo.name} - ${t(`studio.${demo.category}`)}`}
             />
             <span className="concept-tag">{t("common.concept")}</span>
@@ -40,7 +50,7 @@ export async function StudioGrid({
           </Link>
           <Reveal className="studio-caption">
             <p>{text(demo.body, locale)}</p>
-            <Link href={`/studio/${demo.slug}`}>
+            <Link prefetch={false} href={`/studio/${demo.slug}`}>
               {t("common.demo")}
               <ArrowUpRight size={17} />
             </Link>

@@ -84,7 +84,7 @@
     "projects": "Tovuti nilizofanyia kazi.",
     "projectsIntro": "Fahamu majukwaa na tovuti nilizofanyia kazi, matumizi yake na mchango wangu kwa kila mradi.",
     "studio": "Ulimwengu mdogo.\nUwezekano mkubwa.",
-    "studioIntro": "Sekta sita. Utambulisho sita. Jaribu dhana za tovuti ninazoweza kurekebisha kwa biashara yako.",
+    "studioIntro": "Sekta tisa. Utambulisho tisa. Jaribu dhana za tovuti ninazoweza kurekebisha kwa biashara yako.",
     "services": "Unahitaji tovuti?\nKompyuta inakusumbua?",
     "servicesIntro": "Tovuti, bidhaa za full-stack na msaada wa programu - ikiwa ni pamoja na Windows, programu na michezo.",
     "contact": "Niambie\nunachohitaji.",
@@ -120,7 +120,7 @@
     "mobile": "Uzoefu wa simu",
     "desktop": "Uzoefu wa kompyuta",
     "conceptsTitle": "Ungependa kuona mawazo mengine?",
-    "conceptsBody": "Nimeandaa mifano sita ya tovuti, ikiwemo duka na kampuni ya utalii. Ijaribu, kisha niambie mtindo unaofaa wazo lako.",
+    "conceptsBody": "Nimeandaa mifano tisa ya tovuti, ikiwemo duka na kampuni ya utalii. Ijaribu, kisha niambie mtindo unaofaa wazo lako.",
     "conceptsLink": "Tazama mifano ya tovuti",
     "conceptsNote": "Hizi ni chapa za mfano, si miradi ya wateja. Ninaweza kubadilisha wazo kama hili kwa biashara yako."
   },
@@ -135,6 +135,9 @@
     "more": "Sekta yako inaweza kufuata.",
     "moreBody": "Una biashara ya aina nyingine? Tujenge uzoefu wa kidijitali wenye utambulisho wake.",
     "shop": "Duka la mtandaoni",
+    "records": "Duka la rekodi",
+    "flowers": "Studio ya maua",
+    "hotel": "Hoteli ya kifahari",
     "tours": "Utalii na safari"
   },
   "form": {
@@ -340,7 +343,7 @@
     },
     "studio": {
       "title": "Dhana za Muundo wa Tovuti | Cisco Studio",
-      "description": "Jaribu dhana sita za tovuti za migahawa, mitindo, ujenzi, ushauri, maduka na utalii. Tuongee kuhusu tovuti inayolingana na biashara yako."
+      "description": "Jaribu dhana tisa za tovuti za migahawa, mitindo, ujenzi, ushauri, maduka na utalii. Tuongee kuhusu tovuti inayolingana na biashara yako."
     },
     "services": {
       "title": "Utengenezaji wa Tovuti na Msaada wa Programu | Cisco",
@@ -375,7 +378,6 @@
     "more": "Onyesha zaidi",
     "minutes": "Dakika {n}",
     "react": "Onyesha hisia",
-    "signin": "Ingia",
     "editor": "Mhariri",
     "back": "Makala zote",
     "next": "Picha inayofuata",

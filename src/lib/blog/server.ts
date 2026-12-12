@@ -70,7 +70,7 @@ export async function reader(create = false) {
   }
   return id ? hash("reader:" + id) : null;
 }
-async function network() {
+export async function network() {
   const h = await headers();
   const ip = process.env.VERCEL
     ? (h.get("x-vercel-forwarded-for")?.split(",")[0] ?? h.get("x-real-ip"))

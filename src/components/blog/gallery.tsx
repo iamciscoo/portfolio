@@ -5,7 +5,13 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, useState } from "react";
 import type { Photo } from "@/lib/blog/model";
 
-export function Gallery({ images }: { images: Photo[] }) {
+export function Gallery({
+  images,
+  priority = false,
+}: {
+  images: Photo[];
+  priority?: boolean;
+}) {
   const rail = useRef<HTMLDivElement>(null),
     [index, setIndex] = useState(0);
   const t = useTranslations("blog");
@@ -31,9 +37,11 @@ export function Gallery({ images }: { images: Photo[] }) {
           );
         }}
       >
-        {images.map((image) => (
+        {images.map((image, i) => (
           <Image
             key={image.path}
+            loading={priority && i === 0 ? "eager" : "lazy"}
+            fetchPriority={priority && i === 0 ? "high" : "auto"}
             alt={image.alt}
             src={`/media/${image.path}`}
             width={image.width}

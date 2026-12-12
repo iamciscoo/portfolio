@@ -84,7 +84,7 @@
     "projects": "Les sites sur lesquels j’ai travaillé.",
     "projectsIntro": "Découvrez les plateformes et sites sur lesquels j’ai travaillé, à quoi ils servent et ce que j’ai réalisé sur chacun.",
     "studio": "De petits univers.\nDe grandes possibilités.",
-    "studioIntro": "Six secteurs, six identités. Explorez des concepts interactifs que je peux adapter à votre activité.",
+    "studioIntro": "Neuf secteurs, neuf identités. Explorez des concepts interactifs que je peux adapter à votre activité.",
     "services": "Besoin d’un site ?\nUn souci avec votre PC ?",
     "servicesIntro": "Sites, produits full-stack et assistance logicielle : Windows, applications et jeux.",
     "contact": "Dites-moi ce\nqu’il vous faut.",
@@ -120,7 +120,7 @@
     "mobile": "L’expérience mobile",
     "desktop": "L’expérience sur ordinateur",
     "conceptsTitle": "Envie de voir d’autres idées ?",
-    "conceptsBody": "J’ai créé six exemples de sites, dont une boutique et une agence de voyages. Essayez-les, puis dites-moi quel style correspond à votre idée.",
+    "conceptsBody": "J’ai créé neuf exemples de sites, dont une boutique et une agence de voyages. Essayez-les, puis dites-moi quel style correspond à votre idée.",
     "conceptsLink": "Explorer les exemples de sites",
     "conceptsNote": "Ces marques sont fictives. Je peux adapter une idée similaire à votre activité."
   },
@@ -135,6 +135,9 @@
     "more": "Votre secteur pourrait suivre.",
     "moreBody": "Une autre activité ? Créons une expérience numérique avec son propre point de vue.",
     "shop": "Boutique en ligne",
+    "records": "Disquaire",
+    "flowers": "Atelier floral",
+    "hotel": "Hôtel de charme",
     "tours": "Voyages et tourisme"
   },
   "form": {
@@ -340,7 +343,7 @@
     },
     "studio": {
       "title": "Concepts de sites web | Cisco Studio",
-      "description": "Essayez six concepts interactifs pour la restauration, la mode, la construction, le conseil, le commerce et le tourisme. Discutons d’un site pour votre activité."
+      "description": "Essayez neuf concepts interactifs pour la restauration, la mode, la construction, le conseil, le commerce et le tourisme. Discutons d’un site pour votre activité."
     },
     "services": {
       "title": "Création de sites et assistance logicielle | Cisco",
@@ -375,7 +378,6 @@
     "more": "Voir plus",
     "minutes": "Lecture de {n} min",
     "react": "Réagir",
-    "signin": "Connexion",
     "editor": "Éditeur",
     "back": "Tous les billets",
     "next": "Image suivante",

@@ -6,7 +6,6 @@ import { text } from "@/lib/localize";
 import {
   consulting as c,
   advisoryServices,
-  challenges,
   sampleCases,
   advisors,
   insights,
@@ -14,6 +13,7 @@ import {
 import { Collection } from "../shared/collection";
 import { DemoInquiry } from "../shared/demo-inquiry";
 import "./style.css";
+import { Match } from "./match";
 export async function ConsultingSite({ locale }: { locale: Locale }) {
   const t = await getTranslations("demo");
   return (
@@ -37,7 +37,9 @@ export async function ConsultingSite({ locale }: { locale: Locale }) {
               <span className="demo-label">{text(c.label, locale)}</span>
               <h1>{text(c.title, locale)}</h1>
               <p>{text(c.intro, locale)}</p>
-              <DemoInquiry kind="consult" />
+              <a className="demo-button" href="#match">
+                {text(c.challenges, locale)} ↓
+              </a>
             </div>
             <div className="consulting-hero-visual">
               <div className="consulting-compass" aria-hidden="true">
@@ -76,28 +78,17 @@ export async function ConsultingSite({ locale }: { locale: Locale }) {
               <span>0{i + 1}</span>
               <h3>{text(s.name, locale)}</h3>
               <p>{text(s.body, locale)}</p>
-              <DemoInquiry kind="consult" className="consulting-service-link" />
+              <DemoInquiry
+                kind="consult"
+                initialMessage={s.name[locale]}
+                className="consulting-service-link"
+              />
             </article>
           ))}
         </div>
         <p className="consulting-industries">{text(c.industries, locale)}</p>
       </section>
-      <section className="consulting-challenges">
-        <div className="demo-wrap">
-          <h2>{text(c.challenges, locale)}</h2>
-          <div>
-            {challenges.map((challenge, i) => (
-              <details key={i} open={i === 0}>
-                <summary>
-                  {text(challenge.title, locale)}
-                  <span>+</span>
-                </summary>
-                <p>{text(challenge.body, locale)}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Match locale={locale} />
       <section className="consulting-work demo-wrap">
         <span className="demo-label">03 / {t("projects")}</span>
         <h2>{text(c.work, locale)}</h2>
@@ -120,12 +111,13 @@ export async function ConsultingSite({ locale }: { locale: Locale }) {
         <div>
           {advisors.map((person, i) => (
             <article key={person.name}>
-              <span className={`advisor-monogram advisor-${i}`}>
-                {person.name
-                  .split(" ")
-                  .map((n) => n[0])
-                  .join("")}
-              </span>
+              <Image
+                src={"/images/demos/advisor-" + i + ".webp"}
+                alt=""
+                width={619}
+                height={619}
+                sizes="(max-width:650px) 90vw,32vw"
+              />
               <h3>{person.name}</h3>
               <p>{text(person.role, locale)}</p>
             </article>

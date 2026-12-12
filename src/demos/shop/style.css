@@ -74,14 +74,7 @@
   line-height: 1.2;
   letter-spacing: -0.045em;
 }
-.pace-products article {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 32px;
-  align-items: center;
-  padding: 26px 0;
-  border-bottom: 1px solid #b6bdc2;
-}
+
 .pace-products h3 {
   font-size: 24px;
   letter-spacing: -0.025em;
@@ -226,14 +219,7 @@
     flex-direction: column;
     gap: 22px;
   }
-  .pace-products article {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 20px;
-  }
-  .pace-products article > button {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
+
   .pace-products h3 {
     font-size: 21px;
   }

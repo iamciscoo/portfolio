@@ -30,6 +30,9 @@ const routes = [
   "/studio/consulting",
   "/studio/shop",
   "/studio/tours",
+  "/studio/records",
+  "/studio/flowers",
+  "/studio/hotel",
 ];
 for (const locale of locales)
   test(`all ${locale} routes render with localized metadata`, async ({
@@ -65,6 +68,9 @@ for (const width of [320, 390, 768, 1280, 1440])
         "/studio/consulting",
         "/studio/shop",
         "/studio/tours",
+        "/studio/records",
+        "/studio/flowers",
+        "/studio/hotel",
       ]) {
         await page.goto(`/${locale}${route}`);
         await expect(page.locator("main")).toBeVisible();
@@ -275,6 +281,9 @@ for (const route of [
   "/studio/consulting",
   "/studio/shop",
   "/studio/tours",
+  "/studio/records",
+  "/studio/flowers",
+  "/studio/hotel",
 ])
   test(`accessibility scan ${route || "home"}`, async ({ page }) => {
     await page.goto(`/en${route}`);

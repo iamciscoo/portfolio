@@ -1,4 +1,6 @@
+@import "./styles/interactions.css";
 @import "./styles/controls.css";
+@import "./styles/finish.css";
 @import "./styles/collections.css";
 @import "./styles/responsive.css";
 .demo-commission {

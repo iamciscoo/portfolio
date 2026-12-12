@@ -1,15 +1,19 @@
 "use client";
 import { useRef, useState, useTransition } from "react";
 import Image from "next/image";
-import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { MoreHorizontal } from "lucide-react";
+import { preparePhoto } from "./prepare-photo";
+import { CalendarClock, Save } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { save, upload } from "@/lib/blog/admin";
 import { slugFor, type Photo, type Post } from "@/lib/blog/model";
-import { Prose } from "./prose";
+import dynamic from "next/dynamic";
 import { Schedule } from "./schedule";
+
+const Prose = dynamic(() => import("./prose").then((m) => m.Prose), {
+  loading: () => <p>Loading preview…</p>,
+});
 
 function localTime(value?: string | null) {
   if (!value) return "";
@@ -26,7 +30,7 @@ export function Editor({ initial }: { initial?: Post }) {
     [preview, setPreview] = useState(false);
   const [pending, start] = useTransition();
   const area = useRef<HTMLTextAreaElement>(null);
-  const form = useRef<HTMLFormElement>(null);
+
   const router = useRouter(),
     locale = useLocale();
   const scheduled =
@@ -48,33 +52,37 @@ export function Editor({ initial }: { initial?: Post }) {
     el.setSelectionRange(a + before.length, el.selectionEnd - after.length);
   }
   function attach(file: File) {
-    if (file.size > 3500000) {
-      setNotice("Choose a JPEG, PNG or WebP under 3.5 MB.");
-      return;
-    }
-    const data = new FormData();
-    data.append("image", file);
-    setNotice("Uploading…");
+    setNotice("Preparing photo…");
     start(async () => {
       try {
+        const data = new FormData();
+        data.append("image", await preparePhoto(file));
+        setNotice("Uploading…");
         const photo = await upload(data);
         if (photo) {
           setImages((old) => [...old, photo]);
-          setNotice("Image uploaded. Add alt text, then save.");
+          setNotice("Image uploaded as WebP. Add alt text, then save.");
           return;
         }
       } catch {}
-      setNotice("Upload failed. Check your session and file format.");
+      setNotice(
+        "Upload failed. Check your session or try a JPEG, PNG or WebP under 25 MB.",
+      );
     });
   }
-  function submit(form: FormData, mode: string) {
+  function submit(element: HTMLFormElement, mode: string) {
+    const form = new FormData(element);
     const date = String(form.get("schedule") || "");
     if (mode === "schedule" && (!date || new Date(date) <= new Date())) {
       setNotice("Choose a future date and time.");
+      const trigger =
+        element.querySelector<HTMLButtonElement>(".schedule-trigger");
+      if (trigger?.getAttribute("aria-expanded") === "false") trigger.click();
       return;
     }
     if (
       post?.published_at &&
+      !scheduled &&
       mode !== "publish" &&
       !confirm("Take this post offline until it is published again?")
     )
@@ -126,14 +134,13 @@ export function Editor({ initial }: { initial?: Post }) {
   }
   return (
     <form
-      ref={form}
       className="post-editor"
       onSubmit={(event) => {
         event.preventDefault();
         const mode =
           ((event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement)
             ?.value || "draft";
-        submit(new FormData(event.currentTarget), mode);
+        submit(event.currentTarget, mode);
       }}
     >
       <fieldset disabled={pending}>
@@ -249,7 +256,7 @@ export function Editor({ initial }: { initial?: Post }) {
         ))}
         {images.length < 10 && (
           <label>
-            Add photo · JPEG, PNG or WebP up to 3.5 MB
+            Add photo · JPEG, PNG or WebP up to 25 MB · Saved as WebP
             <input
               type="file"
               accept="image/png,image/jpeg,image/webp"
@@ -270,53 +277,20 @@ export function Editor({ initial }: { initial?: Post }) {
           />
         </div>
         <div className="editor-toolbar editor-actions">
-          <DropdownMenu.Root>
-            <DropdownMenu.Trigger asChild>
-              <button
-                type="button"
-                className="editor-more"
-                aria-label="More publishing options"
-                disabled={pending}
-              >
-                <MoreHorizontal size={20} />
-              </button>
-            </DropdownMenu.Trigger>
-            <DropdownMenu.Portal>
-              <DropdownMenu.Content
-                className="editor-menu"
-                sideOffset={8}
-                align="start"
-              >
-                <DropdownMenu.Item
-                  className="editor-menu-item"
-                  onSelect={() => {
-                    const el = form.current;
-                    if (el) submit(new FormData(el), "draft");
-                  }}
-                >
-                  {post?.published_at ? "Move to drafts" : "Save draft"}
-                </DropdownMenu.Item>
-                <DropdownMenu.Item
-                  className="editor-menu-item"
-                  onSelect={() => {
-                    const el = form.current;
-                    if (el) submit(new FormData(el), "schedule");
-                  }}
-                >
-                  Schedule
-                </DropdownMenu.Item>
-                {post?.published_at &&
-                  new Date(post.published_at) <= new Date() && (
-                    <DropdownMenu.Item className="editor-menu-item" asChild>
-                      <Link href={"/blog/" + post.slug}>View post</Link>
-                    </DropdownMenu.Item>
-                  )}
-              </DropdownMenu.Content>
-            </DropdownMenu.Portal>
-          </DropdownMenu.Root>
+          <button value="draft">
+            <Save size={16} />
+            {post?.published_at ? "Move to drafts" : "Save draft"}
+          </button>
+          <button value="schedule">
+            <CalendarClock size={16} />
+            Schedule
+          </button>
+          {post?.published_at && !scheduled && (
+            <Link href={"/blog/" + post.slug}>View post</Link>
+          )}
           <p role="status">{notice}</p>
           <button className="button" value="publish">
-            Publish now
+            {post?.published_at && !scheduled ? "Save changes" : "Publish now"}
           </button>
         </div>
       </fieldset>

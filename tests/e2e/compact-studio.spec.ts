@@ -44,7 +44,7 @@ test("homepage rails are compact and can be browsed with buttons and keyboard", 
     visible: el.clientHeight,
   }));
   expect(vertical.content).toBeLessThanOrEqual(vertical.visible + 1);
-  await expect(page.locator(".studio-showcase .studio-tile")).toHaveCount(6);
+  await expect(page.locator(".studio-showcase .studio-tile")).toHaveCount(9);
   await expect(page.locator(".showcase-offer")).toContainText(
     "I can build a similar experience",
   );
@@ -181,3 +181,22 @@ for (const slug of ["shop", "tours"]) {
     await expect(page).toHaveURL(/\/en\/contact\?service=business$/);
   });
 }
+
+test("record previews stop and bouquet totals respond to stem counts", async ({
+  page,
+}) => {
+  await page.goto("/en/studio/records");
+  await page.getByRole("button", { name: "Play Night Bus" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Night Bus");
+  await page.getByRole("button", { name: "Stop Night Bus" }).click();
+  await expect(
+    page.getByRole("button", { name: "Play Night Bus" }),
+  ).toHaveAttribute("aria-pressed", "false");
+  await page.locator(".studio-next").click();
+  await expect(page).toHaveURL(/studio\/flowers$/);
+  await expect(page.getByRole("status")).toContainText("TZS 41,500");
+  await page.getByRole("button", { name: "+ Cosmos" }).click();
+  await expect(page.getByRole("status")).toContainText("TZS 44,500");
+  await page.getByRole("button", { name: "Reset bouquet" }).click();
+  await expect(page.getByRole("status")).toContainText("TZS 41,500");
+});

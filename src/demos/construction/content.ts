@@ -194,7 +194,7 @@ export const builds = [
       "Casa de Hormigón",
     ),
     category: l("Residential", "Жилые", "Makazi", "Résidentiel", "Residencial"),
-    image: "/images/demos/architecture.webp",
+    image: "/images/demos/build-3.webp",
     description: l(
       "An imagined residence with a strong material language and considered proportions.",
       "Воображаемый жилой дом с выразительными материалами и выверенными пропорциями.",

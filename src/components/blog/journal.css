@@ -49,7 +49,8 @@
   height: 42px;
   object-fit: cover;
 }
-.journal h1 {
+.journal > h1,
+.journal-detail h1 {
   font-size: clamp(48px, 7vw, 86px);
   font-weight: 680;
   line-height: 1.07;
@@ -80,7 +81,7 @@
 .journal-empty p {
   margin-block: 24px 10px;
 }
-.journal h2 {
+.journal-index h2 {
   font-size: clamp(30px, 4.4vw, 47px);
   line-height: 1.14;
   font-weight: 620;
@@ -95,7 +96,7 @@
 .journal-detail .journal-meta {
   margin: 8px 0 32px;
 }
-.journal-detail h1 {
+.journal .journal-detail h1 {
   font-size: clamp(38px, 5vw, 62px);
 }
 .journal-gallery {
@@ -303,90 +304,6 @@
   margin-top: 20px;
 }
 
-.share-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  background: #10131a66;
-  backdrop-filter: blur(2px);
-  animation: share-fade 140ms ease-out;
-}
-.share-modal {
-  position: fixed;
-  z-index: 41;
-  top: 50%;
-  left: 50%;
-  width: min(420px, calc(100vw - 32px));
-  padding: 20px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: 0 24px 60px #00000026;
-  transform: translate(-50%, -50%);
-  animation: share-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-@keyframes share-fade {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes share-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -48%) scale(0.97);
-  }
-}
-.share-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-.share-head h2 {
-  font-size: 18px;
-  letter-spacing: -0.02em;
-}
-.share-head button {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  color: var(--muted);
-}
-.share-head button:hover {
-  background: var(--surface);
-  color: var(--text);
-}
-.share-link {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.share-link input {
-  flex: 1;
-  min-width: 0;
-  font-size: 13px;
-}
-.share-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.share-grid a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  font-size: 14px;
-  font-weight: 600;
-  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.share-grid a:hover {
-  background: var(--surface);
-}
 .discussion form,
 .editor-login,
 .post-editor fieldset {
@@ -443,4 +360,16 @@
   .journal-gallery > div:first-child {
     scroll-behavior: auto;
   }
+}
+
+.journal-row .comment-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 6px;
+  font-size: 14px;
+}
+#comments {
+  scroll-margin-top: 96px;
 }

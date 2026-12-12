@@ -1,0 +1,231 @@
+.nuru {
+  color: #363a29;
+  background: #f9f4e9;
+}
+.nuru-hero {
+  position: relative;
+  isolation: isolate;
+  color: #fff9e9;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(580px, 86svh, 950px);
+}
+.nuru-hero > img,
+.nuru-hero:after {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  z-index: -2;
+}
+.nuru-hero:after {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(#190e08b8, transparent 35%),
+    linear-gradient(60deg, #160801c7, transparent 65%);
+}
+.nuru header,
+.nuru header strong,
+.nuru-hero > div a,
+.nuru-bill,
+.nuru-sea label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.nuru header {
+  padding-block: 22px;
+  border-bottom: 1px solid #fff8;
+}
+.nuru header strong {
+  font:
+    42px Georgia,
+    serif;
+  letter-spacing: -0.06em;
+}
+.nuru .demo-button {
+  border-radius: 50px;
+}
+.nuru-hero > div {
+  padding-block: clamp(60px, 8vw, 114px);
+}
+.nuru-hero > div a {
+  width: fit-content;
+  padding-bottom: 8px;
+  border-bottom: 1px solid;
+}
+.nuru h1,
+.nuru h2,
+.nuru-rooms b {
+  font:
+    clamp(68px, 8vw, 126px)/0.98 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  max-width: 12ch;
+  margin: 22px 0 42px;
+}
+.nuru h2 {
+  font-size: clamp(48px, 5vw, 88px);
+  max-width: 24ch;
+}
+.nuru section {
+  padding-block: clamp(56px, 7vw, 115px);
+}
+.nuru-rooms > div,
+.nuru-fields,
+.nuru-sea > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 36px);
+}
+.nuru-rooms button {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 24px;
+  border-bottom: 2px solid #363a2933;
+}
+.nuru-rooms button[aria-pressed="true"] {
+  border-color: #874624;
+}
+.nuru-rooms button > div {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.nuru-rooms img,
+.nuru-sea img {
+  width: 100%;
+  transition: transform 0.24s ease-out;
+}
+.nuru-rooms button > div span {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f9f4e9;
+  font-size: 13px;
+}
+.nuru-rooms [aria-pressed="true"] div span,
+.nuru .nuru-plan button {
+  background: #713617;
+  color: white;
+}
+.nuru-rooms b {
+  font-size: clamp(36px, 4vw, 62px);
+  margin-bottom: 18px;
+}
+.nuru-rooms small {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.nuru-rooms em {
+  margin-left: auto;
+  font-style: normal;
+  font-weight: 650;
+}
+.nuru-rooms button > span {
+  font-size: 15px;
+  line-height: 1.75;
+}
+.nuru-sea {
+  background: #303b32;
+  color: #fff9e9;
+}
+.nuru-sea > div {
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 7%;
+}
+.nuru-sea p {
+  max-width: 40ch;
+  line-height: 1.8;
+  opacity: 0.92;
+}
+.nuru-sea label {
+  justify-content: flex-start;
+  cursor: pointer;
+  margin-top: 24px;
+  min-height: 44px;
+}
+.nuru-sea input {
+  width: 20px;
+  height: 20px;
+  accent-color: #e4b491;
+}
+.nuru-fields label {
+  font-size: 14px;
+}
+.nuru-fields select {
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid;
+  padding: 12px 0;
+  font:
+    24px Georgia,
+    serif;
+}
+.nuru-bill {
+  margin-top: 42px;
+}
+.nuru-bill b {
+  display: block;
+  font:
+    clamp(24px, 3vw, 42px) Georgia,
+    serif;
+  margin-top: 12px;
+  letter-spacing: -0.04em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nuru-rooms button:hover img {
+    transform: scale(1.035);
+  }
+  .nuru-hero .demo-button:hover {
+    background: #fff9e9;
+    color: #303b32;
+  }
+}
+@media (max-width: 760px) {
+  .nuru-rooms > div,
+  .nuru-fields,
+  .nuru-sea > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .nuru header {
+    padding-block: 16px 4px;
+    gap: 6px;
+  }
+  .nuru header strong {
+    font-size: 30px;
+    gap: 6px;
+  }
+  .nuru header .demo-button {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .nuru header nav {
+    flex-basis: 100%;
+  }
+  .nuru-hero > img {
+    object-position: 62% center;
+  }
+  .nuru-hero:after {
+    background: linear-gradient(#160801b8, transparent 42%, #160801cb);
+  }
+  .nuru h1 {
+    font-size: clamp(48px, 13vw, 78px);
+  }
+}

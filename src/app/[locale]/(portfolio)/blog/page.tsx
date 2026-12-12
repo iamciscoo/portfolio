@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/routing";
 import { profile } from "@/content/profile";
 import { Feed } from "@/components/blog/feed";
 import { entries } from "@/lib/blog/read";
-import { configured, editor } from "@/lib/blog/server";
+import { configured } from "@/lib/blog/server";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {
@@ -23,7 +23,6 @@ export default async function Journal() {
   const t = await getTranslations();
   const ready = configured();
   const page = ready ? await entries().catch(() => null) : null;
-  const signedIn = ready ? Boolean(await editor()) : false;
   return (
     <div className="journal-index">
       <header>
@@ -38,7 +37,7 @@ export default async function Journal() {
             {profile.name}
           </Link>
           <Link href="/admin" className="journal-signin">
-            {signedIn ? t("blog.editor") : t("blog.signin")}
+            {t("blog.editor")}
           </Link>
         </div>
       </header>

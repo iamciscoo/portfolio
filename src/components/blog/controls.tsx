@@ -1,27 +1,44 @@
 "use client";
 import { useActionState, useState, useTransition } from "react";
+import { Eye, EyeOff, ArrowUpRight } from "lucide-react";
 import { login, moderate, deleteMedia } from "@/lib/blog/admin";
 export function Login() {
+  const [visible, toggle] = useState(false);
   const [error, action, pending] = useActionState(login, "");
   return (
     <form className="editor-login" action={action}>
-      <h1>Blog sign in</h1>
+      <div>
+        <span className="writer-label">
+          <span className="blue-dot" />
+          Private editor
+        </span>
+        <h1>Blog sign in</h1>
+      </div>
       <label>
         Email
         <input type="email" name="email" autoComplete="username" required />
       </label>
-      <label>
-        Password
+      <div className="password-field">
+        <label htmlFor="password">Password</label>
         <input
-          type="password"
+          id="password"
+          type={visible ? "text" : "password"}
           name="password"
           autoComplete="current-password"
           required
         />
-      </label>
+        <button
+          type="button"
+          aria-label={visible ? "Hide password" : "Show password"}
+          onClick={() => toggle(!visible)}
+        >
+          {visible ? <EyeOff size={18} /> : <Eye size={18} />}
+        </button>
+      </div>
       {error && <p role="alert">{error}</p>}
       <button className="button" disabled={pending}>
         {pending ? "Signing in…" : "Sign in"}
+        <ArrowUpRight size={18} />
       </button>
     </form>
   );

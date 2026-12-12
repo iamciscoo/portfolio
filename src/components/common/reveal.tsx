@@ -32,8 +32,10 @@ export function Reveal({
         restDelta: 0.01,
         restSpeed: 0.1,
       });
+      // Muted body copy needs more contrast at the edges of the viewport.
+      const fade = element.tagName === "P" ? 0.1 : 0.35;
       const render = (y: number) => {
-        const alpha = Math.max(0.65, 1 - (Math.abs(y) / distance) * 0.35);
+        const alpha = 1 - Math.min(1, Math.abs(y) / distance) * fade;
         element.style.opacity = String(alpha);
         element.style.transform = `translateY(${y}px)`;
         element.toggleAttribute("data-reveal-pending", alpha < 0.999);

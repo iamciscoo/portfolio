@@ -1,0 +1,233 @@
+.fiora-city,
+.fiora-options,
+.fiora-summary,
+.fiora-collection b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.fiora-city {
+  justify-self: end;
+}
+.fiora-options {
+  margin-top: 12px;
+}
+.fiora-options a {
+  font-size: 14px;
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid;
+  border-radius: 28px;
+}
+.fiora-collection {
+  border-top: 1px solid #54182a44;
+  margin-block: clamp(60px, 8vw, 126px);
+  padding-top: 60px;
+  text-align: center;
+}
+.fiora h2,
+.fiora h3 {
+  font:
+    italic clamp(44px, 6vw, 88px)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  margin: 12px 0 36px;
+}
+.fiora h3 {
+  font-size: clamp(34px, 4vw, 54px);
+  margin: 18px 0 6px;
+}
+.fiora-collection > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3%;
+  text-align: left;
+}
+.fiora-collection a {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+.fiora-collection a > div {
+  overflow: hidden;
+  border-radius: 5px;
+}
+.fiora-collection a:nth-child(2) > div {
+  border-radius: 50% 50% 5px 5px;
+}
+.fiora-collection img {
+  width: 100%;
+  transition: transform 0.32s ease-out;
+}
+.fiora-collection a > span {
+  margin-bottom: auto;
+  padding-bottom: 24px;
+}
+.fiora-collection b {
+  border-top: 1px solid #54182a55;
+  padding: 14px 0;
+  font-weight: 600;
+}
+.fiora-gift {
+  background: #f4e4d6;
+  padding-block: clamp(48px, 7vw, 100px);
+}
+.fiora-gift > .demo-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: 7%;
+  align-items: center;
+}
+.fiora-desk {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(370px, 46vw, 620px);
+  padding: 48px 0;
+}
+.fiora-desk img {
+  object-fit: cover;
+}
+.fiora-desk div {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  transform: rotate(-5deg);
+  background: #fffaf0;
+  width: 74%;
+  padding: 8%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-shadow: 0 12px 20px #48110f44;
+  text-align: center;
+  font:
+    italic clamp(20px, 2.1vw, 32px)/1.2 Georgia,
+    serif;
+}
+.fiora-desk small {
+  font-size: 18px;
+}
+.fiora-gift textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  border: 1px solid #54182a77;
+  padding: 14px;
+  background: #fcf4e3;
+  font-size: 16px;
+  border-radius: 5px;
+}
+.fiora-gift textarea + small {
+  display: block;
+  text-align: right;
+  margin: 4px 0 16px;
+}
+.fiora-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.fiora-choice button {
+  padding: 14px 6px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.fiora-choice small {
+  display: block;
+  font-weight: 500;
+}
+.fiora-choice [aria-pressed="true"] {
+  background: #54182a;
+  color: #fff4db;
+}
+.fiora-summary {
+  font-size: 22px;
+  padding: 22px 0;
+}
+.fiora-gift summary {
+  border-top: 1px solid #54182a55;
+  padding: 18px 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fiora-collection a:hover img {
+    transform: scale(1.035);
+  }
+  .fiora-options a:hover {
+    color: #fff4db;
+    background: #54182a;
+  }
+}
+@media (max-width: 780px) {
+  .fiora-collection > div,
+  .fiora-gift > .demo-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .fiora header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-bottom: 4px;
+    gap: 8px;
+  }
+  .fiora header .studio-links {
+    flex-basis: 100%;
+  }
+  .fiora header .fiora-city {
+    max-width: none;
+  }
+  .fiora-desk {
+    min-height: 290px;
+  }
+  .fiora-collection {
+    margin-bottom: 40px;
+  }
+}
+
+.fiora-review {
+  background: #54182a;
+  color: #fff4db;
+  font-size: 15px;
+  min-height: 50px;
+  border-radius: 32px;
+  margin: 0 0 24px;
+  width: 100%;
+  padding: 12px 22px;
+}
+.fiora-receipt {
+  background: #fcf4e3;
+  color: #54182a;
+}
+.fiora-receipt h2 {
+  font:
+    italic 48px/1 Georgia,
+    serif;
+}
+.fiora-receipt > p {
+  margin: 18px 0;
+}
+.fiora-receipt blockquote {
+  margin: 24px 0;
+  padding: 24px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    italic 22px Georgia,
+    serif;
+  background: #fffcf5;
+}
+.fiora-receipt > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid #54182a55;
+}
+.fiora-receipt .fiora-review {
+  margin: 12px 0 0;
+}

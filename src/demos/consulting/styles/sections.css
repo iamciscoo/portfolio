@@ -62,8 +62,9 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: 10px;
-  margin-top: 25px;
+  font-size: 14px;
+  min-height: 44px;
+  margin-top: 15px;
 }
 .consulting-industries {
   font-size: 11px;
@@ -82,34 +83,6 @@
 }
 .consulting-challenges h2 {
   font-size: clamp(42px, 5vw, 70px);
-}
-.consulting-challenges details {
-  border-top: 1px solid #173b3535;
-  padding: 20px 0;
-}
-.consulting-challenges summary {
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  font-size: 16px;
-  cursor: pointer;
-}
-.consulting-challenges summary::-webkit-details-marker {
-  display: none;
-}
-.consulting-challenges summary > span {
-  font-size: 20px;
-  transition: transform 0.2s;
-}
-.consulting-challenges details[open] summary > span {
-  transform: rotate(45deg);
-}
-.consulting-challenges details p {
-  font-size: 12px;
-  line-height: 1.9;
-  padding-top: 18px;
-  max-width: 500px;
 }
 .consulting-work {
   padding-block: 85px;
@@ -139,20 +112,8 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 35px;
 }
-.advisor-monogram {
-  height: 170px;
-  display: grid;
-  place-items: center;
-  font-size: 75px;
-  font-family: Georgia, serif;
-  letter-spacing: -0.07em;
-  background: #dfe7d9;
-}
-.advisor-1 {
-  background: #d2dfd9;
-}
-.advisor-2 {
-  background: #e6e8d8;
+.consulting-people article img {
+  width: 100%;
 }
 .consulting-people article h3 {
   font-size: 23px;

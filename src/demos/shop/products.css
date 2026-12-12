@@ -1,0 +1,107 @@
+.pace-kit {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: #dee6f7;
+  padding: 24px;
+  margin-bottom: 32px;
+}
+.pace-kit > div {
+  margin-right: auto;
+}
+.pace-kit p {
+  font-size: 14px;
+  opacity: 1;
+  margin-top: 8px;
+}
+.pace-kit h3 {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+}
+.pace-products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 2%;
+}
+.pace-products article {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pace-products article > div {
+  margin-bottom: auto;
+}
+.pace-products article h3 {
+  font-weight: 620;
+  line-height: 1.2;
+}
+.pace-pick {
+  position: relative;
+  overflow: hidden;
+}
+.pace-pick img {
+  width: 100%;
+  transition: transform 0.24s ease-out;
+}
+.pace-pick span {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: white;
+}
+.pace-pick[aria-pressed="true"] span {
+  background: var(--pace-blue);
+  color: white;
+}
+.pace-pick[aria-pressed="true"] {
+  outline: 2px solid var(--pace-blue);
+}
+.pace-pick[aria-pressed="true"]:focus-visible {
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pace-pick:hover img {
+    transform: scale(1.05);
+  }
+}
+@media (max-width: 960px) {
+  .pace-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 5%;
+  }
+}
+@media (max-width: 620px) {
+  .pace-products {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pace-catalogue .pace-added {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--pace-blue);
+  opacity: 1;
+}
+.pace-catalogue .pace-added a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+@media (min-width: 621px) {
+  .pace-products:has(> article:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pace-products:has(> article:nth-child(2):last-child) .pace-pick img {
+    max-height: 440px;
+    object-fit: contain;
+    background: #c4c4c4;
+  }
+}

@@ -27,11 +27,13 @@
   object-position: 50% 30%;
   filter: grayscale(1);
   transition:
-    filter 0.5s,
-    transform 0.5s;
+    filter 0.24s ease-out,
+    transform 0.24s ease-out;
 }
-.fashion-site .collection-open:hover img {
-  filter: grayscale(0);
+@media (hover: hover) and (pointer: fine) {
+  .fashion-site .collection-open:hover img {
+    filter: grayscale(0);
+  }
 }
 .fashion-site .collection-caption h3 {
   font-size: 28px;

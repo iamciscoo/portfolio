@@ -87,11 +87,11 @@ export const shop = {
     "Para usar una y otra vez.",
   ),
   materialsBody: l(
-    "A focused shopping experience: clear product details, simple filters and a bag that keeps everything in view.",
-    "Продуманный магазин: понятные описания товаров, простые фильтры и удобная корзина.",
-    "Ununuzi ulio wazi: maelezo ya bidhaa, vichujio rahisi na kikapu kinachoonyesha kila kitu.",
-    "Une boutique lisible : détails clairs, filtres simples et panier facile à consulter.",
-    "Una compra clara: detalles de producto, filtros sencillos y una bolsa fácil de revisar.",
+    "Heavy canvas gives the tote its shape. Cotton jersey keeps the tee soft. Wash both in cold water and leave them to air dry.",
+    "Плотная парусина держит форму сумки, а хлопковый трикотаж придаёт футболке мягкость. Стирайте в холодной воде и сушите на воздухе.",
+    "Kitambaa kizito hulipa begi umbo lake. Pamba huifanya fulana kuwa laini. Osha kwa maji baridi na uanike hewani.",
+    "La toile épaisse donne sa forme au cabas et le jersey de coton sa douceur au t-shirt. Lavez à froid et séchez à l’air libre.",
+    "La lona gruesa da forma al bolso y el algodón suaviza la camiseta. Lava en frío y seca al aire.",
   ),
 };
 export const products = [

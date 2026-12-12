@@ -1,0 +1,157 @@
+.demo-bar {
+  font-size: 12px;
+  font-weight: 600;
+  min-height: 54px;
+  padding-inline: clamp(18px, 4vw, 72px);
+}
+.demo-bar > div > a {
+  font-weight: 700;
+}
+.demo-site :is(h1, h2) {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.demo-site .demo-nav nav a {
+  position: relative;
+  font-size: 13px;
+}
+.demo-site .demo-nav nav a:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -4px;
+  border-bottom: 1px solid;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.18s ease-out;
+}
+.demo-site .demo-nav nav a:is(:hover, :focus-visible):after {
+  transform: scaleX(1);
+}
+.demo-site .demo-label {
+  font-size: 11px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+.demo-site .demo-button {
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 46px;
+}
+.demo-site .demo-footer {
+  gap: 24px;
+  padding-block: 36px;
+}
+.demo-site .demo-footer p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.studio-next {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 40px);
+  margin: auto;
+  width: min(1100px, 90%);
+  padding-block: clamp(26px, 4vw, 64px);
+}
+.studio-next img {
+  width: clamp(76px, 15vw, 176px);
+  height: auto;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.studio-next span {
+  display: grid;
+  gap: 6px;
+  font-size: clamp(21px, 4vw, 52px);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.studio-next small {
+  font-size: 12px;
+  letter-spacing: 0;
+  font-weight: 550;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.studio-next svg {
+  margin-left: auto;
+  transition: transform 0.18s ease-out;
+}
+.studio-next:hover svg {
+  transform: translate(3px, -3px);
+}
+@media (max-width: 760px) {
+  .demo-site .demo-footer {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .demo-bar {
+    font-size: 11px;
+  }
+  .studio-next small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 400px) {
+  .demo-bar {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+  .demo-bar > div {
+    gap: 8px;
+  }
+}
+
+.demo-site .collection-filters button {
+  font-size: 14px;
+  min-height: 44px;
+  opacity: 1;
+  padding-inline: 4px;
+}
+.demo-site .collection-filters button[aria-pressed="true"] {
+  font-weight: 700;
+}
+.demo-site .collection-caption p,
+.demo-site .consulting-people article p,
+.demo-site .consulting-services article p,
+.demo-site .fashion-campaign p,
+.demo-site .restaurant-story p,
+.demo-site .construction-services p,
+.demo-site .consulting-hero p {
+  font-size: 15px;
+  line-height: 1.75;
+}
+.demo-site .demo-nav nav {
+  flex-wrap: wrap;
+}
+.demo-site .demo-nav nav a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+}
+@media (min-width: 651px) and (max-width: 1040px) {
+  .demo-site .demo-nav {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .demo-site .demo-nav nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 650px) {
+  .demo-site .demo-nav nav {
+    gap: 4px 14px;
+    justify-content: flex-start;
+  }
+  .demo-site .demo-nav {
+    gap: 8px 14px;
+  }
+  .demo-site .demo-nav .demo-button {
+    font-size: 13px;
+  }
+}

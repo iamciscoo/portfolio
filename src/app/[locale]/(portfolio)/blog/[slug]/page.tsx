@@ -10,6 +10,7 @@ import { Engagement } from "@/components/blog/engagement";
 import { Gallery } from "@/components/blog/gallery";
 import { Prose } from "@/components/blog/prose";
 import { Byline } from "@/components/blog/feed";
+import { ReadingMeter } from "@/components/blog/traffic";
 import { profile } from "@/content/profile";
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
@@ -50,9 +51,11 @@ export async function generateMetadata({ params }: Props) {
 export default async function Article({ params }: Props) {
   const post = await article((await params).slug);
   if (!post) return notFound();
-  const stats = await counts([post.id]);
-  const thread = await comments(post.id);
-  const t = await getTranslations("blog");
+  const [stats, thread, t] = await Promise.all([
+    counts([post.id]),
+    comments(post.id),
+    getTranslations("blog"),
+  ]);
   return (
     <article className="journal-detail">
       <Link href="/blog" className="journal-link">
@@ -68,11 +71,12 @@ export default async function Article({ params }: Props) {
           minutes: readingTime(post.body),
         }}
       />
-      <Gallery images={post.images} />
+      <Gallery images={post.images} priority />
       <Prose body={post.body} />
       {post.tags.length > 0 && (
         <p>{post.tags.map((tag) => "#" + tag).join("  ")}</p>
       )}
+      <ReadingMeter id={post.id} />
       <Engagement
         id={post.id}
         slug={post.slug}

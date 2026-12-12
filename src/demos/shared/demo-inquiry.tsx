@@ -31,11 +31,13 @@ export function DemoInquiry({
   label,
   className = "demo-button",
   initialMessage = "",
+  nights,
 }: {
   kind: "reserve" | "book" | "quote" | "consult";
   label?: string;
   className?: string;
   initialMessage?: string;
+  nights?: number;
 }) {
   const t = useTranslations("demo");
   const [open, setOpen] = useState(false);
@@ -72,9 +74,16 @@ export function DemoInquiry({
     setPreview(
       [
         String(form.get("name")),
-        date,
+        nights
+          ? date +
+            " → " +
+            new Date(Date.parse(date) + nights * 86400000)
+              .toISOString()
+              .slice(0, 10)
+          : date,
         String(form.get("time") || ""),
         kind === "reserve" ? `${form.get("guests")} · ${t("guests")}` : "",
+        String(form.get("message") || "").trim(),
       ].filter(Boolean),
     );
     setDone(true);

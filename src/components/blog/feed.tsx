@@ -76,7 +76,7 @@ export function Feed({
   }, [next, more, error]);
   return (
     <>
-      {items.map((post) => {
+      {items.map((post, index) => {
         const href = `/blog/${post.slug}`;
         return (
           <article key={post.id}>
@@ -84,7 +84,7 @@ export function Feed({
             <h2>
               <Link href={href}>{post.title}</Link>
             </h2>
-            <Gallery images={post.images} />
+            <Gallery images={post.images} priority={index === 0} />
             {post.body && (
               <p className="journal-excerpt">
                 {post.description || excerpt(post.body)}

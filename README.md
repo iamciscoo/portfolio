@@ -8,9 +8,9 @@ Light mode is the default; an explicitly saved dark preference is restored befor
 
 The mobile reading pass shortens repeated copy, improves type spacing and keeps hero text steady during gentle background movement. Inquiry templates sit directly above "Tell me what you need" and fill the editable brief immediately when selected. Em dashes are removed from tracked source and documentation. See `docs/MOBILE-CLARITY.md` for behavior and proof.
 
-A multilingual personal portfolio and interactive design studio with six industry concepts, built with Next.js App Router, React, TypeScript, Tailwind, next-intl, Motion, Radix Dialog, React Hook Form, Zod and Resend. Prepared for Vercel. The journal uses Supabase Auth, Postgres and private Storage. The rest of the portfolio can run independently.
+A multilingual personal portfolio and interactive design studio with [nine industry concepts](docs/STUDIO-PROMPTS.md), built with Next.js App Router, React, TypeScript, Tailwind, next-intl, Motion, Radix Dialog, React Hook Form, Zod and Resend. Prepared for Vercel. The journal uses Supabase Auth, Postgres and private Storage. The rest of the portfolio can run independently.
 
-The homepage has compact horizontal rails for real projects and concepts, with touch, keyboard and button navigation. PACE demonstrates an online shop with a sample basket; SAFIRI demonstrates a tour company with itineraries and enquiry previews. Every example offers a similar custom website for the visitor's brand. Mobile has a shorter hero and tap feedback. All published photography and Next Image responses use WebP. See `docs/COMPACT-STUDIO.md` for the design, new image prompts and verification scope.
+The homepage has compact horizontal rails for real projects and concepts, with touch, keyboard and button navigation. PACE demonstrates an online shop with a sample basket; SAFIRI demonstrates a tour company with itineraries and enquiry previews. B-SIDE has three original browser audio previews and Fiora calculates a custom bouquet price as you select stems. Every example offers a similar custom website for the visitor's brand. Mobile has a shorter hero and tap feedback. All published photography and Next Image responses use WebP. See `docs/COMPACT-STUDIO.md` for the design, new image prompts and verification scope.
 
 ## Docker and journal
 

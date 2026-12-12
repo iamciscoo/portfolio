@@ -63,6 +63,20 @@ try {
   assert.deepEqual(await visible(), []);
   assert.ok((await media()).error);
   assert.equal(await send(), "missing");
+  const token = randomUUID();
+  const track = (event, params = {}) =>
+    check(
+      guest.rpc("blog_track", {
+        secret,
+        network,
+        event,
+        target: id,
+        token,
+        ...params,
+      }),
+    );
+  assert.equal(await track("view"), false);
+  assert.ok((await guest.rpc("blog_insights", { ids: [id] })).error);
   await check(
     posts()
       .update({ published_at: new Date(Date.now() + 3600000).toISOString() })
@@ -77,6 +91,17 @@ try {
   );
   assert.deepEqual(await visible(), [{ id }]);
   assert.ok((await media()).data);
+  assert.equal(await track("view", { secret: "invalid" }), false);
+  assert.equal(await track("view"), true);
+  assert.equal(await track("view"), false);
+  assert.equal(await track("read"), false);
+  assert.equal(await track("share", { token: randomUUID() }), true);
+  const report = await check(
+    owner.rpc("blog_insights", { ids: [id], days: 7 }),
+  );
+  assert.equal(report.posts[id].views, 1);
+  assert.equal(report.posts[id].reads, 0);
+  assert.equal(report.posts[id].shares, 1);
   assert.equal(await send({ secret: "wrong" }), "denied");
   assert.equal(await send(), "ok");
   assert.equal(await send(), "ok");

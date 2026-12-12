@@ -6,6 +6,9 @@ import { configured, editor } from "@/lib/blog/server";
 import { bucket, type Post } from "@/lib/blog/model";
 import { logout } from "@/lib/blog/admin";
 import { Login, Control } from "@/components/blog/controls";
+import { Insights, type Report } from "@/components/blog/insights";
+import { profile } from "@/content/profile";
+import "./signin.css";
 import { Editor } from "@/components/blog/editor";
 import "@/components/blog/journal.css";
 import "@/components/blog/admin.css";
@@ -17,6 +20,9 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 type DB = NonNullable<Awaited<ReturnType<typeof editor>>>;
 const tabs = ["Posts", "Comments", "Reactions", "Images"];
+function metric(n: number, label: string) {
+  return n + " " + label + (n === 1 ? "" : "s");
+}
 const size = 20;
 const stamp = (value: string) =>
   new Date(value).toLocaleString("en-GB", {
@@ -27,29 +33,41 @@ const stamp = (value: string) =>
     minute: "2-digit",
   });
 
-async function List({ db, tab, page }: { db: DB; tab: string; page: number }) {
+async function List({
+  db,
+  tab,
+  page,
+  days,
+}: {
+  db: DB;
+  tab: string;
+  page: number;
+  days: number;
+}) {
   const now = new Date();
   const start = (page - 1) * size,
     end = start + size - 1;
   const pager = (total: number) => (
     <div className="editor-toolbar">
       {page > 1 && (
-        <Link href={`/admin?tab=${tab}&page=${page - 1}`}>Previous</Link>
+        <Link href={`/admin?tab=${tab}&days=${days}&page=${page - 1}`}>
+          Previous
+        </Link>
       )}
       {total > end + 1 && (
-        <Link href={`/admin?tab=${tab}&page=${page + 1}`}>Next</Link>
+        <Link href={`/admin?tab=${tab}&days=${days}&page=${page + 1}`}>
+          Next
+        </Link>
       )}
       {!total && <p>No {tab.toLowerCase()} yet.</p>}
     </div>
   );
   if (tab === "Images") {
-    const { data, error } = await db.storage
-      .from(bucket)
-      .list("", {
-        limit: size + 1,
-        offset: start,
-        sortBy: { column: "created_at", order: "desc" },
-      });
+    const { data, error } = await db.storage.from(bucket).list("", {
+      limit: size + 1,
+      offset: start,
+      sortBy: { column: "created_at", order: "desc" },
+    });
     if (error) throw Error("Image library unavailable");
     return (
       <>
@@ -81,14 +99,22 @@ async function List({ db, tab, page }: { db: DB; tab: string; page: number }) {
       .order("updated_at", { ascending: false })
       .range(start, end);
     if (error) throw Error("Post list unavailable");
+    const { data: metrics } = await db.rpc("blog_insights", {
+      ids: data.map((p) => p.id),
+      days,
+    });
+    const report = metrics as Report | null;
     return (
       <>
+        <Insights now={now.getTime()} report={report} days={days} />
         {data.map((p) => {
+          const stats = report?.posts[p.id];
           const cover = (p.images as Post["images"])[0];
           const state = !p.published_at
             ? "Draft"
-            : (new Date(p.published_at) > now ? "Scheduled · " : "Published · ") +
-              stamp(p.published_at);
+            : (new Date(p.published_at) > now
+                ? "Scheduled · "
+                : "Published · ") + stamp(p.published_at);
           return (
             <div key={p.id} className="editor-item editor-post">
               <div className="editor-thumb">
@@ -107,9 +133,21 @@ async function List({ db, tab, page }: { db: DB; tab: string; page: number }) {
               <div>
                 <Link href={"/admin?edit=" + p.id}>{p.title}</Link>
                 <p>{state}</p>
+                {report &&
+                  p.published_at &&
+                  new Date(p.published_at) <= now && (
+                    <p>
+                      <strong>
+                        {metric(stats?.views ?? 0, "view")} ·{" "}
+                        {metric(stats?.reads ?? 0, "read")} ·{" "}
+                        {metric(stats?.shares ?? 0, "share action")}
+                      </strong>{" "}
+                      · {days} days
+                    </p>
+                  )}
                 <p>
-                  {p.blog_comments[0].count} comments ·{" "}
-                  {p.blog_reactions[0].count} reactions
+                  {metric(p.blog_comments[0].count, "comment")} ·{" "}
+                  {metric(p.blog_reactions[0].count, "reaction")}
                 </p>
               </div>
               <div className="editor-post-actions">
@@ -164,7 +202,12 @@ async function List({ db, tab, page }: { db: DB; tab: string; page: number }) {
 export default async function Admin({
   searchParams,
 }: {
-  searchParams: Promise<{ edit?: string; tab?: string; page?: string }>;
+  searchParams: Promise<{
+    edit?: string;
+    tab?: string;
+    page?: string;
+    days?: string;
+  }>;
 }) {
   if (!configured())
     return (
@@ -176,11 +219,36 @@ export default async function Admin({
   const db = await editor();
   if (!db)
     return (
-      <main className="journal">
-        <Login />
+      <main className="journal writer-door">
+        <div className="writer-cover">
+          <Image
+            src={profile.photos.hero.src}
+            fill
+            sizes="(max-width:680px) 96vw, 1100px"
+            alt=""
+            loading="eager"
+            fetchPriority="high"
+          />
+          <Link href="/" prefetch={false} aria-label="Cisco home">
+            cisco<sup>*</sup>
+          </Link>
+          <div>
+            <span>Francis Mwambene</span>
+            <p>
+              Between <br />
+              two shores.
+            </p>
+          </div>
+        </div>
+        <div className="writer-form">
+          <Login />
+          <Link href="/blog" prefetch={false}>
+            ← Back to the blog
+          </Link>
+        </div>
       </main>
     );
-  const { edit, tab = "Posts", page } = await searchParams;
+  const { edit, tab = "Posts", page, days } = await searchParams;
   if (!tabs.includes(tab)) notFound();
   let post: Post | undefined;
   if (edit && edit !== "new") {
@@ -223,6 +291,7 @@ export default async function Admin({
         <List
           db={db}
           tab={tab}
+          days={days === "7" ? 7 : 30}
           page={Math.max(1, parseInt(page || "1", 10) || 1)}
         />
       )}

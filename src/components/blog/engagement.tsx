@@ -4,6 +4,7 @@ import { Heart, MessageCircle, Send, SmilePlus } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { discussion, heart, reactToPost, reply } from "@/lib/blog/actions";
 import { kinds, type Comment, type Count, type Kind } from "@/lib/blog/model";
+import { Link } from "@/i18n/navigation";
 import { Share } from "./share";
 
 export function Engagement({
@@ -90,17 +91,15 @@ export function Engagement({
     <div className="conversation">
       <div className="journal-row">
         {reaction("like")}
-        <button
+        <Link
+          className="comment-jump"
           aria-label={t("comments")}
-          onClick={() =>
-            document
-              .getElementById("comments")
-              ?.scrollIntoView({ block: "start" })
-          }
+          prefetch={false}
+          href={"/blog/" + slug + "#comments"}
         >
           <MessageCircle size={20} />
           {total}
-        </button>
+        </Link>
         <button
           aria-expanded={tray}
           aria-label={t("react")}
@@ -111,7 +110,7 @@ export function Engagement({
             .filter((c) => c.kind !== "comments" && c.kind !== "like")
             .reduce((n, c) => n + c.total, 0) || null}
         </button>
-        <Share path={`/${locale}/blog/${slug}`} title={title} />
+        <Share id={id} path={`/${locale}/blog/${slug}`} title={title} />
       </div>
       {tray && (
         <div className="journal-row emoji-tray">
@@ -120,98 +119,98 @@ export function Engagement({
       )}
       {thread && (
         <section className="discussion" id="comments">
-        <h3>
-          {t("comments")} ({total})
-        </h3>
-        <ol className="discussion-list">
-          {comments.map((c) => (
-            <li key={c.id} className="discussion-item">
-              <span className="discussion-avatar" aria-hidden="true">
-                {c.name.trim().charAt(0).toUpperCase()}
-              </span>
-              <div className="discussion-body">
-                <p className="discussion-meta">
-                  <strong>{c.name}</strong>
-                  <time dateTime={c.created_at}>{date(c.created_at)}</time>
-                </p>
-                <p className="discussion-message">{c.message}</p>
-              </div>
-              {canHeart && (
-                <button
-                  type="button"
-                  className="discussion-heart"
-                  aria-label={t("likeComment")}
-                  disabled={pending}
-                  onClick={() => heartOnce(c.id)}
-                >
-                  <Heart size={14} />
-                  {c.likes ?? 0}
-                </button>
-              )}
-            </li>
-          ))}
-        </ol>
-        {!comments.length && (
-          <p className="discussion-empty">{t("noComments")}</p>
-        )}
-        {comments.length < total && (
-          <button
-            className="discussion-more"
-            disabled={pending}
-            onClick={() =>
+          <h3>
+            {t("comments")} ({total})
+          </h3>
+          <ol className="discussion-list">
+            {comments.map((c) => (
+              <li key={c.id} className="discussion-item">
+                <span className="discussion-avatar" aria-hidden="true">
+                  {c.name.trim().charAt(0).toUpperCase()}
+                </span>
+                <div className="discussion-body">
+                  <p className="discussion-meta">
+                    <strong>{c.name}</strong>
+                    <time dateTime={c.created_at}>{date(c.created_at)}</time>
+                  </p>
+                  <p className="discussion-message">{c.message}</p>
+                </div>
+                {canHeart && (
+                  <button
+                    type="button"
+                    className="discussion-heart"
+                    aria-label={t("likeComment")}
+                    disabled={pending}
+                    onClick={() => heartOnce(c.id)}
+                  >
+                    <Heart size={14} />
+                    {c.likes ?? 0}
+                  </button>
+                )}
+              </li>
+            ))}
+          </ol>
+          {!comments.length && (
+            <p className="discussion-empty">{t("noComments")}</p>
+          )}
+          {comments.length < total && (
+            <button
+              className="discussion-more"
+              disabled={pending}
+              onClick={() =>
+                run(async () => {
+                  const next = await discussion(id, comments.length);
+                  setComments((old) => [...old, ...next.items]);
+                  setCanHeart(next.hearts);
+                })
+              }
+            >
+              {t("more")}
+            </button>
+          )}
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              const form = event.currentTarget;
               run(async () => {
-                const next = await discussion(id, comments.length);
-                setComments((old) => [...old, ...next.items]);
-                setCanHeart(next.hearts);
-              })
-            }
+                const result = await reply(id, new FormData(form));
+                if (result === "ok") {
+                  form.reset();
+                  setNotice(t("sent"));
+                } else
+                  setNotice(
+                    t(
+                      result === "invalid" || result === "limited"
+                        ? result
+                        : "failed",
+                    ),
+                  );
+              });
+            }}
           >
-            {t("more")}
-          </button>
-        )}
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            const form = event.currentTarget;
-            run(async () => {
-              const result = await reply(id, new FormData(form));
-              if (result === "ok") {
-                form.reset();
-                setNotice(t("sent"));
-              } else
-                setNotice(
-                  t(
-                    result === "invalid" || result === "limited"
-                      ? result
-                      : "failed",
-                  ),
-                );
-            });
-          }}
-        >
-          <input
-            required
-            name="name"
-            aria-label={t("name")}
-            placeholder={t("name")}
-            maxLength={50}
-          />
-          <input hidden name="website" tabIndex={-1} autoComplete="off" />
-          <textarea
-            required
-            name="message"
-            rows={3}
-            maxLength={1500}
-            aria-label={t("message")}
-            placeholder={t("message")}
-          />
-          <p>{t("review")}</p>
-          <button className="button small" disabled={pending}>
-            <Send size={15} />
-            {common("send")}
-          </button>
-        </form>
-      </section>
+            <input
+              required
+              name="name"
+              aria-label={t("name")}
+              placeholder={t("name")}
+              maxLength={50}
+            />
+            <input hidden name="website" tabIndex={-1} autoComplete="off" />
+            <textarea
+              required
+              name="message"
+              rows={3}
+              maxLength={1500}
+              aria-label={t("message")}
+              placeholder={t("message")}
+            />
+            <p>{t("review")}</p>
+            <button className="button small" disabled={pending}>
+              <Send size={15} />
+              {common("send")}
+            </button>
+          </form>
+        </section>
       )}
       <p role="status">{notice}</p>
     </div>

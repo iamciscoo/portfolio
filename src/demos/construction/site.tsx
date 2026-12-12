@@ -7,6 +7,7 @@ import { construction as c, capabilities, builds, team } from "./content";
 import { Collection } from "../shared/collection";
 import { DemoInquiry } from "../shared/demo-inquiry";
 import "./style.css";
+import { Phases } from "./phases";
 export async function ConstructionSite({ locale }: { locale: Locale }) {
   const t = await getTranslations("demo");
   return (
@@ -86,6 +87,7 @@ export async function ConstructionSite({ locale }: { locale: Locale }) {
             />
           </div>
         </section>
+        <Phases locale={locale} />
         <section id="company" className="construction-company demo-wrap">
           <div className="demo-image">
             <Image

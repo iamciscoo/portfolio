@@ -7,6 +7,7 @@ import { fashion as c, shoots } from "./content";
 import { Collection } from "../shared/collection";
 import { DemoInquiry } from "../shared/demo-inquiry";
 import "./style.css";
+import { Lookbook } from "./lookbook";
 export async function FashionSite({ locale }: { locale: Locale }) {
   const t = await getTranslations("demo");
   return (
@@ -85,22 +86,7 @@ export async function FashionSite({ locale }: { locale: Locale }) {
             </div>
           </div>
         </section>
-        <section id="campaign" className="fashion-campaign demo-wrap">
-          <div className="demo-image">
-            <Image
-              src="/images/demos/fashion3.webp"
-              alt={text(c.campaign, locale)}
-              fill
-              sizes="(max-width: 650px) 90vw, 50vw"
-            />
-          </div>
-          <div>
-            <span className="demo-label">03 / {t("projects")}</span>
-            <h2>{text(c.campaign, locale)}</h2>
-            <p>{text(c.campaignBody, locale)}</p>
-            <DemoInquiry kind="book" />
-          </div>
-        </section>
+        <Lookbook locale={locale} />
         <section id="representation" className="fashion-contact demo-wrap">
           <div>
             <span className="demo-label">{text(c.representation, locale)}</span>

@@ -84,7 +84,7 @@
     "projects": "Websites I've worked on.",
     "projectsIntro": "Explore the platforms and websites I’ve worked on, what they do, and my contribution to each.",
     "studio": "Small worlds.\nBig possibilities.",
-    "studioIntro": "Six industries. Six identities. Explore working website concepts that I can adapt for your business.",
+    "studioIntro": "Nine industries. Nine identities. Explore working website concepts that I can adapt for your business.",
     "services": "Need a website?\nComputer giving you trouble?",
     "servicesIntro": "Websites, full-stack products and practical software support - including Windows, applications and game setup.",
     "contact": "Tell me what\nyou need.",
@@ -120,7 +120,7 @@
     "mobile": "The mobile experience",
     "desktop": "The desktop experience",
     "conceptsTitle": "Want to see a few more ideas?",
-    "conceptsBody": "I've put together six concept websites, including a shop and a tour company. Try them out, then tell me which style fits what you have in mind.",
+    "conceptsBody": "I've put together nine concept websites, including a shop and a tour company. Try them out, then tell me which style fits what you have in mind.",
     "conceptsLink": "Explore concept websites",
     "conceptsNote": "These are demo brands, not client projects. I can adapt a similar idea for your business."
   },
@@ -135,6 +135,9 @@
     "more": "Your industry could be next.",
     "moreBody": "Have a different kind of business? Let's build a digital experience with its own point of view.",
     "shop": "Online shop",
+    "records": "Record shop",
+    "flowers": "Floral studio",
+    "hotel": "Boutique hotel",
     "tours": "Tours & travel"
   },
   "form": {
@@ -340,7 +343,7 @@
     },
     "studio": {
       "title": "Website Design Concepts | Cisco Studio",
-      "description": "Try six interactive website concepts for restaurants, fashion, construction, consulting, shops, and tours. Discuss a website adapted to your business."
+      "description": "Explore nine interactive websites, from a Tanzanian tour company to a record shop and a florist. Try a design for your business."
     },
     "services": {
       "title": "Website Development & Software Support | Cisco",
@@ -375,7 +378,6 @@
     "more": "Load more",
     "minutes": "{n} min read",
     "react": "React",
-    "signin": "Sign in",
     "editor": "Editor",
     "back": "All entries",
     "next": "Next image",

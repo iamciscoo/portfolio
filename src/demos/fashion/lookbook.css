@@ -1,0 +1,52 @@
+.amara-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 390px;
+}
+.amara-strip button {
+  position: relative;
+}
+.amara-strip img {
+  width: 100%;
+  aspect-ratio: 0.86;
+  object-fit: cover;
+  opacity: 0.58;
+  transition: opacity 0.18s ease-out;
+}
+.amara-strip button[aria-pressed="true"] img {
+  opacity: 1;
+  outline: 1px solid;
+  outline-offset: 4px;
+  filter: none;
+}
+.amara-strip svg {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  color: #111;
+  background: white;
+}
+.amara-tone {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: #fff;
+  color: #161616;
+  padding: 12px 19px;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 44px;
+}
+.amara-pin {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  min-height: 44px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .amara-strip button:hover img {
+    opacity: 1;
+  }
+}

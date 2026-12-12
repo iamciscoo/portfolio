@@ -69,8 +69,10 @@
     background 0.2s,
     transform 0.2s;
 }
-.demo-button:hover {
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .demo-button:hover {
+    transform: translateY(-2px);
+  }
 }
 .demo-nav {
   display: flex;

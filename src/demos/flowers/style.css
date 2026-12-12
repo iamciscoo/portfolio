@@ -1,0 +1,146 @@
+.fiora {
+  background: #fcf4e3;
+  color: #54182a;
+}
+.fiora header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: 1px solid #54182a42;
+  margin-bottom: clamp(20px, 4vw, 60px);
+  padding-block: 20px;
+}
+.fiora header span {
+  font-size: 13px;
+  font-weight: 600;
+}
+.fiora header strong {
+  font:
+    italic 48px/1 Georgia,
+    serif;
+  letter-spacing: -0.08em;
+}
+.fiora header svg {
+  justify-self: end;
+}
+.fiora-builder {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  align-items: center;
+  gap: 7%;
+}
+.fiora-picture {
+  position: relative;
+  aspect-ratio: 0.91;
+  border-radius: 50% 50% 5px 5px;
+  overflow: hidden;
+}
+.fiora-picture img {
+  object-fit: cover;
+}
+.fiora-copy h1 {
+  font:
+    italic clamp(55px, 6.6vw, 102px)/1 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+  margin: 20px 0;
+}
+.fiora-copy > p {
+  font-size: 16px;
+  max-width: 42ch;
+  margin-bottom: 28px;
+  opacity: 0.9;
+}
+.fiora-line,
+.fiora-total,
+.fiora-reset {
+  display: flex;
+  align-items: center;
+}
+.fiora-line {
+  gap: 10px;
+  border-top: 1px solid #54182a42;
+  padding: 14px 0;
+  font-weight: 620;
+  font-size: 17px;
+}
+.fiora-line span {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border: 1px solid #54182a44;
+  border-radius: 50%;
+}
+.fiora-line div {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.fiora-line small {
+  display: block;
+  font-weight: 500;
+  font-size: 12px;
+}
+.fiora-line button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #54182a55;
+  min-width: 42px;
+  height: 42px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fiora-line button:hover:not(:disabled) {
+    background: #54182a;
+    color: #fff4db;
+  }
+}
+.fiora-line button:disabled {
+  cursor: default;
+}
+.fiora-line b {
+  min-width: 2ch;
+  text-align: center;
+  font-size: 14px;
+}
+.fiora-total {
+  justify-content: space-between;
+  padding: 18px 22px;
+  background: #54182a;
+  color: #fcf4e3;
+  border-radius: 12px;
+  font-size: 20px;
+}
+.fiora-reset {
+  gap: 8px;
+  font-size: 13px;
+  min-height: 44px;
+  margin: 0;
+}
+@media (max-width: 780px) {
+  .fiora-builder {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .fiora-picture {
+    aspect-ratio: 1.45;
+    border-radius: 50% 50% 4px 4px/75% 75% 4px 4px;
+  }
+  .fiora header strong {
+    font-size: 38px;
+  }
+  .fiora header span {
+    font-size: 11px;
+    max-width: 9ch;
+  }
+  .fiora-copy h1 {
+    font-size: clamp(44px, 10vw, 62px);
+    margin: 14px 0;
+  }
+  .fiora-line {
+    gap: 6px;
+    font-size: 15px;
+  }
+  .fiora-total {
+    font-size: 17px;
+  }
+}

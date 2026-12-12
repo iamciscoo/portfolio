@@ -1,0 +1,61 @@
+.north-choice {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 0;
+  text-align: left;
+  font-size: clamp(16px, 1.4vw, 21px);
+  line-height: 1.4;
+  border-bottom: 1px solid #173b3550;
+}
+.north-choice span {
+  flex-shrink: 0;
+  font: 13px monospace;
+}
+.north-choice svg {
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 0.18s ease-out;
+}
+.north-choice[aria-pressed="true"] {
+  font-weight: 700;
+  border-color: #173b35;
+}
+.north-choice[aria-pressed="true"] svg {
+  transform: rotate(45deg);
+}
+.consulting-challenges h2 {
+  margin-bottom: 32px;
+}
+.north-result {
+  background: #133e35;
+  color: #f0f4e9;
+  padding: clamp(24px, 4vw, 56px);
+}
+.north-result h3 {
+  margin: 18px 0;
+  font:
+    clamp(30px, 3vw, 48px)/1.08 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+.north-result p {
+  font-size: 15px;
+  opacity: 0.9;
+  line-height: 1.8;
+}
+.north-person {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-block: 28px;
+  font-size: 14px;
+}
+.north-person img {
+  border-radius: 50%;
+}
+.north-person b {
+  display: block;
+  font-size: 17px;
+}

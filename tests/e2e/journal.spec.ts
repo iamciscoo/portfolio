@@ -1,14 +1,35 @@
 import { test, expect } from "./fixtures";
 import { createClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
+import sharp from "sharp";
 import AxeBuilder from "@axe-core/playwright";
+
+test("the public blog always links to the localized editor", async ({
+  page,
+}) => {
+  for (const [locale, name] of Object.entries({
+    en: "Editor",
+    es: "Editor",
+    fr: "Éditeur",
+    ru: "Редактор",
+    sw: "Mhariri",
+  })) {
+    await page.goto(`/${locale}/blog`);
+    await expect(page.getByRole("link", { name, exact: true })).toHaveAttribute(
+      "href",
+      `/${locale}/admin`,
+    );
+  }
+});
 
 test("journal and admin fit phones and desktops", async ({ page }) => {
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     for (const path of ["/en", "/en/blog", "/en/admin"]) {
       await page.goto(path);
-      await expect(page.locator("h1")).toBeVisible();
+      await expect(
+        page.locator(path === "/en/blog" ? ".journal-author" : "h1"),
+      ).toBeVisible();
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);
@@ -53,16 +74,24 @@ test("publish, read, react, moderate, and delete locally", async ({
   try {
     await page.goto("/en/admin");
     await page.getByLabel("Email").fill(email!);
-    await page.getByLabel("Password").fill(password!);
+    await page.getByLabel("Password", { exact: true }).fill(password!);
     await button("Sign in").click();
     await link("New post").click();
     await page.getByLabel("Title").fill(title);
     await page
       .getByLabel("Post text")
       .fill("A **short** note about the view from the water.");
-    await page
-      .locator("input[type=file]")
-      .setInputFiles("public/images/profile/cisco-boat-smile.webp");
+    await button("Preview text").click();
+    await expect(page.locator(".journal-prose strong")).toHaveText("short");
+    await button("Edit text").click();
+    await page.locator("input[type=file]").setInputFiles({
+      name: "cover.png",
+      mimeType: "image/png",
+      buffer: await sharp("public/images/profile/cisco-boat-smile.webp")
+        .resize(1600, 1000)
+        .png({ compressionLevel: 0 })
+        .toBuffer(),
+    });
     await expect(page.getByRole("status")).toContainText("Image uploaded");
     const img = page.locator(".editor-photo img");
     await expect
@@ -76,7 +105,13 @@ test("publish, read, react, moderate, and delete locally", async ({
     expect((await visitor.request.get(path)).status()).toBe(404);
     await visitor.goto("/en/blog");
     await expect(visitor.getByText(title)).toHaveCount(0);
-    await page.locator("input[type=datetime-local]").fill("2099-12-01T10:00");
+    await page.locator(".schedule-trigger").click();
+    await button("Next month").click();
+    await page
+      .locator(".schedule-grid button:not([data-outside])")
+      .nth(9)
+      .click();
+    await button("Done").click();
     await button("Schedule").click();
     await expect(page.getByRole("status")).toHaveText("Scheduled");
     await visitor.reload();
@@ -86,6 +121,9 @@ test("publish, read, react, moderate, and delete locally", async ({
     await visitor.reload();
     await visitor.getByRole("link", { name: title }).click();
     await expect(visitor.locator("h1")).toHaveText(title);
+    const photo = await visitor.request.get(path);
+    expect(photo.headers()["content-type"]).toBe("image/webp");
+    expect((await photo.body()).subarray(8, 12).toString()).toBe("WEBP");
     await expect(visitor.locator(".journal-prose strong")).toHaveText("short");
     await expect
       .poll(() =>
@@ -94,6 +132,15 @@ test("publish, read, react, moderate, and delete locally", async ({
           .evaluate((el: HTMLImageElement) => el.naturalWidth),
       )
       .toBeGreaterThan(0);
+    await visitor.bringToFront();
+    await visitor.locator(".journal-prose").scrollIntoViewIfNeeded();
+    const read = visitor.waitForResponse(
+      (r) =>
+        r.url().endsWith("/api/blog/traffic") &&
+        r.request().postDataJSON().event === "read",
+      { timeout: 19000 },
+    );
+    expect((await read).status()).toBe(204);
     await button("Like", visitor).click();
     await expect(button("Like", visitor)).toHaveAttribute(
       "aria-pressed",
@@ -107,7 +154,7 @@ test("publish, read, react, moderate, and delete locally", async ({
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
       .analyze();
     expect(scan.violations.map((v) => v.id)).toEqual([]);
-    await button("Comments", visitor).click();
+    await visitor.getByRole("link", { name: "Comments", exact: true }).click();
     await visitor.getByLabel("Your name").fill("Reader");
     await visitor.getByLabel("Leave a comment").fill("My comment " + title);
     await button("Send message", visitor).click();
@@ -123,7 +170,7 @@ test("publish, read, react, moderate, and delete locally", async ({
       "aria-pressed",
       "true",
     );
-    await button("Comments", visitor).click();
+    await visitor.getByRole("link", { name: "Comments", exact: true }).click();
     await expect(visitor.getByText("My comment " + title)).toBeVisible();
     page.on("dialog", (dialog) => dialog.accept());
     await row.getByText("Delete").click();
@@ -135,6 +182,16 @@ test("publish, read, react, moderate, and delete locally", async ({
     await expect(row).toHaveCount(1);
     await link("Posts").click();
     await expect(row.getByText("Edit")).toBeVisible();
+    await expect(row).toContainText("1 read");
+    await page.screenshot({ path: "tmp/post-insights.png" });
+    await page.setViewportSize({ width: 320, height: 820 });
+    await link("7 days").click();
+    await expect(link("7 days")).toHaveAttribute("aria-current", "true");
+    await expect(page.locator(".insights")).toContainText("Read rate");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+    await page.screenshot({ path: "tmp/post-insights-mobile.png" });
     await row.getByText("Delete").click();
     await expect(row).toHaveCount(0);
     expect(
@@ -147,7 +204,7 @@ test("publish, read, react, moderate, and delete locally", async ({
     await tile.getByText("Delete").click();
     await expect(tile).toHaveCount(0);
     await button("Sign out").click();
-    await expect(page.getByLabel("Password")).toBeVisible();
+    await expect(page.getByLabel("Password", { exact: true })).toBeVisible();
   } finally {
     await visitorContext.close();
     await db.auth.signInWithPassword({ email: email!, password: password! });
@@ -206,9 +263,17 @@ test("feed loads past tied publication dates and copies the article URL", async 
       .filter({ hasText: post.title });
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.bringToFront();
-    if (!(await page.evaluate(() => !!navigator.share))) {
+    {
       await entry.getByRole("button", { name: "Share" }).click();
-      await expect(entry.getByRole("status")).toHaveText("Link copied");
+      const dialog = page.getByRole("dialog");
+      await expect(dialog.locator("a svg")).toHaveCount(6);
+      await page.screenshot({ path: "tmp/share-check.png" });
+      await page.setViewportSize({ width: 320, height: 580 });
+      await expect(dialog).toBeInViewport({ ratio: 1 });
+      await page.screenshot({ path: "tmp/share-mobile.png" });
+      await dialog.getByRole("button", { name: "Copy", exact: true }).click();
+      await expect(dialog.getByText("Link copied")).toBeVisible();
+      await page.keyboard.press("Escape");
       expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
         baseURL + "/en/blog/" + post.slug,
       );

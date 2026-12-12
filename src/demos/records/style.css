@@ -1,0 +1,121 @@
+.bs-records {
+  background: #121314;
+  color: #fff8ee;
+}
+.bs-records header,
+.bs-records strong,
+.bs-list > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bs-records header {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-block: 26px;
+  margin-bottom: clamp(24px, 4vw, 64px);
+  border-bottom: 1px solid #ffffff3d;
+}
+.bs-records strong {
+  font-size: clamp(23px, 3vw, 40px);
+  letter-spacing: -0.065em;
+  font-weight: 800;
+}
+.bs-records strong svg {
+  color: #ff7028;
+  width: 1em;
+  height: 1em;
+}
+.bs-records header span,
+.bs-records small,
+.bs-sleeve span {
+  font: 12px monospace;
+  letter-spacing: 0.04em;
+}
+.bs-stage {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+.bs-sleeve {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.bs-sleeve img {
+  object-fit: cover;
+}
+.bs-sleeve span {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  background: #ff7028;
+  color: #121314;
+  padding: 6px 12px;
+}
+.bs-list .demo-label {
+  color: #ff864a;
+}
+.bs-list h1 {
+  font-size: clamp(60px, 7.3vw, 114px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.075em;
+  max-width: 8ch;
+  margin: 28px 0;
+}
+.bs-list p {
+  max-width: 38ch;
+  font-size: 16px;
+  margin-bottom: 32px;
+}
+.bs-list > button {
+  font-size: clamp(15px, 1.45vw, 19px);
+  font-weight: 600;
+  padding: 14px 0;
+  border-top: 1px solid #fff4;
+  width: 100%;
+}
+.bs-list > button span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: 38px;
+  border-radius: 50%;
+  background: #343638;
+}
+.bs-list small {
+  margin-left: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bs-list > button:hover span {
+    background: #ff7028;
+    color: #111;
+  }
+}
+.bs-list > button[aria-pressed="true"] span {
+  background: #ff7028;
+  color: #111;
+}
+@media (max-width: 780px) {
+  .bs-stage {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .bs-sleeve {
+    aspect-ratio: 1.6;
+  }
+  .bs-list h1 {
+    max-width: none;
+    font-size: clamp(42px, 10vw, 62px);
+    margin: 14px 0;
+  }
+  .bs-records header span,
+  .bs-list small {
+    font-size: 10px;
+  }
+  .bs-list p {
+    margin-bottom: 20px;
+  }
+}

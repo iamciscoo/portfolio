@@ -171,7 +171,7 @@ export const shoots = [
       "Éditorial",
       "Editorial",
     ),
-    image: "/images/demos/fashion2.webp",
+    image: "/images/demos/still.webp",
     description: l(
       "Form, texture and an independent creative direction.",
       "Форма, текстура и самостоятельное творческое направление.",

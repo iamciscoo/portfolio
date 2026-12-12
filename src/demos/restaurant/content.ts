@@ -111,7 +111,7 @@ export const menu = [
           "Labneh au citron, graines grillées, huile aux herbes",
           "Labneh de limón, semillas tostadas, aceite de hierbas",
         ),
-        price: "18,000",
+        price: 18000,
       },
       {
         name: l(
@@ -128,7 +128,7 @@ export const menu = [
           "Pain au levain, beurre pimenté, citron vert",
           "Pan de masa madre, mantequilla de chile, lima",
         ),
-        price: "24,000",
+        price: 24000,
       },
       {
         name: l(
@@ -145,7 +145,7 @@ export const menu = [
           "Basilic, fromage frais, échalotes croustillantes",
           "Albahaca, queso cremoso, chalotas crujientes",
         ),
-        price: "16,000",
+        price: 16000,
       },
     ],
   },
@@ -174,7 +174,7 @@ export const menu = [
           "Poisson poêlé, riz à la noix de coco, légumes aux agrumes",
           "Pescado a la plancha, arroz con coco, verduras cítricas",
         ),
-        price: "42,000",
+        price: 42000,
       },
       {
         name: l(
@@ -191,7 +191,7 @@ export const menu = [
           "Purée soyeuse, légumes racines rôtis, jus au vin rouge",
           "Puré cremoso, raíces asadas, jugo de vino tinto",
         ),
-        price: "48,000",
+        price: 48000,
       },
       {
         name: l(
@@ -208,7 +208,7 @@ export const menu = [
           "Légumes de saison, fromage affiné, citron",
           "Verduras de temporada, queso curado, limón",
         ),
-        price: "32,000",
+        price: 32000,
       },
     ],
   },
@@ -237,7 +237,7 @@ export const menu = [
           "Fruit de la passion, crumble à la noix de coco",
           "Maracuyá, crumble de coco",
         ),
-        price: "14,000",
+        price: 14000,
       },
       {
         name: l(
@@ -254,7 +254,7 @@ export const menu = [
           "Glace à la vanille, fleur de sel",
           "Helado de vainilla, sal marina",
         ),
-        price: "16,000",
+        price: 16000,
       },
     ],
   },

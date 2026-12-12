@@ -1,0 +1,197 @@
+.bs-crate,
+.bs-add,
+.bs-cover span,
+.bs-deck button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.bs-crate {
+  padding: 0 16px;
+  background: #ff7028;
+  color: #121314;
+  border-radius: 28px;
+}
+.bs-deck {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+.bs-deck button {
+  width: 44px;
+  border: 1px solid #fff4;
+  border-radius: 50%;
+}
+.bs-meter {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 3px;
+}
+.bs-meter i {
+  flex: 1;
+  background: #777;
+}
+.bs-review {
+  flex-wrap: wrap;
+  padding-block: 10px;
+  margin: 38px auto 0;
+  display: flex;
+  width: min(100%, 460px);
+  min-height: 54px;
+  padding-inline: 24px;
+}
+.bs-review b {
+  margin-left: auto;
+}
+.bs-meter[data-playing="true"] i {
+  background: #ff7028;
+}
+
+.bs-stock,
+.bs-shop {
+  padding-block: clamp(54px, 7vw, 110px);
+}
+.bs-stock {
+  margin-top: clamp(44px, 6vw, 88px);
+  background: #fff8ee;
+  color: #171719;
+}
+.bs-records h2 {
+  font-size: clamp(44px, 5.8vw, 82px);
+  letter-spacing: -0.07em;
+  font-weight: 800;
+  line-height: 1.04;
+  margin: 16px 0 42px;
+}
+.bs-rack {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4%;
+}
+.bs-cover {
+  display: block;
+  width: 87%;
+  position: relative;
+  isolation: isolate;
+  margin-bottom: 24px;
+}
+.bs-cover img {
+  width: 100%;
+  height: auto;
+  box-shadow:
+    0 3px 4px #0002,
+    0 12px 20px #0002;
+}
+.bs-cover::before {
+  content: "";
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(#0000 0 2px, #ffffff1a 3px),
+    conic-gradient(#101010, #494949, #050505, #2a2a2a, #111);
+  z-index: -1;
+  transform: translateX(14%);
+  transition: transform 0.23s ease-out;
+}
+.bs-cover[aria-pressed="true"]:before {
+  transform: translateX(18%);
+}
+.bs-cover span {
+  position: absolute;
+  inset: auto auto 12px 12px;
+  width: 44px;
+  background: white;
+  border-radius: 50%;
+}
+.bs-cover[aria-pressed="true"] span,
+.bs-add[aria-pressed="true"] {
+  background: #ff7028;
+}
+.bs-rack h3 {
+  font-size: clamp(23px, 2.4vw, 36px);
+  letter-spacing: -0.055em;
+  font-weight: 760;
+}
+.bs-rack article {
+  font-size: 14px;
+}
+.bs-add {
+  margin-top: 18px;
+  border: 1px solid;
+  width: 100%;
+}
+.bs-shop {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 8%;
+}
+.bs-shop img {
+  width: 100%;
+  aspect-ratio: 1.32;
+  object-fit: cover;
+}
+.bs-hours,
+.bs-dialog > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #fff5;
+  padding-block: 18px;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.bs-dialog > div {
+  border-color: var(--line);
+}
+.bs-dialog > p {
+  margin: 18px 0;
+  font-size: 14px;
+}
+.bs-dialog > div div {
+  margin-right: auto;
+}
+.bs-dialog > div button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bs-cover:hover:before {
+    transform: translateX(18%);
+  }
+  .bs-add:hover,
+  .bs-cover:hover span {
+    background: #121314;
+    color: white;
+  }
+  .bs-deck button:hover {
+    color: #ff7028;
+  }
+}
+@media (max-width: 720px) {
+  .bs-rack,
+  .bs-shop {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .bs-records header {
+    padding-bottom: 6px;
+    gap: 8px;
+  }
+  .bs-crate {
+    padding: 0 12px;
+  }
+  .bs-shop h2 {
+    margin-bottom: 20px;
+  }
+}

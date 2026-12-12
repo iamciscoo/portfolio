@@ -78,4 +78,43 @@ export const demos = [
       "Ideas claras para las decisiones que definen el futuro.",
     ),
   },
+  {
+    slug: "records",
+    name: "B-SIDE",
+    category: "records",
+    image: "/images/demos/records.webp",
+    body: l(
+      "Play three vinyl previews and build a record crate.",
+      "Послушайте три трека и соберите коллекцию винила.",
+      "Sikiliza nyimbo tatu na uchague rekodi za kuweka kikapuni.",
+      "Écoutez trois extraits et composez votre bac de vinyles.",
+      "Escucha tres fragmentos y crea tu colección de vinilos.",
+    ),
+  },
+  {
+    slug: "flowers",
+    name: "Fiora",
+    category: "flowers",
+    image: "/images/demos/flowers.webp",
+    body: l(
+      "Choose a bouquet, adjust the stems and write a gift card.",
+      "Выберите букет, измените состав и подпишите открытку.",
+      "Chagua shada, badilisha maua na uandike ujumbe kwenye kadi.",
+      "Choisissez un bouquet, ajustez sa composition et écrivez un mot.",
+      "Elige un ramo, ajusta las flores y escribe una tarjeta.",
+    ),
+  },
+  {
+    slug: "hotel",
+    name: "Nuru",
+    category: "hotel",
+    image: "/images/demos/hotel.webp",
+    body: l(
+      "Explore three rooms on the Zanzibar coast and plan a stay.",
+      "Выберите один из трёх номеров на Занзибаре и спланируйте отдых.",
+      "Chagua kati ya vyumba vitatu pwani ya Zanzibar na upange likizo.",
+      "Explorez trois chambres sur la côte de Zanzibar et préparez votre séjour.",
+      "Descubre tres habitaciones en la costa de Zanzíbar y planifica tu estancia.",
+    ),
+  },
 ] as const;

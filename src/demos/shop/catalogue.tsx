@@ -1,10 +1,12 @@
 "use client";
+import Image from "next/image";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ShoppingBag, Plus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/routing";
-import { text } from "@/lib/localize";
+import { l, text } from "@/lib/localize";
+import "./products.css";
 import { products, shop as c } from "./content";
 
 export function ShopCatalogue({ locale }: { locale: Locale }) {
@@ -12,6 +14,26 @@ export function ShopCatalogue({ locale }: { locale: Locale }) {
   const [filter, setFilter] = useState("all");
   const [bag, setBag] = useState<Record<string, number>>({});
   const [added, setAdded] = useState("");
+  const [kit, setKit] = useState<string[]>([]);
+  const selected = products.filter((p) => kit.includes(p.id));
+  const bundle = l(
+    "Build a set",
+    "Соберите комплект",
+    "Unda seti",
+    "Créer un ensemble",
+    "Crea un conjunto",
+  )[locale];
+  const reset = l("Clear", "Сбросить", "Futa", "Effacer", "Borrar")[locale];
+  function add(ids: string[], name: string) {
+    setBag((old) => ({
+      ...old,
+      ...Object.fromEntries(
+        ids.map((id) => [id, Math.min(10, (old[id] || 0) + 1)]),
+      ),
+    }));
+    setAdded(name);
+  }
+
   const categories = [
     ...new Set(products.map((p) => text(p.category, locale))),
   ];
@@ -23,6 +45,7 @@ export function ShopCatalogue({ locale }: { locale: Locale }) {
       maximumFractionDigits: 0,
     }).format(price);
   function update(id: string, quantity: number) {
+    setAdded("");
     setBag((current) => ({
       ...current,
       [id]: Math.max(0, Math.min(10, quantity)),
@@ -34,7 +57,7 @@ export function ShopCatalogue({ locale }: { locale: Locale }) {
         <h2>{text(c.collection, locale)}</h2>
         <Dialog.Root>
           <Dialog.Trigger asChild>
-            <button className="demo-button pace-bag">
+            <button id="pace-bag" className="demo-button pace-bag">
               <ShoppingBag size={18} />
               {text(c.bag, locale)} ({count})
             </button>
@@ -117,13 +140,70 @@ export function ShopCatalogue({ locale }: { locale: Locale }) {
           </button>
         ))}
       </div>
+      <div className="pace-kit">
+        <div>
+          <h3>
+            {bundle} · {kit.length}/4
+          </h3>
+          <p>
+            {selected.length
+              ? selected.map((p) => p.name[locale]).join(" + ")
+              : l(
+                  "Select the photos to combine pieces.",
+                  "Нажмите на фото, чтобы собрать комплект.",
+                  "Chagua picha ili kuunganisha bidhaa.",
+                  "Touchez les photos pour composer votre ensemble.",
+                  "Toca las fotos para combinar piezas.",
+                )[locale]}
+          </p>
+        </div>
+        {kit.length > 0 && (
+          <>
+            <button className="pace-remove" onClick={() => setKit([])}>
+              {reset}
+            </button>
+            <button
+              className="demo-button"
+              disabled={selected.some((p) => bag[p.id] >= 10)}
+              onClick={() => {
+                add(kit, bundle);
+                setKit([]);
+              }}
+            >
+              {c.add[locale]} ·{" "}
+              {money(selected.reduce((sum, p) => sum + p.price, 0))}
+            </button>
+          </>
+        )}
+      </div>
       <div className="pace-products">
         {products
           .filter(
             (p) => filter === "all" || text(p.category, locale) === filter,
           )
           .map((p) => (
-            <article key={p.id}>
+            <article key={p.id} className="studio-enter">
+              <button
+                className="pace-pick"
+                aria-pressed={kit.includes(p.id)}
+                aria-label={bundle + " · " + p.name[locale]}
+                onClick={() =>
+                  setKit((old) =>
+                    old.includes(p.id)
+                      ? old.filter((id) => id !== p.id)
+                      : [...old, p.id],
+                  )
+                }
+              >
+                <Image
+                  width={617}
+                  height={617}
+                  sizes="(max-width:620px) 90vw,(max-width:960px) 46vw,23vw"
+                  alt=""
+                  src={"/images/demos/" + p.id + ".webp"}
+                />
+                <span>{kit.includes(p.id) ? "✓" : <Plus size={20} />}</span>
+              </button>
               <div>
                 <h3>{text(p.name, locale)}</h3>
                 <p>{text(p.description, locale)}</p>
@@ -133,13 +213,7 @@ export function ShopCatalogue({ locale }: { locale: Locale }) {
                 className="demo-button"
                 aria-label={`${text(c.add, locale)}: ${text(p.name, locale)}`}
                 disabled={(bag[p.id] || 0) >= 10}
-                onClick={() => {
-                  setBag((current) => ({
-                    ...current,
-                    [p.id]: Math.min(10, (current[p.id] || 0) + 1),
-                  }));
-                  setAdded(text(p.name, locale));
-                }}
+                onClick={() => add([p.id], p.name[locale])}
               >
                 <Plus size={16} />
                 {text(c.add, locale)}
@@ -148,7 +222,12 @@ export function ShopCatalogue({ locale }: { locale: Locale }) {
           ))}
       </div>
       <p className="pace-added" role="status">
-        {added && `${added} · ${text(c.bag, locale)} (${count})`}
+        {added && (
+          <a href="#pace-bag">
+            <ShoppingBag size={18} />
+            {added} · {c.bag[locale]} ({count}) ↑
+          </a>
+        )}
       </p>
       <p className="pace-note">{text(c.note, locale)}</p>
     </section>

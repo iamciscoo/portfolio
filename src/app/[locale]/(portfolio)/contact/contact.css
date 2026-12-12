@@ -27,6 +27,12 @@
   font-size: 14px;
   line-height: 1.7;
 }
+.contact-direct .text-link {
+  display: flex;
+  width: fit-content;
+  margin-top: 12px;
+  min-height: 40px;
+}
 .contact-whatsapp {
   margin-top: 12px;
   min-height: 44px;

@@ -38,10 +38,12 @@
 }
 .collection-photo > img {
   object-fit: cover;
-  transition: transform 0.5s;
+  transition: transform 0.24s ease-out;
 }
-.collection-open:hover .collection-photo img {
-  transform: scale(1.035);
+@media (hover: hover) and (pointer: fine) {
+  .collection-open:hover .collection-photo img {
+    transform: scale(1.035);
+  }
 }
 .collection-photo > span {
   position: absolute;
@@ -130,4 +132,25 @@
   font-size: 11px;
   border-bottom: 1px solid;
   padding-bottom: 5px;
+}
+
+@media (min-width: 651px) {
+  .demo-site .collection-item:only-child {
+    grid-column: 1/-1;
+  }
+  .demo-site .collection-item:only-child .collection-open {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6%;
+    align-items: center;
+  }
+  .demo-site .collection-item:only-child .collection-caption {
+    padding: 0;
+  }
+  .demo-site .collection-item:only-child h3 {
+    font-size: clamp(34px, 4vw, 60px);
+  }
+}
+.demo-success p {
+  overflow-wrap: anywhere;
 }

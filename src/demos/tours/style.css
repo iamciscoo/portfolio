@@ -68,8 +68,11 @@
 }
 .safiri-trips > article {
   display: grid;
-  grid-template-columns: 100px minmax(0, 1fr) auto;
-  gap: 42px;
+  grid-template-columns: minmax(0, 1.05fr) 72px minmax(0, 1.4fr) minmax(
+      160px,
+      0.72fr
+    );
+  gap: 3%;
   padding: 40px 0;
   border-bottom: 1px solid #b1bfb4;
   align-items: start;
@@ -133,14 +136,17 @@
   padding-bottom: 35px;
   max-width: 1280px;
 }
-@media (max-width: 800px) {
+@media (max-width: 970px) {
   .safiri-trips > article {
     grid-template-columns: 65px minmax(0, 1fr);
     gap: 25px;
   }
-  .safiri-trips > article > button {
+  .safiri-trips > article > .safiri-actions {
     grid-column: 2;
     justify-self: start;
+  }
+  .safiri-window {
+    grid-column: 1/-1;
   }
   .safiri-duration strong {
     font-size: 54px;
@@ -176,7 +182,7 @@
     font-size: 48px;
   }
   .safiri-hero-shade {
-    background: #10271dc7;
+    background: linear-gradient(90deg, #10271dd9, #10271d4d);
   }
   .safiri-hero-copy p {
     font-size: 14px;
@@ -191,5 +197,61 @@
     grid-template-columns: 1fr;
     gap: 25px;
     padding-block: 10px 60px;
+  }
+}
+
+.safiri-window img {
+  width: 100%;
+  aspect-ratio: 1.45;
+  object-fit: cover;
+}
+.safiri-actions {
+  display: grid;
+  gap: 12px;
+}
+.safiri-actions button {
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.safiri-actions [aria-pressed="true"] {
+  background: #d7e2d9;
+}
+.safiri-plan {
+  padding: clamp(20px, 4vw, 48px);
+  background: #193a30;
+  color: #f8f6e8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+.safiri-plan h3 {
+  margin-block: 14px;
+  letter-spacing: -0.03em;
+}
+.safiri-plan b,
+.safiri-plan select {
+  display: block;
+  margin-top: 8px;
+  font-size: 19px;
+}
+.safiri-plan select {
+  border: 1px solid;
+  border-radius: 4px;
+  padding: 8px 18px;
+  background: #193a30;
+  color: #fff;
+}
+@media (max-width: 500px) {
+  .safiri-trips > article {
+    gap: 20px 14px;
+    grid-template-columns: 50px minmax(0, 1fr);
+  }
+  .safiri-trips > article > .safiri-actions {
+    grid-column: 1/-1;
+    width: 100%;
   }
 }

@@ -84,7 +84,7 @@
     "projects": "Sitios en los que he trabajado.",
     "projectsIntro": "Explora las plataformas y los sitios en los que he trabajado, para qué sirven y cómo contribuí a cada proyecto.",
     "studio": "Pequeños mundos.\nGrandes posibilidades.",
-    "studioIntro": "Seis sectores, seis identidades. Explora conceptos interactivos que puedo adaptar a tu negocio.",
+    "studioIntro": "Nueve sectores, nueve identidades. Explora conceptos interactivos que puedo adaptar a tu negocio.",
     "services": "¿Necesitas un sitio?\n¿Tu equipo te da problemas?",
     "servicesIntro": "Sitios web, productos full-stack y soporte práctico: Windows, aplicaciones y juegos.",
     "contact": "Cuéntame\nqué necesitas.",
@@ -120,7 +120,7 @@
     "mobile": "La experiencia móvil",
     "desktop": "La experiencia en ordenador",
     "conceptsTitle": "¿Quieres ver más ideas?",
-    "conceptsBody": "He creado seis sitios de ejemplo, entre ellos una tienda y una agencia de viajes. Pruébalos y dime qué estilo encaja con tu idea.",
+    "conceptsBody": "He creado nueve sitios de ejemplo, entre ellos una tienda y una agencia de viajes. Pruébalos y dime qué estilo encaja con tu idea.",
     "conceptsLink": "Explorar sitios de ejemplo",
     "conceptsNote": "Son marcas de demostración, no proyectos de clientes. Puedo adaptar una idea similar a tu negocio."
   },
@@ -135,6 +135,9 @@
     "more": "Tu sector podría ser el siguiente.",
     "moreBody": "¿Otro tipo de negocio? Creemos una experiencia digital con mirada propia.",
     "shop": "Tienda en línea",
+    "records": "Tienda de discos",
+    "flowers": "Estudio floral",
+    "hotel": "Hotel boutique",
     "tours": "Viajes y turismo"
   },
   "form": {
@@ -340,7 +343,7 @@
     },
     "studio": {
       "title": "Conceptos de diseño web | Cisco Studio",
-      "description": "Prueba seis conceptos interactivos para restaurantes, moda, construcción, consultoría, tiendas y turismo. Hablemos de un sitio adaptado a tu negocio."
+      "description": "Prueba nueve conceptos interactivos para restaurantes, moda, construcción, consultoría, tiendas y turismo. Hablemos de un sitio adaptado a tu negocio."
     },
     "services": {
       "title": "Desarrollo web y soporte de software | Cisco",
@@ -375,7 +378,6 @@
     "more": "Cargar más",
     "minutes": "{n} min de lectura",
     "react": "Reaccionar",
-    "signin": "Entrar",
     "editor": "Editor",
     "back": "Todas las publicaciones",
     "next": "Imagen siguiente",

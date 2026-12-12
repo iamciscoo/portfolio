@@ -32,14 +32,26 @@ export function Schedule({ name, initial }: { name: string; initial: string }) {
   const set = (day: string, time = `${hour}:${minute}`) =>
     setValue(`${day}T${time}`);
   return (
-    <div className="schedule">
+    <div
+      className="schedule"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setOpen(false);
+      }}
+    >
       <input type="hidden" name={name} value={value} />
       <button
         type="button"
         className="schedule-trigger"
         aria-haspopup="dialog"
         aria-expanded={open}
-        onClick={() => setOpen(!open)}
+        onClick={(e) => {
+          if (!open)
+            e.currentTarget.scrollIntoView({
+              block: "end",
+              behavior: "instant",
+            });
+          setOpen(!open);
+        }}
       >
         <CalendarDays size={17} aria-hidden="true" />
         <span>
@@ -103,7 +115,9 @@ export function Schedule({ name, initial }: { name: string; initial: string }) {
                     type="button"
                     disabled={dayKey < key(today)}
                     data-today={dayKey === key(today) || undefined}
-                    data-outside={day.getMonth() !== month.getMonth() || undefined}
+                    data-outside={
+                      day.getMonth() !== month.getMonth() || undefined
+                    }
                     aria-pressed={date === dayKey}
                     aria-label={day.toDateString()}
                     onClick={() => set(dayKey)}
@@ -117,7 +131,9 @@ export function Schedule({ name, initial }: { name: string; initial: string }) {
               <select
                 aria-label="Hour"
                 value={hour}
-                onChange={(e) => set(date || key(today), `${e.target.value}:${minute}`)}
+                onChange={(e) =>
+                  set(date || key(today), `${e.target.value}:${minute}`)
+                }
               >
                 {Array.from({ length: 24 }, (_, i) => pad(i)).map((h) => (
                   <option key={h} value={h}>
@@ -129,15 +145,24 @@ export function Schedule({ name, initial }: { name: string; initial: string }) {
               <select
                 aria-label="Minute"
                 value={minute}
-                onChange={(e) => set(date || key(today), `${hour}:${e.target.value}`)}
+                onChange={(e) =>
+                  set(date || key(today), `${hour}:${e.target.value}`)
+                }
               >
-                {(minutes.includes(minute) ? minutes : [...minutes, minute].sort()).map((m) => (
+                {(minutes.includes(minute)
+                  ? minutes
+                  : [...minutes, minute].sort()
+                ).map((m) => (
                   <option key={m} value={m}>
                     {m}
                   </option>
                 ))}
               </select>
-              <button type="button" className="button small" onClick={() => setOpen(false)}>
+              <button
+                type="button"
+                className="button small"
+                onClick={() => setOpen(false)}
+              >
                 Done
               </button>
             </div>

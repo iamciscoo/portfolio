@@ -136,3 +136,15 @@
 .construction-site .demo-footer {
   border-color: #21262530;
 }
+
+@media (min-width: 860px) {
+  .construction-site .collection-grid:has(> article:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+  }
+  .construction-site
+    .collection-grid:has(> article:nth-child(3))
+    .collection-photo {
+    aspect-ratio: 1.04;
+  }
+}
