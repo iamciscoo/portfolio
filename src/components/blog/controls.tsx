@@ -5,7 +5,7 @@ export function Login() {
   const [error, action, pending] = useActionState(login, "");
   return (
     <form className="editor-login" action={action}>
-      <h1>Journal sign in</h1>
+      <h1>Blog sign in</h1>
       <label>
         Email
         <input type="email" name="email" autoComplete="username" required />

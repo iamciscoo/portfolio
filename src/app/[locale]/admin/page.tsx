@@ -11,13 +11,21 @@ import "@/components/blog/journal.css";
 import "@/components/blog/admin.css";
 
 export const metadata: Metadata = {
-  title: "Journal editor · Cisco",
+  title: "Blog editor · Cisco",
   robots: { index: false, follow: false },
 };
 export const dynamic = "force-dynamic";
 type DB = NonNullable<Awaited<ReturnType<typeof editor>>>;
 const tabs = ["Posts", "Comments", "Reactions", "Images"];
 const size = 20;
+const stamp = (value: string) =>
+  new Date(value).toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 
 async function List({ db, tab, page }: { db: DB; tab: string; page: number }) {
   const now = new Date();
@@ -67,7 +75,7 @@ async function List({ db, tab, page }: { db: DB; tab: string; page: number }) {
     const { data, error, count } = await db
       .from("blog_posts")
       .select(
-        "id,title,published_at,blog_comments(count),blog_reactions(count)",
+        "id,title,images,published_at,blog_comments(count),blog_reactions(count)",
         { count: "exact" },
       )
       .order("updated_at", { ascending: false })
@@ -75,27 +83,42 @@ async function List({ db, tab, page }: { db: DB; tab: string; page: number }) {
     if (error) throw Error("Post list unavailable");
     return (
       <>
-        {data.map((p) => (
-          <div key={p.id} className="editor-item">
-            <div>
-              <Link href={"/admin?edit=" + p.id}>{p.title}</Link>
-              <p>
-                {!p.published_at
-                  ? "Draft"
-                  : (new Date(p.published_at) > now
-                      ? "Scheduled · "
-                      : "Published · ") +
-                    new Date(p.published_at).toUTCString()}
-              </p>
-              <p>
-                {p.blog_comments[0].count} comments ·{" "}
-                {p.blog_reactions[0].count} likes and reactions
-              </p>
+        {data.map((p) => {
+          const cover = (p.images as Post["images"])[0];
+          const state = !p.published_at
+            ? "Draft"
+            : (new Date(p.published_at) > now ? "Scheduled · " : "Published · ") +
+              stamp(p.published_at);
+          return (
+            <div key={p.id} className="editor-item editor-post">
+              <div className="editor-thumb">
+                {cover ? (
+                  <Image
+                    unoptimized
+                    src={`/media/${cover.path}?preview=1`}
+                    alt=""
+                    width={160}
+                    height={120}
+                  />
+                ) : (
+                  <span>No photo</span>
+                )}
+              </div>
+              <div>
+                <Link href={"/admin?edit=" + p.id}>{p.title}</Link>
+                <p>{state}</p>
+                <p>
+                  {p.blog_comments[0].count} comments ·{" "}
+                  {p.blog_reactions[0].count} reactions
+                </p>
+              </div>
+              <div className="editor-post-actions">
+                <Link href={"/admin?edit=" + p.id}>Edit</Link>
+                <Control action="post" id={p.id} />
+              </div>
             </div>
-            <Link href={"/admin?edit=" + p.id}>Edit</Link>
-            <Control action="post" id={p.id} />
-          </div>
-        ))}
+          );
+        })}
         {pager(count ?? 0)}
       </>
     );
@@ -114,8 +137,7 @@ async function List({ db, tab, page }: { db: DB; tab: string; page: number }) {
         <div key={item.id} className="editor-item">
           <div>
             <p>
-              {item.blog_posts.title} ·{" "}
-              {new Date(item.created_at).toUTCString()}
+              {item.blog_posts.title} · {stamp(item.created_at)}
             </p>
             {comments ? (
               <>
@@ -147,8 +169,8 @@ export default async function Admin({
   if (!configured())
     return (
       <main className="journal">
-        <h1>Journal editor</h1>
-        <p>Journal configuration is missing.</p>
+        <h1>Blog editor</h1>
+        <p>Blog configuration is missing.</p>
       </main>
     );
   const db = await editor();
@@ -173,12 +195,12 @@ export default async function Admin({
   return (
     <main className="journal editor">
       <header className="editor-toolbar">
-        <Link href="/blog">cisco* / Journal</Link>
+        <Link href="/blog">cisco* / Blog</Link>
         <form action={logout}>
           <button className="editor-quiet">Sign out</button>
         </form>
       </header>
-      <h1>{edit ? (post ? "Edit post" : "New post") : "Journal editor"}</h1>
+      <h1>{edit ? (post ? "Edit post" : "New post") : "Blog editor"}</h1>
       <nav className="editor-toolbar">
         {tabs.map((name) => (
           <Link

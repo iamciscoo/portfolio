@@ -1,6 +1,6 @@
 .journal {
   --ink: light-dark(#284ebd, #a3baff);
-  width: min(720px, calc(100% - 40px));
+  width: min(880px, calc(100% - 40px));
   margin: auto;
   padding-block: clamp(22px, 3.4vw, 40px) 96px;
   overflow-wrap: anywhere;
@@ -8,6 +8,11 @@
 }
 .journal-index > header {
   margin-bottom: 44px;
+}
+/* The index is a reading surface: give the entries room on desktop. */
+.journal-detail {
+  width: min(720px, 100%);
+  margin-inline: auto;
 }
 .journal-top {
   display: flex;

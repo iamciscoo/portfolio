@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { save, upload } from "@/lib/blog/admin";
 import { slugFor, type Photo, type Post } from "@/lib/blog/model";
 import { Prose } from "./prose";
+import { Schedule } from "./schedule";
 
 function localTime(value?: string | null) {
   if (!value) return "";
@@ -256,17 +257,14 @@ export function Editor({ initial }: { initial?: Post }) {
             />
           </label>
         )}
-        <label>
-          Publish date and time (your local time)
-          <input
-            type="datetime-local"
-            name="schedule"
+        <div className="editor-field">
+          <span>Publish date and time</span>
+          <Schedule
             key={scheduled ?? "now"}
-            ref={(el) => {
-              if (el && !el.value && scheduled) el.value = localTime(scheduled);
-            }}
+            name="schedule"
+            initial={scheduled ? localTime(scheduled) : ""}
           />
-        </label>
+        </div>
         <div className="editor-toolbar editor-actions">
           <button value="draft">
             {post?.published_at ? "Move to drafts" : "Save draft"}

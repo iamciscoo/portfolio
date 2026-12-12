@@ -15,7 +15,7 @@
     "skip": "Skip to content",
     "back": "Back to portfolio",
     "pricing": "Pricing",
-    "blog": "Journal"
+    "blog": "Blog"
   },
   "common": {
     "explore": "See my work",
@@ -356,8 +356,8 @@
     }
   },
   "blog": {
-    "blog": "Journal",
-    "read": "Read my journal",
+    "blog": "Blog",
+    "read": "Read my blog",
     "title": "Field notes",
     "intro": "Notes on building software, studying in Russia and the places I call home.",
     "empty": "My first entry is still in the works.",

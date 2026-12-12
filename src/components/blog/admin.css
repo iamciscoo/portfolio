@@ -205,7 +205,218 @@
   margin-bottom: 26px;
 }
 
+/* Post rows: cover first, then title and state, actions on the right. */
+.editor-post {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+}
+.editor-thumb {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 68px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.editor-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.editor-post-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.editor-post-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.editor .editor-post-actions button {
+  background: none;
+  padding: 0 10px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.editor .editor-post-actions button:hover {
+  background: none;
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.editor-field {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.schedule {
+  position: relative;
+}
+.schedule-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  transition:
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease;
+}
+.schedule-trigger:hover {
+  background: var(--raised);
+}
+.schedule-trigger span {
+  flex: 1;
+}
+.schedule-trigger svg:first-child {
+  color: var(--muted);
+}
+.schedule-trigger svg:last-child {
+  color: var(--muted);
+  transform: rotate(90deg);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.schedule-trigger[aria-expanded="true"] svg:last-child {
+  transform: rotate(-90deg);
+}
+.schedule-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+}
+.schedule-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 5;
+  width: min(300px, calc(100vw - 48px));
+  padding: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px #0000001f;
+  transform-origin: top left;
+  animation: schedule-in 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes schedule-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-4px);
+  }
+}
+.schedule-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.schedule-head strong {
+  font-size: 14px;
+}
+.editor .schedule-head button {
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  justify-content: center;
+  background: none;
+}
+.editor .schedule-head button:hover {
+  background: var(--surface);
+}
+.schedule-week,
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.schedule-week span {
+  padding-block: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+.editor .schedule-grid button {
+  min-height: 36px;
+  padding: 0;
+  background: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.editor .schedule-grid button:hover:not(:disabled) {
+  background: var(--surface);
+}
+.editor .schedule-grid button[data-outside] {
+  color: var(--muted);
+  opacity: 0.55;
+}
+.editor .schedule-grid button[data-today] {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.editor .schedule-grid button[aria-pressed="true"] {
+  background: var(--button);
+  color: var(--button-text);
+}
+.editor .schedule-grid button:disabled {
+  background: none;
+  color: var(--line);
+}
+.schedule-time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.editor .schedule-time select {
+  min-height: 36px;
+  padding: 0 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 13px;
+}
+.schedule-time .button {
+  margin-left: auto;
+}
+
 @media (max-width: 600px) {
+  .editor-post {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+  .editor-thumb {
+    width: 72px;
+    height: 54px;
+  }
+  .editor-post-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
   .editor {
     width: calc(100% - 28px);
     padding-top: 14px;

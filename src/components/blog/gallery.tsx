@@ -38,7 +38,7 @@ export function Gallery({ images }: { images: Photo[] }) {
             src={`/media/${image.path}`}
             width={image.width}
             height={image.height}
-            sizes="(max-width:760px) 96vw, 720px"
+            sizes="(max-width:760px) 96vw, 880px"
           />
         ))}
       </div>
