@@ -175,7 +175,7 @@ export default async function Admin({
       <header className="editor-toolbar">
         <Link href="/blog">cisco* / Journal</Link>
         <form action={logout}>
-          <button>Sign out</button>
+          <button className="editor-quiet">Sign out</button>
         </form>
       </header>
       <h1>{edit ? (post ? "Edit post" : "New post") : "Journal editor"}</h1>

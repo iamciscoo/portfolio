@@ -1,16 +1,33 @@
 .editor {
-  max-width: 960px;
-  width: min(94%, 960px);
-  padding-top: 28px;
+  max-width: 940px;
+  width: min(94%, 940px);
+  padding-block: 20px 64px;
 }
+
+/* Sign in reads as a small card, not a bare form floating in the page. */
 .editor-login {
-  max-width: 400px;
-  margin: 6vh auto;
+  max-width: 380px;
+  margin: 8vh auto;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
 }
 .editor h1,
 .editor-login h1 {
-  font-size: clamp(34px, 5vw, 52px);
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0 0 20px;
 }
+.editor-login h1 {
+  margin-bottom: 6px;
+}
+/* Fields need their own tone against the card, which shares --surface. */
+.journal .editor-login input {
+  background: var(--bg);
+}
+
 .editor-toolbar,
 .editor-photo,
 .editor-item {
@@ -20,38 +37,127 @@
   flex-wrap: wrap;
   font-size: 14px;
 }
-.editor header,
-.editor nav {
-  padding-block: 14px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 26px;
-}
 .editor header {
   justify-content: space-between;
+  padding-block: 0 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 22px;
 }
-.editor nav a {
-  padding-block: 10px;
-}
-.editor nav .button {
-  margin-left: auto;
-}
-.editor [aria-current],
-.editor-item a,
 .editor header a {
+  font-weight: 700;
+}
+.editor [aria-current="page"],
+.editor-item a {
   color: var(--ink);
   font-weight: 700;
 }
-.editor button:not(.button) {
-  min-height: 42px;
+
+/* Tabs read as one control, not four loose links. */
+.editor nav {
+  gap: 2px;
+  padding: 4px;
   background: var(--surface);
-  padding: 8px 14px;
-  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 26px;
 }
-.editor button:not(.button):hover {
+.editor nav a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-weight: 600;
+  transition:
+    color 160ms ease,
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.editor nav a:not(.button):hover {
+  color: var(--text);
+}
+.editor nav a[aria-current="page"] {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 1px 2px #00000014;
+}
+.editor nav .button {
+  margin-left: auto;
+  min-height: 36px;
+}
+
+/* :where keeps this baseline weak so every specific button below wins. */
+.editor :where(button:not(.button)) {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.editor :where(button:not(.button)):hover {
   background: var(--raised);
 }
+.editor .editor-quiet {
+  background: none;
+  padding: 4px 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.28em;
+}
+.editor .editor-quiet:hover {
+  background: none;
+  color: var(--text);
+}
+
+/* Save, schedule and publish stay reachable at any scroll depth. */
+.editor .editor-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 4px 0 0;
+  padding: 12px 0;
+  gap: 10px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.editor .editor-actions .button {
+  margin-left: auto;
+}
+
+.journal label {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+  min-width: 0;
+}
+.journal label input,
+.journal label textarea {
+  margin-top: 7px;
+  font-weight: 450;
+  color: var(--text);
+}
+.post-editor textarea[aria-label="Post text"] {
+  min-height: 340px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  line-height: 1.65;
+}
+
+.editor-fields,
+.image-library {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 18px;
+}
 .editor-item {
-  padding: 20px 0;
+  padding: 18px 0;
   border-bottom: 1px solid var(--line);
 }
 .editor-item > div,
@@ -60,26 +166,19 @@
   min-width: 0;
 }
 .editor-item > div a {
-  font-size: 20px;
+  font-size: 18px;
 }
 .editor-item p {
   margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
 }
-.journal label {
+.editor-item strong {
   font-size: 14px;
-  font-weight: 600;
-  min-width: 0;
 }
-.journal label input,
-.journal label textarea {
-  margin-top: 6px;
-  font-weight: 450;
-}
-.editor-fields,
-.image-library {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 18px;
+.editor-photo {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
 }
 .editor-photo img,
 .image-library img {
@@ -103,5 +202,18 @@
   gap: 8px 12px;
 }
 .editor nav.editor-toolbar {
-  margin-bottom: 28px;
+  margin-bottom: 26px;
+}
+
+@media (max-width: 600px) {
+  .editor {
+    width: calc(100% - 28px);
+    padding-top: 14px;
+  }
+  .editor nav .button,
+  .editor .editor-actions .button {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
 }

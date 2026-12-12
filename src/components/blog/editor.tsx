@@ -267,7 +267,7 @@ export function Editor({ initial }: { initial?: Post }) {
             }}
           />
         </label>
-        <div className="editor-toolbar">
+        <div className="editor-toolbar editor-actions">
           <button value="draft">
             {post?.published_at ? "Move to drafts" : "Save draft"}
           </button>

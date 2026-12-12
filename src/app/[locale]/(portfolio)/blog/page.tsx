@@ -27,18 +27,20 @@ export default async function Journal() {
   return (
     <div className="journal-index">
       <header>
-        <Link href="/admin" className="journal-signin">
-          {signedIn ? t("blog.editor") : t("blog.signin")}
-        </Link>
-        <Link href="/about" className="journal-author">
-          <Image
-            src={profile.photos.headshot.src}
-            alt=""
-            width={42}
-            height={42}
-          />
-          {profile.name}
-        </Link>
+        <div className="journal-top">
+          <Link href="/about" className="journal-author">
+            <Image
+              src={profile.photos.headshot.src}
+              alt=""
+              width={42}
+              height={42}
+            />
+            {profile.name}
+          </Link>
+          <Link href="/admin" className="journal-signin">
+            {signedIn ? t("blog.editor") : t("blog.signin")}
+          </Link>
+        </div>
         <h1>
           {t("blog.title")}
           <span>.</span>
