@@ -9,11 +9,11 @@ export const homeNotes = {
     "Hola, soy",
   ),
   title: l(
-    "I build websites.",
-    "Я делаю сайты.",
-    "Ninajenga tovuti.",
-    "Je crée des sites.",
-    "Creo sitios web.",
+    "I build dreams.",
+    "Я воплощаю мечты.",
+    "Ninajenga ndoto.",
+    "Je bâtis des rêves.",
+    "Construyo sueños.",
   ),
   intro: l(
     "I’m Francis Mwambene, a Tanzanian developer studying in Russia. I build apps and write about life between two countries.",
