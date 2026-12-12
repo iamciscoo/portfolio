@@ -4,14 +4,17 @@
   padding-block: 20px 64px;
 }
 
-/* Sign in reads as a small card, not a bare form floating in the page. */
+/* Sign in: a quiet card that lifts off the page, not a coloured panel. */
 .editor-login {
-  max-width: 380px;
-  margin: 8vh auto;
-  padding: 28px;
-  background: var(--surface);
+  max-width: 360px;
+  margin: 10vh auto;
+  padding: 26px;
+  background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 20px;
+  box-shadow:
+    0 1px 2px #00000008,
+    0 16px 40px #0000000d;
 }
 .editor h1,
 .editor-login h1 {
@@ -21,11 +24,25 @@
   margin: 0 0 20px;
 }
 .editor-login h1 {
-  margin-bottom: 6px;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin: 0 0 2px;
 }
-/* Fields need their own tone against the card, which shares --surface. */
+.editor-login label {
+  font-size: 12px;
+  font-weight: 600;
+}
 .journal .editor-login input {
-  background: var(--bg);
+  min-height: 44px;
+  margin-top: 6px;
+  background: var(--surface);
+}
+.journal .editor-login .button {
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  border-radius: 10px;
 }
 
 .editor-toolbar,
@@ -421,7 +438,23 @@
     width: calc(100% - 28px);
     padding-top: 14px;
   }
-  .editor nav .button,
+  /* Tabs stay on one line; only New post takes a row of its own. */
+  .editor nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  .editor nav a:not(.button) {
+    justify-content: center;
+    padding-inline: 3px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .editor nav .button {
+    grid-column: 1 / -1;
+    min-height: 40px;
+    margin: 4px 0 0;
+  }
   .editor .editor-actions .button {
     width: 100%;
     justify-content: center;

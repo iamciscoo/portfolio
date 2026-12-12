@@ -41,11 +41,6 @@ export default async function Journal() {
             {signedIn ? t("blog.editor") : t("blog.signin")}
           </Link>
         </div>
-        <h1>
-          {t("blog.title")}
-          <span>.</span>
-        </h1>
-        <p>{t("blog.intro")}</p>
       </header>
       {ready && !page ? (
         <p role="alert">{t("blog.failed")}</p>
