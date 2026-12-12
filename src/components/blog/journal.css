@@ -9,6 +9,18 @@
 .journal-index > header {
   margin-bottom: 44px;
 }
+.journal-signin {
+  display: block;
+  width: fit-content;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+.journal-signin:hover,
+.journal-signin:focus-visible {
+  color: var(--ink);
+}
 .journal-author,
 .journal-meta,
 .journal-link,
