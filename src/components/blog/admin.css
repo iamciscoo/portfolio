@@ -144,8 +144,49 @@
   background: var(--bg);
   border-top: 1px solid var(--line);
 }
+.editor .editor-actions [role="status"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
 .editor .editor-actions .button {
   margin-left: auto;
+}
+.editor .editor-more {
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  justify-content: center;
+}
+.editor-menu {
+  z-index: 60;
+  min-width: 190px;
+  padding: 5px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 16px 36px #0000001f;
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+  animation: menu-in 130ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.editor-menu-item {
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+}
+.editor-menu-item[data-highlighted] {
+  background: var(--surface);
 }
 
 .journal label {
@@ -275,6 +316,7 @@
 .editor-field {
   display: grid;
   gap: 7px;
+  max-width: 340px;
   font-size: 13px;
   font-weight: 650;
   color: var(--muted);
@@ -324,10 +366,10 @@
 }
 .schedule-panel {
   position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
+  top: 0;
+  left: calc(100% + 14px);
   z-index: 5;
-  width: min(300px, calc(100vw - 48px));
+  width: 320px;
   padding: 14px;
   background: var(--bg);
   border: 1px solid var(--line);
@@ -420,6 +462,14 @@
 }
 .schedule-time .button {
   margin-left: auto;
+}
+
+@media (max-width: 760px) {
+  .schedule-panel {
+    top: calc(100% + 8px);
+    left: 0;
+    width: min(300px, calc(100vw - 48px));
+  }
 }
 
 @media (max-width: 600px) {

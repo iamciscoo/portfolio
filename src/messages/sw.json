@@ -379,6 +379,12 @@
     "editor": "Mhariri",
     "back": "Makala zote",
     "next": "Picha inayofuata",
-    "prev": "Picha iliyotangulia"
+    "prev": "Picha iliyotangulia",
+    "shareTitle": "Shiriki makala hii",
+    "shareLink": "Kiungo cha makala",
+    "copy": "Nakili",
+    "close": "Funga",
+    "likeComment": "Penda maoni haya",
+    "noComments": "Bado hakuna maoni. Anzisha mazungumzo."
   }
 }

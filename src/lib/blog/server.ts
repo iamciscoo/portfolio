@@ -70,19 +70,31 @@ export async function reader(create = false) {
   }
   return id ? hash("reader:" + id) : null;
 }
-export async function submit(
-  action: "add" | "remove" | "comment" | "login",
-  fields: Record<string, string | null> = {},
-) {
+async function network() {
   const h = await headers();
   const ip = process.env.VERCEL
     ? (h.get("x-vercel-forwarded-for")?.split(",")[0] ?? h.get("x-real-ip"))
     : "local";
+  return hash("network:" + ip);
+}
+export async function submit(
+  action: "add" | "remove" | "comment" | "login",
+  fields: Record<string, string | null> = {},
+) {
   const { data, error } = await database().rpc("blog_submit", {
     secret: process.env.BLOG_SECRET,
-    network: hash("network:" + ip),
+    network: await network(),
     action,
     ...fields,
+  });
+  return error ? "failed" : (data as string);
+}
+// Needs 20261212120000_comment_hearts.sql; callers only render hearts when it exists.
+export async function submitHeart(comment: string) {
+  const { data, error } = await database().rpc("blog_comment_heart", {
+    secret: process.env.BLOG_SECRET,
+    network: await network(),
+    comment,
   });
   return error ? "failed" : (data as string);
 }

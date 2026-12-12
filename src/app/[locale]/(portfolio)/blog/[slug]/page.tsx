@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { localizedMetadata } from "@/lib/metadata";
-import { article, counts } from "@/lib/blog/read";
+import { article, comments, counts } from "@/lib/blog/read";
 import { excerpt, readingTime } from "@/lib/blog/model";
 import { Engagement } from "@/components/blog/engagement";
 import { Gallery } from "@/components/blog/gallery";
@@ -51,6 +51,7 @@ export default async function Article({ params }: Props) {
   const post = await article((await params).slug);
   if (!post) return notFound();
   const stats = await counts([post.id]);
+  const thread = await comments(post.id);
   const t = await getTranslations("blog");
   return (
     <article className="journal-detail">
@@ -77,6 +78,9 @@ export default async function Article({ params }: Props) {
         slug={post.slug}
         title={post.title}
         initial={stats}
+        initialComments={thread.items}
+        hearts={thread.hearts}
+        thread
       />
     </article>
   );

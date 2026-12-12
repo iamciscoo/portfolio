@@ -1,6 +1,8 @@
 "use client";
 import { useRef, useState, useTransition } from "react";
 import Image from "next/image";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+import { MoreHorizontal } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -24,6 +26,7 @@ export function Editor({ initial }: { initial?: Post }) {
     [preview, setPreview] = useState(false);
   const [pending, start] = useTransition();
   const area = useRef<HTMLTextAreaElement>(null);
+  const form = useRef<HTMLFormElement>(null);
   const router = useRouter(),
     locale = useLocale();
   const scheduled =
@@ -123,6 +126,7 @@ export function Editor({ initial }: { initial?: Post }) {
   }
   return (
     <form
+      ref={form}
       className="post-editor"
       onSubmit={(event) => {
         event.preventDefault();
@@ -266,19 +270,56 @@ export function Editor({ initial }: { initial?: Post }) {
           />
         </div>
         <div className="editor-toolbar editor-actions">
-          <button value="draft">
-            {post?.published_at ? "Move to drafts" : "Save draft"}
-          </button>
-          <button value="schedule">Schedule</button>
+          <DropdownMenu.Root>
+            <DropdownMenu.Trigger asChild>
+              <button
+                type="button"
+                className="editor-more"
+                aria-label="More publishing options"
+                disabled={pending}
+              >
+                <MoreHorizontal size={20} />
+              </button>
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Portal>
+              <DropdownMenu.Content
+                className="editor-menu"
+                sideOffset={8}
+                align="start"
+              >
+                <DropdownMenu.Item
+                  className="editor-menu-item"
+                  onSelect={() => {
+                    const el = form.current;
+                    if (el) submit(new FormData(el), "draft");
+                  }}
+                >
+                  {post?.published_at ? "Move to drafts" : "Save draft"}
+                </DropdownMenu.Item>
+                <DropdownMenu.Item
+                  className="editor-menu-item"
+                  onSelect={() => {
+                    const el = form.current;
+                    if (el) submit(new FormData(el), "schedule");
+                  }}
+                >
+                  Schedule
+                </DropdownMenu.Item>
+                {post?.published_at &&
+                  new Date(post.published_at) <= new Date() && (
+                    <DropdownMenu.Item className="editor-menu-item" asChild>
+                      <Link href={"/blog/" + post.slug}>View post</Link>
+                    </DropdownMenu.Item>
+                  )}
+              </DropdownMenu.Content>
+            </DropdownMenu.Portal>
+          </DropdownMenu.Root>
+          <p role="status">{notice}</p>
           <button className="button" value="publish">
             Publish now
           </button>
-          {post?.published_at && new Date(post.published_at) <= new Date() && (
-            <Link href={"/blog/" + post.slug}>View post</Link>
-          )}
         </div>
       </fieldset>
-      <p role="status">{notice}</p>
     </form>
   );
 }

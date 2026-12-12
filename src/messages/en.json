@@ -379,6 +379,12 @@
     "editor": "Editor",
     "back": "All entries",
     "next": "Next image",
-    "prev": "Previous image"
+    "prev": "Previous image",
+    "shareTitle": "Share this post",
+    "shareLink": "Post link",
+    "copy": "Copy",
+    "close": "Close",
+    "likeComment": "Like this comment",
+    "noComments": "No comments yet. Start the thread."
   }
 }

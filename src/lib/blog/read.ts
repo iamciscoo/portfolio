@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { database, reader } from "./server";
-import { readingTime, type Count, type Entry, type Post } from "./model";
+import { readingTime, type Comment, type Count, type Entry, type Post } from "./model";
 
 export async function counts(ids: string[]) {
   if (!ids.length) return [];
@@ -45,3 +45,19 @@ export const article = cache(async (slug: string) => {
   if (error) throw Error("Cannot load article");
   return data as Post | null;
 });
+// Hearts live in a column the migration adds; until it runs, comments still render.
+export async function comments(postId: string, offset = 0) {
+  const query = (columns: string) =>
+    database()
+      .from("blog_comments")
+      .select(columns)
+      .eq("post_id", postId)
+      .order("created_at", { ascending: false })
+      .range(offset, offset + 19);
+  const liked = await query("id,name,message,created_at,likes");
+  if (!liked.error)
+    return { items: liked.data as unknown as Comment[], hearts: true };
+  const plain = await query("id,name,message,created_at");
+  if (plain.error) throw Error("Cannot load comments");
+  return { items: plain.data as unknown as Comment[], hearts: false };
+}

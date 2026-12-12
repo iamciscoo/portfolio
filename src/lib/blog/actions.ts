@@ -1,8 +1,8 @@
 "use server";
 import { z } from "zod";
-import { entries, counts } from "./read";
-import { database, reader, submit } from "./server";
-import { commentSchema, kinds, type Comment, type Kind } from "./model";
+import { comments, counts, entries } from "./read";
+import { reader, submit, submitHeart } from "./server";
+import { commentSchema, kinds, type Kind } from "./model";
 
 export async function loadMore(date: string, id: string) {
   return entries({
@@ -33,12 +33,8 @@ export async function reply(id: string, form: FormData) {
 }
 export async function discussion(id: string, offset: number) {
   const start = z.int().nonnegative().max(1000000).parse(offset);
-  const { data, error } = await database()
-    .from("blog_comments")
-    .select("id,name,message,created_at")
-    .eq("post_id", z.uuid().parse(id))
-    .order("created_at", { ascending: false })
-    .range(start, start + 19);
-  if (error) throw Error("Cannot load comments");
-  return data as Comment[];
+  return comments(z.uuid().parse(id), start);
+}
+export async function heart(id: string) {
+  return submitHeart(z.uuid().parse(id));
 }

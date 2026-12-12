@@ -47,6 +47,7 @@ export type Comment = {
   name: string;
   message: string;
   created_at: string;
+  likes?: number;
 };
 export const commentSchema = z.object({
   name: z.string().trim().min(1).max(50),

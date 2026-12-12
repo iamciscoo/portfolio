@@ -379,6 +379,12 @@
     "editor": "Editor",
     "back": "Todas las publicaciones",
     "next": "Imagen siguiente",
-    "prev": "Imagen anterior"
+    "prev": "Imagen anterior",
+    "shareTitle": "Compartir esta publicación",
+    "shareLink": "Enlace de la publicación",
+    "copy": "Copiar",
+    "close": "Cerrar",
+    "likeComment": "Me gusta este comentario",
+    "noComments": "Todavía no hay comentarios. Empieza la conversación."
   }
 }
