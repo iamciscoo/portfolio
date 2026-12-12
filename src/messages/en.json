@@ -14,7 +14,8 @@
     "theme": "Change color theme",
     "skip": "Skip to content",
     "back": "Back to portfolio",
-    "pricing": "Pricing"
+    "pricing": "Pricing",
+    "blog": "Journal"
   },
   "common": {
     "explore": "See my work",
@@ -353,5 +354,29 @@
       "title": "Contact Francis Mwambene | Website Enquiries",
       "description": "Discuss your website or software support needs with Francis Mwambene. Send a project enquiry or get in touch directly through WhatsApp."
     }
+  },
+  "blog": {
+    "blog": "Journal",
+    "read": "Read my journal",
+    "title": "Field notes",
+    "intro": "Notes on building software, studying in Russia and the places I call home.",
+    "empty": "My first entry is still in the works.",
+    "like": "Like",
+    "share": "Share",
+    "copied": "Link copied",
+    "comments": "Comments",
+    "name": "Your name",
+    "message": "Leave a comment",
+    "review": "Comments appear after review. Please leave out links.",
+    "sent": "Thanks! Your comment is awaiting review.",
+    "invalid": "Check your name and comment, and remove any links.",
+    "limited": "Please try again in 10 minutes.",
+    "failed": "Something went wrong. Please try again.",
+    "more": "Load more",
+    "minutes": "{n} min read",
+    "react": "React",
+    "back": "All entries",
+    "next": "Next image",
+    "prev": "Previous image"
   }
 }

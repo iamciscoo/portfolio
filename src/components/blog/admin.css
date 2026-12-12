@@ -1,0 +1,107 @@
+.editor {
+  max-width: 960px;
+  width: min(94%, 960px);
+  padding-top: 28px;
+}
+.editor-login {
+  max-width: 400px;
+  margin: 6vh auto;
+}
+.editor h1,
+.editor-login h1 {
+  font-size: clamp(34px, 5vw, 52px);
+}
+.editor-toolbar,
+.editor-photo,
+.editor-item {
+  display: flex;
+  align-items: center;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.editor header,
+.editor nav {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 26px;
+}
+.editor header {
+  justify-content: space-between;
+}
+.editor nav a {
+  padding-block: 10px;
+}
+.editor nav .button {
+  margin-left: auto;
+}
+.editor [aria-current],
+.editor-item a,
+.editor header a {
+  color: var(--ink);
+  font-weight: 700;
+}
+.editor button:not(.button) {
+  min-height: 42px;
+  background: var(--surface);
+  padding: 8px 14px;
+  border-radius: 12px;
+}
+.editor button:not(.button):hover {
+  background: var(--raised);
+}
+.editor-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.editor-item > div,
+.editor-photo label {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.editor-item > div a {
+  font-size: 20px;
+}
+.editor-item p {
+  margin-top: 4px;
+}
+.journal label {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+.journal label input,
+.journal label textarea {
+  margin-top: 6px;
+  font-weight: 450;
+}
+.editor-fields,
+.image-library {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 18px;
+}
+.editor-photo img,
+.image-library img {
+  border-radius: 10px;
+  object-fit: contain;
+  max-height: 210px;
+}
+.image-library img {
+  margin-bottom: 10px;
+}
+.editor input[type="file"]::file-selector-button {
+  padding: 8px;
+  background: var(--button);
+  color: var(--button-text);
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+.editor .editor-toolbar {
+  margin-block: 10px;
+  gap: 8px 12px;
+}
+.editor nav.editor-toolbar {
+  margin-bottom: 28px;
+}

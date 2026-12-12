@@ -14,7 +14,8 @@
     "theme": "Cambiar tema",
     "skip": "Saltar al contenido",
     "back": "Volver al portfolio",
-    "pricing": "Precios"
+    "pricing": "Precios",
+    "blog": "Diario"
   },
   "common": {
     "explore": "Ver mis proyectos",
@@ -353,5 +354,29 @@
       "title": "Contactar con Francis Mwambene | Proyecto web",
       "description": "Habla con Francis Mwambene sobre tu sitio o necesidades de soporte de software. Envía una consulta de proyecto o contáctame directamente por WhatsApp."
     }
+  },
+  "blog": {
+    "blog": "Diario",
+    "read": "Leer mi diario",
+    "title": "Apuntes",
+    "intro": "Sobre programación, mis estudios en Rusia y los lugares que llamo hogar.",
+    "empty": "Estoy preparando mi primera publicación.",
+    "like": "Me gusta",
+    "share": "Compartir",
+    "copied": "Enlace copiado",
+    "comments": "Comentarios",
+    "name": "Tu nombre",
+    "message": "Deja un comentario",
+    "review": "Los comentarios se revisan antes de publicarse. No incluyas enlaces.",
+    "sent": "Gracias. Tu comentario está pendiente de revisión.",
+    "invalid": "Revisa tu nombre y comentario y quita los enlaces.",
+    "limited": "Vuelve a intentarlo en 10 minutos.",
+    "failed": "Ha ocurrido un error. Inténtalo otra vez.",
+    "more": "Cargar más",
+    "minutes": "{n} min de lectura",
+    "react": "Reaccionar",
+    "back": "Todas las publicaciones",
+    "next": "Imagen siguiente",
+    "prev": "Imagen anterior"
   }
 }

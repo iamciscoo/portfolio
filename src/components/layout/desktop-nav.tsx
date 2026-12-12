@@ -12,6 +12,7 @@ export const portfolioLinks = [
   ["journey", "/journey"],
   ["services", "/services"],
   ["pricing", "/pricing"],
+  ["blog", "/blog"],
 ] as const;
 
 export function DesktopNav() {

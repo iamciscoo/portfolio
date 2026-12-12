@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures";
+import { test, expect, origin } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
 
 for (const width of [320, 844, 1440]) {
@@ -55,7 +55,7 @@ test("light is readable with scripts disabled or storage blocked", async ({
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await context.newPage();
-  await staticPage.goto("http://127.0.0.1:3000/en");
+  await staticPage.goto(origin + "/en");
   await expect(staticPage.locator("html")).toHaveAttribute(
     "data-theme",
     "light",

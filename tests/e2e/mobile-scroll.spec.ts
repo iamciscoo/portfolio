@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures";
+import { test, expect, origin } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
 
 for (const width of [360, 390]) {
@@ -13,7 +13,7 @@ for (const width of [360, 390]) {
     });
     const page = await context.newPage();
     try {
-      await page.goto("http://127.0.0.1:3000/en");
+      await page.goto(origin + "/en");
       const copy = page.locator("#selected-work .section-heading");
       const title = copy.locator("h2");
       await expect(title).toHaveAttribute("data-reveal-entered", "true");
@@ -59,7 +59,9 @@ for (const width of [360, 390]) {
       await expect.poll(async () => (await state()).y).toBeLessThan(0);
       expect((await state()).opacity).toBeGreaterThanOrEqual(0.65);
       await swipe(110, 650);
-      await expect.poll(async () => (await state()).y).toBeGreaterThanOrEqual(0);
+      await expect
+        .poll(async () => (await state()).y)
+        .toBeGreaterThanOrEqual(0);
       expect((await state()).opacity).toBeGreaterThanOrEqual(0.65);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),

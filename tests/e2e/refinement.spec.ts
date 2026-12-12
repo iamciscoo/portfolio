@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures";
+import { test, expect, origin } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs/promises";
 
@@ -167,7 +167,7 @@ test("content, project links and photographs remain readable without JavaScript"
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("http://127.0.0.1:3000/en");
+  await page.goto(origin + "/en");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.locator(".hero-photo-print img")).toBeVisible();
   await expect(page.locator(".story-chapter")).toHaveCount(0);
@@ -179,7 +179,7 @@ test("content, project links and photographs remain readable without JavaScript"
   await expect(project).toBeVisible();
   await project.click();
   await expect(page).toHaveURL(/\/en\/projects\/globoexpats$/);
-  await page.goto("http://127.0.0.1:3000/en/about");
+  await page.goto(origin + "/en/about");
   await expect(page.locator(".story-chapter")).toHaveCount(3);
   await expect(page.locator(".work-note-photo img")).toBeVisible();
   await context.close();

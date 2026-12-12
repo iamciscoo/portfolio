@@ -4,15 +4,28 @@
 
 Search setup is documented in [docs/SEO.md](docs/SEO.md). The [November 2026 search audit and growth plan](docs/SEO-GROWTH-2026-11.md) records the Search Console setup, live findings and next priorities.
 
-Light mode is the default; an explicitly saved dark preference is restored before hydration. Navigation uses a CSS glass material inspired by [liquid-glass](https://github.com/iamciscoo/liquid-glass/blob/main/src/GlassMaterial.tsx): backdrop frost, tint, rim lighting, and crisp controls, with opaque fallback styling. The existing artwork gets a pale CSS atmosphere in light mode. Motion (`motion/react`, formerly Framer Motion) handles scroll-linked text fades that reverse when scrolling back, plus the navigation pill; reduced motion and keyboard focus keep content still and readable.
+Light mode is the default; an explicitly saved dark preference is restored before hydration. Navigation uses a CSS glass material inspired by [liquid-glass](https://github.com/iamciscoo/liquid-glass/blob/main/src/GlassMaterial.tsx): backdrop frost, tint, rim lighting, and crisp controls, with opaque fallback styling. The imagined dhow landscape uses light typography over deep blue shadows in both themes. Motion (`motion/react`, formerly Framer Motion) handles scroll-linked text fades that reverse when scrolling back, plus the navigation pill; reduced motion and keyboard focus keep content still and readable.
 
 The mobile reading pass shortens repeated copy, improves type spacing and keeps hero text steady during gentle background movement. Inquiry templates sit directly above "Tell me what you need" and fill the editable brief immediately when selected. Em dashes are removed from tracked source and documentation. See `docs/MOBILE-CLARITY.md` for behavior and proof.
 
-A multilingual personal portfolio and interactive design studio with six industry concepts, built with Next.js App Router, React, TypeScript, Tailwind, next-intl, Motion, Radix Dialog, React Hook Form, Zod and Resend. Prepared for Vercel. No application database is required.
+A multilingual personal portfolio and interactive design studio with six industry concepts, built with Next.js App Router, React, TypeScript, Tailwind, next-intl, Motion, Radix Dialog, React Hook Form, Zod and Resend. Prepared for Vercel. The journal uses Supabase Auth, Postgres and private Storage. The rest of the portfolio can run independently.
 
 The homepage has compact horizontal rails for real projects and concepts, with touch, keyboard and button navigation. PACE demonstrates an online shop with a sample basket; SAFIRI demonstrates a tour company with itineraries and enquiry previews. Every example offers a similar custom website for the visitor's brand. Mobile has a shorter hero and tap feedback. All published photography and Next Image responses use WebP. See `docs/COMPACT-STUDIO.md` for the design, new image prompts and verification scope.
 
-## Run locally
+## Docker and journal
+
+See [Journal setup](docs/JOURNAL.md) for the hosted project, local test database, editor and Vercel variables. Docker Desktop must be running. For a fresh, isolated test environment in PowerShell, run
+
+```powershell
+npm ci --ignore-scripts
+npm run blog:local
+$env:PORTFOLIO_PORT = "3001"
+docker compose up -d --build --wait
+```
+
+Open [the homepage](http://127.0.0.1:3001/en), [the journal](http://127.0.0.1:3001/en/blog) or [the editor](http://127.0.0.1:3001/en/admin). Local test credentials are generated in the ignored file `.env.blog-test.local`.
+
+## Run locally without Docker for Next.js
 
 Use Node.js 22.12+ and npm 10.9.8 (the package manager used for the lockfile).
 
@@ -21,7 +34,7 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Open http://127.0.0.1:3000/en. The supported locales are `/en`, `/ru`, `/sw`, `/fr` and `/es`; navigation and demo return links preserve the selected language. `/` negotiates the locale with English as fallback. Keep the local preview on port 3000.
+Open http://127.0.0.1:3000/en. The supported locales are `/en`, `/ru`, `/sw`, `/fr` and `/es`; navigation and demo return links preserve the selected language. `/` negotiates the locale with English as fallback. The native server defaults to port 3000.
 
 To run the production server locally, use `npm run build` followed by `npm start`. Public pages work without email credentials; the inquiry endpoint stays unavailable until its production configuration is complete.
 

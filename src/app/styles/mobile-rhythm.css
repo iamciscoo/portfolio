@@ -27,6 +27,9 @@
   .showcase-controls {
     margin-top: 26px;
     margin-bottom: 24px;
+    /* Keep the next button clear of the fixed chat shortcut. */
+    padding-inline-end: 56px;
+    gap: 8px;
   }
   .showcase-rail {
     grid-auto-columns: 100%;

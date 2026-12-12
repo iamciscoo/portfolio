@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures";
+import { test, expect, origin } from "./fixtures";
 
 const verification = "G4HB_bkaBI7rxhEaAqt7vM7g9_2KZ0p3A4_tA4H-yNI";
 const locales = ["en", "sw", "ru", "fr", "es"];
@@ -16,9 +16,7 @@ test("verification and structured data work without JavaScript in every language
         "/pricing",
         "/projects/globoexpats",
       ]) {
-        const response = await page.goto(
-          `http://127.0.0.1:3000/${locale}${path}`,
-        );
+        const response = await page.goto(`${origin}/${locale}${path}`);
         expect(response?.status()).toBe(200);
         await expect(
           page.locator('head meta[name="google-site-verification"]'),
@@ -60,7 +58,7 @@ test("verification and structured data work without JavaScript in every language
         }
       }
     }
-    const root = await page.goto("http://127.0.0.1:3000/");
+    const root = await page.goto(origin + "/");
     expect(root?.status()).toBe(200);
     await expect(
       page.locator('head meta[name="google-site-verification"]'),
@@ -77,8 +75,11 @@ test("sitemap advertises all languages and concept demos stay noindex", async ({
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.status()).toBe(200);
   const xml = await sitemap.text();
-  expect(xml.match(/<loc>/g)).toHaveLength(55);
-  expect(xml.match(/hreflang="x-default"/g)).toHaveLength(55);
+  expect(xml.match(/<loc>/g)!.length).toBeGreaterThanOrEqual(60);
+  expect(xml.match(/hreflang="x-default"/g)).toHaveLength(
+    xml.match(/<loc>/g)!.length,
+  );
+  for (const locale of locales) expect(xml).toContain(`/${locale}/blog</loc>`);
   for (const locale of locales) {
     expect(xml).toContain(`/${locale}/projects/isg-scholarship</loc>`);
   }

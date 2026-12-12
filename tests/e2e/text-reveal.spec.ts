@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures";
+import { test, expect, origin } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
 
 for (const width of [390, 1440]) {
@@ -43,6 +43,7 @@ for (const width of [390, 1440]) {
       );
       const heading = block.locator(tag);
       await expect(heading).toHaveAttribute("data-reveal-entered", "true");
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
       const documentTop = await heading.evaluate(
         (node) =>
           node.getBoundingClientRect().top +
@@ -66,6 +67,18 @@ for (const width of [390, 1440]) {
         }));
       await move(0.85);
       await expect.poll(async () => (await state()).y).toBeGreaterThan(0);
+      // The spring starts on opposite sides of its destination on the return
+      // trip. Compare settled opacity, not the first positive translation.
+      let previous = 0;
+      await expect
+        .poll(async () => {
+          const { opacity } = await state();
+          const stable =
+            opacity > 0.65 && Math.abs(previous - opacity) < 0.0001;
+          previous = opacity;
+          return stable;
+        })
+        .toBe(true);
       const entering = await state();
       expect(entering.opacity).toBeGreaterThanOrEqual(0.65);
       expect(entering.opacity).toBeLessThan(1);
@@ -81,7 +94,9 @@ for (const width of [390, 1440]) {
       await expect(heading).toHaveCSS("opacity", "1");
       await move(0.85);
       await expect.poll(async () => (await state()).y).toBeGreaterThan(0);
-      expect((await state()).opacity).toBeCloseTo(entering.opacity, 2);
+      await expect
+        .poll(async () => (await state()).opacity)
+        .toBeCloseTo(entering.opacity, 2);
       const link = block.locator("a");
       await link.focus();
       await expect(heading).toHaveCSS("opacity", "1");
@@ -118,12 +133,12 @@ test("text and concept navigation work without JavaScript", async ({
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   try {
-    await page.goto("http://127.0.0.1:3000/en");
+    await page.goto(origin + "/en");
     for (const block of await page.locator(".text-reveal").all()) {
       await expect(block).toHaveCSS("opacity", "1");
       await expect(block).toHaveCSS("transform", "none");
     }
-    await page.goto("http://127.0.0.1:3000/en/projects");
+    await page.goto(origin + "/en/projects");
     await page.locator(".studio-invitation a.button").click();
     await expect(page).toHaveURL(/\/en\/studio$/);
   } finally {

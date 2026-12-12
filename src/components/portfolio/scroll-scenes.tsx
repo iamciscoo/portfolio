@@ -26,11 +26,11 @@ export function HeroScene({
     damping: 32,
     mass: 0.35,
   });
-  const photoY = useTransform(travel, [0, 1], [0, compact ? 56 : 140]);
+  const photoY = useTransform(travel, [0, 1], [0, compact ? 56 : 68]);
   const photoScale = useTransform(
     travel,
     [0, 1],
-    [1.03, compact ? 1.1 : 1.18],
+    [1.01, compact ? 1.04 : 1.07],
   );
   return (
     <section ref={ref} className="cinematic-hero" data-sc-act="hero">
@@ -71,11 +71,7 @@ export function ProjectScene({
     damping: 32,
     mass: 0.3,
   });
-  const desktopScale = useTransform(
-    settled,
-    [0, 1],
-    [compact ? 0.95 : 0.9, 1],
-  );
+  const desktopScale = useTransform(settled, [0, 1], [compact ? 0.95 : 0.9, 1]);
   const desktopRotate = useTransform(settled, [0, 1], [compact ? 1.5 : 6, 0]);
   const phoneY = useTransform(settled, [0, 1], [compact ? 32 : 72, 0]);
   const phoneRotate = useTransform(settled, [0, 1], [compact ? 2 : 5, 0]);

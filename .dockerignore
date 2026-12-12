@@ -1,0 +1,13 @@
+**
+!package.json
+!package-lock.json
+!.npmrc
+!*.config.*
+!tsconfig.json
+!next-env.d.ts
+!src/
+!public/
+!scripts/
+!tests/
+public/pricing/*.pdf
+**/.env*

@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const config: NextConfig = {
+  ...(process.env.DOCKER_BUILD ? { output: "standalone" as const } : {}),
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
   poweredByHeader: false,
   images: { formats: ["image/webp"] },
   async headers() {

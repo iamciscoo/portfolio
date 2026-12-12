@@ -5,7 +5,7 @@ const deploymentHost =
   process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 export const siteUrl = deploymentHost
   ? `https://${deploymentHost}`
-  : "http://127.0.0.1:3000";
+  : process.env.PORTFOLIO_ORIGIN || "http://127.0.0.1:3000";
 export const siteName = "Cisco · Francis Mwambene";
 const openGraphLocales: Record<Locale, string> = {
   en: "en_US",

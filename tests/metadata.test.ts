@@ -5,6 +5,7 @@ import { projects } from "@/content/projects";
 import { localizedMetadata, pageMetadata, siteUrl } from "@/lib/metadata";
 import sitemap from "@/app/sitemap";
 
+vi.mock("@/lib/blog/server", () => ({ configured: () => false }));
 vi.mock("next-intl/server", () => ({
   getTranslations: async ({
     locale,
@@ -80,9 +81,9 @@ describe("search metadata", () => {
     });
   });
 
-  it("lists every indexable localized route and omits noindex demo pages", () => {
-    const entries = sitemap();
-    expect(entries).toHaveLength((8 + projects.length) * locales.length);
+  it("lists every indexable localized route and omits noindex demo pages", async () => {
+    const entries = await sitemap();
+    expect(entries).toHaveLength((9 + projects.length) * locales.length);
     expect(new Set(entries.map((entry) => entry.url)).size).toBe(
       entries.length,
     );

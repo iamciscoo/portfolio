@@ -1,35 +1,35 @@
 /* A photo-led composition shared by both themes on phones. */
 @media (max-width: 600px) {
   :root[data-theme] .cinematic-hero {
-    min-height: 420px;
+    min-height: 448px;
     background: #071322;
     color: #f7f8fa;
   }
-  :root[data-theme] .cinematic-hero::before {
-    opacity: 0;
-  }
+
   :root[data-theme] .hero-photo-print {
     opacity: 1;
   }
+  .cinematic-hero .hero-photo-print {
+    bottom: 26%;
+  }
   .hero-photo-print img {
-    object-position: 64% center;
+    object-position: 70% center;
   }
   :root[data-theme] .hero-shade {
     opacity: 1;
     background: linear-gradient(
       180deg,
-      #04101f0a 5%,
-      #04101f14 22%,
-      #04101fbf 48%,
-      #04101fe8 74%,
-      #04101ff5 100%
+      transparent 12%,
+      #04101f90 30%,
+      #04101fdd 49%,
+      #071322 74%
     );
   }
   .cinematic-inner {
-    padding-block: 20px;
-    gap: 24px;
+    padding-block: 16px;
+    gap: 14px;
   }
-  /* The art credit belongs to the desktop composition only. */
+
   .cinematic-top,
   .cinematic-hero .personal-kicker,
   .hero-intro-full,
@@ -38,20 +38,23 @@
   }
   .cinematic-hero .personal-hero-copy {
     margin-block: auto;
-    padding-block: 4px;
+    max-width: 100%;
+    width: 100%;
+    padding-block: 109px 0;
   }
   /* The photo surface stays light-on-dark, including pending scroll reveals. */
-  /* With the credit row gone the copy owns the frame, so it can breathe. */
+
   :root[data-theme] .cinematic-hero h1 {
     color: inherit;
-    font-size: clamp(36px, 10.6vw, 50px);
+    font-size: clamp(36px, 10.35vw, 50px);
     line-height: 1.1;
     letter-spacing: -0.04em;
   }
   :root[data-theme] .hero-introduction {
-    margin-bottom: 10px;
+    margin-bottom: 5px;
     color: #f7f8fa;
-    font-size: 24px;
+    font-size: clamp(25px, 7.3vw, 36px);
+    text-shadow: 0 1px 9px #071322;
     line-height: 1.2;
   }
   :root[data-theme] .hero-name {
@@ -62,7 +65,7 @@
   }
   :root[data-theme] .cinematic-hero .personal-hero-copy > p {
     max-width: none;
-    margin: 12px 0 20px;
+    margin: 12px 0 18px;
     color: #e7edf7;
     font-size: 16px;
     font-weight: 450;
@@ -75,7 +78,7 @@
   .cinematic-hero .hero-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 10px;
     align-items: stretch;
   }
   .cinematic-hero .hero-actions > a {

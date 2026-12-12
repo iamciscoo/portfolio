@@ -14,7 +14,8 @@
     "theme": "Changer le thème",
     "skip": "Aller au contenu",
     "back": "Retour au portfolio",
-    "pricing": "Tarifs"
+    "pricing": "Tarifs",
+    "blog": "Journal"
   },
   "common": {
     "explore": "Voir mes projets",
@@ -353,5 +354,29 @@
       "title": "Contacter Francis Mwambene | Projet de site web",
       "description": "Parlez de votre site ou de vos besoins d’assistance logicielle avec Francis Mwambene. Envoyez votre demande ou contactez-moi directement sur WhatsApp."
     }
+  },
+  "blog": {
+    "blog": "Journal",
+    "read": "Mon journal",
+    "title": "Carnet de bord",
+    "intro": "Développement, études en Russie et lieux où je me sens chez moi.",
+    "empty": "Mon premier billet est en préparation.",
+    "like": "J’aime",
+    "share": "Partager",
+    "copied": "Lien copié",
+    "comments": "Commentaires",
+    "name": "Votre nom",
+    "message": "Laisser un commentaire",
+    "review": "Les commentaires sont modérés. Merci de ne pas inclure de liens.",
+    "sent": "Merci, votre commentaire est en attente de validation.",
+    "invalid": "Vérifiez votre nom et votre commentaire, sans liens.",
+    "limited": "Réessayez dans 10 minutes.",
+    "failed": "Une erreur est survenue. Veuillez réessayer.",
+    "more": "Voir plus",
+    "minutes": "Lecture de {n} min",
+    "react": "Réagir",
+    "back": "Tous les billets",
+    "next": "Image suivante",
+    "prev": "Image précédente"
   }
 }

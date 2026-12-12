@@ -43,8 +43,8 @@ export async function PersonalHero({ locale }: { locale: Locale }) {
               {t("common.explore")}
               <ArrowUpRight size={18} />
             </Link>
-            <Link href="/contact" className="text-link">
-              {t("common.start")}
+            <Link href="/blog" className="text-link">
+              {t("blog.read")}
               <ArrowUpRight size={17} />
             </Link>
           </div>
@@ -62,7 +62,7 @@ export async function PersonalHero({ locale }: { locale: Locale }) {
           fill
           loading="eager"
           fetchPriority="high"
-          sizes="(max-width: 900px) 1500px, 100vw"
+          sizes="(max-width: 600px) 900px, (max-width: 900px) 1500px, 100vw"
         />
       }
       caption={

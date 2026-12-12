@@ -10,21 +10,21 @@
 }
 .cinematic-hero .hero-photo-print {
   position: absolute;
-  inset: -6% 0;
+  inset: 0;
   z-index: -3;
   transform-origin: 70% 60%;
 }
 .hero-photo-print img {
   object-fit: cover;
-  object-position: 65% center;
+  object-position: 58% center;
 }
 .hero-shade {
   position: absolute;
   inset: 0;
   z-index: -2;
   background:
-    linear-gradient(90deg, #04101ff5 0%, #04101fdc 32%, #04101f38 70%),
-    linear-gradient(0deg, #04101fee, transparent 35%);
+    linear-gradient(90deg, #06122459, #06122433 39%, transparent 64%),
+    linear-gradient(0deg, #04101fdb, transparent 29%);
 }
 .cinematic-inner {
   min-height: inherit;
@@ -38,7 +38,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 30px;
-  font-size: 12px;
+  font-size: 14px;
   color: #d6dfed;
 }
 .cinematic-top > span:first-child {
@@ -54,17 +54,16 @@
   border-radius: 50%;
 }
 .cinematic-hero .personal-hero-copy {
-  padding-block: clamp(48px, 9svh, 104px);
-  max-width: 660px;
+  padding-block: clamp(48px, 6svh, 104px);
+  max-width: min(58vw, 810px);
   margin-block: auto;
 }
 .cinematic-hero .personal-kicker {
   color: #d6dfed;
-  font-size: 11px;
-  margin-bottom: 22px;
+  display: none;
 }
 .cinematic-hero h1 {
-  font-size: clamp(52px, 6vw, 90px);
+  font-size: clamp(52px, 5.65vw, 94px);
   line-height: 1.06;
   white-space: pre-line;
   text-align: left;
@@ -73,7 +72,7 @@
 }
 .cinematic-hero .personal-hero-copy > p {
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 450;
   color: #e7edf7;
   line-height: 1.85;
   max-width: 480px;
@@ -86,11 +85,14 @@
   gap: 28px;
 }
 .cinematic-hero .button.primary {
-  background: #426be6;
+  background: #345ed6;
+  border-color: #345ed6;
   color: #fff;
 }
 .cinematic-hero .text-link {
   color: #f7f8fa;
+  border-color: #edf2ff75;
+  min-height: 46px;
 }
 .cinematic-footer {
   border-top: 1px solid #bed4f040;
@@ -132,6 +134,15 @@
   border-radius: 50%;
   font-size: 18px;
 }
+@media (min-width: 901px) {
+  .hero-actions .button.primary,
+  .cinematic-hero .hero-actions .text-link {
+    font-size: 14px;
+  }
+  .cinematic-footer {
+    padding-right: 36px;
+  }
+}
 @media (min-width: 901px) and (max-height: 800px) {
   .cinematic-inner {
     padding-block: 20px;
@@ -143,7 +154,7 @@
     font-size: clamp(46px, 4.7vw, 68px);
   }
   .cinematic-hero .personal-hero-copy > p {
-    font-size: 14px;
+    font-size: 16px;
     margin-block: 20px;
   }
   .cinematic-hero .personal-kicker {
@@ -163,10 +174,10 @@
       linear-gradient(0deg, #04101fee, transparent 50%);
   }
   .cinematic-hero .personal-hero-copy {
-    max-width: 570px;
+    max-width: 75vw;
   }
   .cinematic-hero h1 {
-    font-size: clamp(52px, 8.3vw, 76px);
+    font-size: clamp(52px, 7.4vw, 76px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

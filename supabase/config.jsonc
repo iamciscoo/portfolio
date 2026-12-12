@@ -1,0 +1,11 @@
+{
+  "project_id": "cisco-portfolio",
+  "api": { "port": 55421 },
+  "db": { "port": 55422, "shadow_port": 55420, "major_version": 17, "seed": { "enabled": false } },
+  "studio": { "port": 55423 },
+  "local_smtp": { "port": 55424 },
+  "auth": { "site_url": "http://127.0.0.1:3001", "enable_signup": false },
+  "analytics": { "enabled": false },
+  "edge_runtime": { "enabled": false }
+}
+

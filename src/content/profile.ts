@@ -17,7 +17,10 @@ export const profile = {
   // Add an approved, privacy-reviewed PDF to public/ and set its URL here.
   cvUrl: null as string | null,
   photos: {
-    hero: { src: "/images/profile/journey-cinematic.webp", confirmed: true },
+    hero: {
+      src: "/images/profile/journey-cinematic-dhow.webp",
+      confirmed: true,
+    },
     headshot: {
       src: "/images/profile/cisco-candid-smile.webp",
       width: 1086,

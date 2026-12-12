@@ -67,6 +67,12 @@ body:has([role="dialog"][data-state="open"]) .whatsapp-link {
   .whatsapp-link {
     inset-inline-end: max(16px, env(safe-area-inset-right));
   }
+  /* Keep article text, sharing and comment controls unobstructed. */
+  #top:has(.journal) .whatsapp-link {
+    position: relative;
+    margin: -76px 0 28px auto;
+    bottom: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .whatsapp-link,

@@ -37,10 +37,10 @@
 }
 @media (min-width: 1101px) {
   .desktop-nav {
-    gap: 10px;
+    gap: clamp(0px, 0.4vw, 8px);
   }
   .desktop-nav > a {
-    padding-inline: 20px 29px;
+    padding-inline: clamp(9px, 1vw, 18px) clamp(20px, 1.65vw, 28px);
   }
 }
 @media (max-width: 700px) {
@@ -68,69 +68,6 @@
 .mobile-panel {
   border-radius: 24px 0 0 24px;
 }
-.cinematic-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 100% 160% at -15% 50%,
-    #f4f3ef 0%,
-    #f4f3eff5 38%,
-    #f4f3efbf 57%,
-    #f4f3ef38 75%,
-    transparent 90%
-  );
-  opacity: 0;
-}
-:root[data-theme="light"] .cinematic-hero {
-  background: var(--bg);
-  color: var(--text);
-}
-:root[data-theme="light"] .cinematic-hero::before {
-  opacity: 1;
-}
-:root[data-theme="light"] .hero-shade {
-  opacity: 0;
-}
-:root[data-theme="light"] .hero-photo-print {
-  opacity: 1;
-}
-:root[data-theme="light"] .hero-introduction {
-  color: var(--text);
-}
-:root[data-theme="light"] .hero-name {
-  color: var(--accent);
-}
-:root[data-theme="light"] .cinematic-top,
-:root[data-theme="light"] .cinematic-footer,
-:root[data-theme="light"] .cinematic-hero .personal-kicker,
-:root[data-theme="light"] .cinematic-hero .personal-hero-copy > p {
-  color: #354353;
-}
-:root[data-theme="light"] .cinematic-footer,
-:root[data-theme="light"] .scroll-arrow {
-  border-color: #35435340;
-}
-:root[data-theme="light"] .cinematic-hero .text-link {
-  color: #fff;
-  border-color: #ffffff80;
-  background: #0b1824c4;
-  padding: 10px 18px;
-  border-radius: 999px;
-}
-:root[data-theme="light"] .hero-scroll-link {
-  color: #fff;
-  background: #0b1824b8;
-  border: 1px solid #ffffff50;
-  border-radius: 999px;
-  padding: 6px 10px 6px 16px;
-  text-shadow: 0 1px 4px #0006;
-}
-:root[data-theme="light"] .hero-scroll-link .scroll-arrow {
-  border-color: #ffffff80;
-}
 :root[data-theme="light"] .studio-section {
   background:
     radial-gradient(ellipse at 10% 0%, #dfe8f3, transparent 65%), var(--surface);
@@ -148,44 +85,6 @@
     background-color 350ms ease,
     color 350ms ease,
     border-color 350ms ease;
-}
-:root[data-theme-transition] .hero-shade,
-:root[data-theme-transition] .hero-photo-print,
-:root[data-theme-transition] .cinematic-hero::before {
-  transition: opacity 350ms ease;
-}
-@media (min-width: 601px) and (max-width: 700px) {
-  :root[data-theme="light"] .hero-photo-print {
-    opacity: 0.94;
-  }
-  :root[data-theme="light"] .cinematic-hero::before {
-    background: radial-gradient(
-      ellipse 130% 140% at -25% 40%,
-      #f4f3ef 0%,
-      #f4f3effa 64%,
-      #f4f3efdc 82%,
-      #f4f3ef38 96%,
-      transparent 100%
-    );
-  }
-  :root[data-theme="light"] .hero-scroll-link {
-    padding: 4px;
-  }
-  :root[data-theme="light"] .hero-about-link,
-  :root[data-theme="light"] .cinematic-hero .personal-hero-copy > p {
-    color: var(--text);
-    text-shadow: none;
-  }
-  :root[data-theme="light"] .cinematic-hero .text-link,
-  :root[data-theme="light"] .hero-scroll-link {
-    color: var(--text);
-    background: #f4f3efbf;
-    border-color: #35435350;
-    text-shadow: none;
-  }
-  :root[data-theme="light"] .hero-scroll-link .scroll-arrow {
-    border-color: #35435350;
-  }
 }
 @supports not (backdrop-filter: blur(1px)) {
   .site-header,

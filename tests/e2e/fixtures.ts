@@ -26,3 +26,7 @@ export const test = base.extend({
   },
 });
 export { expect } from "@playwright/test";
+
+export const origin =
+  process.env.PLAYWRIGHT_BASE_URL ||
+  `http://127.0.0.1:${Number(process.env.PORT) || 3000}`;

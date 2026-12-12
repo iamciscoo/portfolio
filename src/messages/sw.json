@@ -14,7 +14,8 @@
     "theme": "Badilisha mandhari",
     "skip": "Nenda kwenye maudhui",
     "back": "Rudi kwenye portfolio",
-    "pricing": "Bei"
+    "pricing": "Bei",
+    "blog": "Shajara"
   },
   "common": {
     "explore": "Tazama kazi zangu",
@@ -353,5 +354,29 @@
       "title": "Wasiliana na Francis Mwambene | Maombi ya Tovuti",
       "description": "Jadili mahitaji yako ya tovuti au msaada wa programu na Francis Mwambene. Tuma maelezo ya mradi au wasiliana nami moja kwa moja kupitia WhatsApp."
     }
+  },
+  "blog": {
+    "blog": "Shajara",
+    "read": "Soma shajara",
+    "title": "Mawazo yangu",
+    "intro": "Kuhusu uundaji wa programu, kusoma Urusi na maeneo ninayoyaita nyumbani.",
+    "empty": "Bado ninaandika makala ya kwanza.",
+    "like": "Penda",
+    "share": "Shiriki",
+    "copied": "Kiungo kimenakiliwa",
+    "comments": "Maoni",
+    "name": "Jina lako",
+    "message": "Andika maoni",
+    "review": "Maoni hukaguliwa kabla ya kuonyeshwa. Usiweke viungo.",
+    "sent": "Asante! Maoni yako yanasubiri ukaguzi.",
+    "invalid": "Kagua jina na maoni yako, ondoa viungo.",
+    "limited": "Jaribu tena baada ya dakika 10.",
+    "failed": "Hitilafu imetokea. Jaribu tena.",
+    "more": "Onyesha zaidi",
+    "minutes": "Dakika {n}",
+    "react": "Onyesha hisia",
+    "back": "Makala zote",
+    "next": "Picha inayofuata",
+    "prev": "Picha iliyotangulia"
   }
 }

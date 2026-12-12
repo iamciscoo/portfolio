@@ -22,6 +22,7 @@ export async function Footer() {
             "journey",
             "services",
             "pricing",
+            "blog",
             "contact",
           ].map((key) => (
             <Link key={key} href={`/${key}`}>

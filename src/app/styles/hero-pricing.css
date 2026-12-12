@@ -91,10 +91,13 @@
 }
 @media (max-width: 360px) {
   .hero-caption-links {
-    flex-basis: 100%;
+    gap: 6px;
   }
-  .cinematic-footer .hero-scroll-link {
-    margin-left: auto;
+  .hero-pricing-pill {
+    padding-inline: 9px;
+  }
+  .hero-pricing-pill svg {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
