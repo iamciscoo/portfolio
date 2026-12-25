@@ -15,7 +15,7 @@ export function ProjectFilter({
         role="group"
         aria-label={t("common.filter")}
       >
-        {["all", "marketplace", "business", "education"].map((value) => (
+        {["all", "marketplace", "business", "education", "travel"].map((value) => (
           <button
             key={value}
             aria-pressed={filter === value}

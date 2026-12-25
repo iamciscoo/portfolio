@@ -112,6 +112,7 @@
     "business": "Site d’entreprise",
     "education": "Plateforme éducative",
     "marketplace": "Place de marché",
+    "travel": "Plateforme de voyage",
     "challenge": "Le problème à résoudre",
     "contribution": "Ma contribution",
     "technicalNote": "Les technologies seront précisées après confirmation. Aucune n’est déduite de l’interface publique.",
@@ -339,7 +340,7 @@
     },
     "projects": {
       "title": "Projets de développement web | Francis Mwambene",
-      "description": "Découvrez mon travail sur International Scholarship Gateway, GloboExpats et iPhone Service TZ, avec des études de cas et des liens vers les sites en ligne."
+      "description": "Découvrez mon travail sur Nashivai Safaris, International Scholarship Gateway, GloboExpats et iPhone Service TZ, avec études de cas et liens."
     },
     "studio": {
       "title": "Concepts de sites web | Cisco Studio",

@@ -1,0 +1,91 @@
+import { l } from "@/lib/localize";
+
+const url = "https://nashivaisafaris.com/";
+
+export const nashivaiSafaris = {
+  slug: "nashivai-safaris",
+  name: "Nashivai Safaris",
+  category: "travel",
+  year: "2026",
+  url,
+  source: url,
+  sourceDate: "25.12.2026",
+  color: "#ede7de",
+  cover: "/images/projects/nashivai-safaris-desktop.webp",
+  mobile: "/images/projects/nashivai-safaris-mobile.webp",
+  tagline: l(
+    "Private African safaris, planned at your own pace.",
+    "Частные сафари по Африке в вашем ритме.",
+    "Safari binafsi za Afrika, zilizopangwa kwa mwendo wako.",
+    "Des safaris privés en Afrique, pensés à votre rythme.",
+    "Safaris privados por África, planificados a tu ritmo.",
+  ),
+  intro: l(
+    "Nashivai Safaris is a private African safari platform and content studio covering itineraries, national parks, seasonal guides and trip planning across six countries.",
+    "Nashivai Safaris — платформа частных сафари по Африке и панель управления контентом с маршрутами, национальными парками, сезонными гидами и планированием поездок в шести странах.",
+    "Nashivai Safaris ni jukwaa la safari binafsi za Afrika na studio ya maudhui linalojumuisha ratiba, hifadhi za taifa, miongozo ya misimu na upangaji wa safari katika nchi sita.",
+    "Nashivai Safaris est une plateforme de safaris privés en Afrique et un espace d’administration réunissant itinéraires, parcs nationaux, guides saisonniers et planification sur six pays.",
+    "Nashivai Safaris es una plataforma de safaris privados en África y un panel de gestión con itinerarios, parques nacionales, guías de temporada y planificación en seis países.",
+  ),
+  problem: l(
+    "Choosing a multi-country safari involves comparing routes, park seasons and practical travel guidance before reaching out. Travellers needed an unhurried way to explore options, while the team needed a dedicated workspace to keep packages, destinations and media up to date.",
+    "Выбор сафари по разным странам требует сравнения маршрутов, сезонов в парках и практических советов ещё до обращения. Путешественникам нужен был спокойный способ изучить варианты, а команде — отдельное рабочее пространство для обновления туров, направлений и медиа.",
+    "Kuchagua safari katika nchi kadhaa kunahitaji kulinganisha njia, misimu ya hifadhi na mwongozo wa safari kabla ya kuwasiliana. Wasafiri walihitaji njia tulivu ya kuchunguza chaguo, huku timu ikihitaji nafasi maalum ya kusasisha vifurushi, maeneo na picha.",
+    "Choisir un safari sur plusieurs pays demande de comparer les itinéraires, les saisons des parcs et les conseils pratiques avant de prendre contact. Les voyageurs avaient besoin d’un parcours fluide pour explorer, et l’équipe d’un espace dédié pour mettre à jour les circuits, destinations et médias.",
+    "Elegir un safari por varios países implica comparar rutas, temporadas en los parques y consejos prácticos antes de consultar. Los viajeros necesitaban una forma serena de explorar opciones, y el equipo un espacio dedicado para actualizar paquetes, destinos y contenido multimedia.",
+  ),
+  role: l(
+    "Independent full-stack developer",
+    "Самостоятельный full-stack-разработчик",
+    "Msanidi pekee wa full-stack",
+    "Développeur full-stack indépendant",
+    "Desarrollador full-stack independiente",
+  ),
+  contributions: l(
+    "I designed and built the public storefront and the dedicated Admin CMS independently. The work covers the safari catalogue, interactive destination map, seasonal calendar, trip brief planner, multilingual experience and content management tools.",
+    "Я самостоятельно спроектировал и разработал публичный сайт и отдельную панель управления контентом. Работа охватывает каталог сафари, интерактивную карту направлений, сезонный календарь, конструктор заявки, многоязычность и инструменты редактирования.",
+    "Nilibuni na kujenga tovuti ya umma pamoja na mfumo maalum wa usimamizi wa maudhui mwenyewe. Kazi hii inajumuisha orodha ya safari, ramani shirikishi ya maeneo, kalenda ya misimu, mpangaji wa safari, lugha nyingi na zana za usimamizi.",
+    "J’ai conçu et développé seul le site public ainsi que le CMS d’administration dédié. Le travail couvre le catalogue de safaris, la carte interactive des réserves, le calendrier saisonnier, le planificateur de voyage, le multilingue et les outils d’édition.",
+    "Diseñé y desarrollé de forma independiente el sitio público y el CMS de administración dedicado. El trabajo abarca el catálogo de safaris, el mapa interactivo de reservas, el calendario estacional, el planificador de viajes, la experiencia multilingüe y las herramientas de gestión.",
+  ),
+  approach: l(
+    "Lead with atmosphere and photography while keeping practical planning tools close at hand. Visitors can filter itineraries, compare options in a shortlist and build a safari brief, while staff manage packages, homepage reels and enquiries from an isolated admin studio.",
+    "На первый план выведены атмосфера и живые кадры, а инструменты планирования остаются под рукой. Гости могут фильтровать маршруты, сравнивать сохранённые варианты и составлять запрос, а команда управляет турами, видео на главной и заявками из отдельной админ-панели.",
+    "Kuonyesha uhalisia wa mazingira na picha huku zana za kupanga safari zikibaki karibu. Wageni wanaweza kuchuja ratiba, kulinganisha chaguo zilizohifadhiwa na kuandaa ombi la safari, huku timu ikisimamia vifurushi, video za ukurasa mkuu na maombi katika studio maalum ya usimamizi.",
+    "Mettre en avant l’atmosphère et la photographie tout en gardant les outils pratiques à portée de main. Les visiteurs filtrent les itinéraires, comparent leur sélection et préparent leur projet, tandis que l’équipe gère circuits, vidéos d’accueil et demandes depuis un studio d’administration séparé.",
+    "Dar protagonismo a la atmósfera y a la fotografía manteniendo cerca las herramientas de planificación. Los visitantes filtran itinerarios, comparan opciones guardadas y preparan su consulta, mientras el equipo gestiona paquetes, vídeos de portada y solicitudes desde un panel separado.",
+  ),
+  features: [
+    l(
+      "Safari catalogue with filters, shortlist and side-by-side comparison",
+      "Каталог сафари с фильтрами, избранным и сравнением маршрутов",
+      "Orodha ya safari yenye vichujio, orodha fupi na ulinganisho",
+      "Catalogue de safaris avec filtres, sélection et comparaison",
+      "Catálogo de safaris con filtros, lista guardada y comparación",
+    ),
+    l(
+      "Interactive reserve map, destination guides and seasonal calendar",
+      "Интерактивная карта заповедников, гиды по странам и сезонный календарь",
+      "Ramani shirikishi ya hifadhi, miongozo ya maeneo na kalenda ya misimu",
+      "Carte interactive des réserves, guides de destinations et calendrier saisonnier",
+      "Mapa interactivo de reservas, guías de destinos y calendario estacional",
+    ),
+    l(
+      "Custom safari brief planner, field journal and multilingual storefront",
+      "Конструктор запроса поездки, полевой журнал и мультиязычный интерфейс",
+      "Mpangaji wa ombi la safari, jarida la safari na tovuti ya lugha nyingi",
+      "Planificateur de voyage sur mesure, journal de terrain et site multilingue",
+      "Planificador de viaje a medida, diario de campo y sitio multilingüe",
+    ),
+    l(
+      "Dedicated Admin CMS for packages, homepage media, parks and enquiries",
+      "Отдельная панель управления турами, медиа, парками и заявками",
+      "Mfumo maalum wa usimamizi wa vifurushi, picha na video, hifadhi na maombi",
+      "CMS d’administration dédié aux circuits, médias d’accueil, parcs et demandes",
+      "CMS de administración dedicado para paquetes, medios de portada, parques y consultas",
+    ),
+  ],
+  stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+  roleConfirmed: true,
+  github: null,
+} as const;

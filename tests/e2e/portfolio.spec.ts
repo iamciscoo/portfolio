@@ -21,6 +21,7 @@ const routes = [
   "/projects/globoexpats",
   "/projects/iphone-service-tz",
   "/projects/isg-scholarship",
+  "/projects/nashivai-safaris",
   "/studio",
   "/services",
   "/contact",
@@ -117,15 +118,20 @@ test("project and timeline filters update their collections", async ({
   await expect(page.locator(".project-card")).toContainText("GloboExpats");
   await page.getByRole("button", { name: "Education platform" }).click();
   await expect(page.locator(".project-card")).toHaveCount(1);
+  await expect(page.locator(".project-card")).toContainText(
+    "International Scholarship Gateway",
+  );
+  await page.getByRole("button", { name: "Travel platform" }).click();
+  await expect(page.locator(".project-card")).toHaveCount(1);
   await page
     .getByRole("link", {
-      name: "International Scholarship Gateway",
+      name: "Nashivai Safaris",
       exact: true,
     })
     .click();
-  await expect(page).toHaveURL(/\/en\/projects\/isg-scholarship$/);
+  await expect(page).toHaveURL(/\/en\/projects\/nashivai-safaris$/);
   await expect(
-    page.locator('.case-meta a[href="https://www.isgscholarship.org/"]'),
+    page.locator('.case-meta a[href="https://nashivaisafaris.com/"]'),
   ).toBeVisible();
   await page.goto("/en/journey");
   await page.getByRole("button", { name: "Education", exact: true }).click();

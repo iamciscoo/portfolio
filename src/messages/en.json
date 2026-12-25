@@ -112,6 +112,7 @@
     "business": "Business website",
     "education": "Education platform",
     "marketplace": "Marketplace",
+    "travel": "Travel platform",
     "challenge": "The problem worth solving",
     "contribution": "What I worked on",
     "technicalNote": "Implementation stack will be listed once confirmed. No technology is inferred from the public interface.",
@@ -339,7 +340,7 @@
     },
     "projects": {
       "title": "Web Development Projects | Francis Mwambene",
-      "description": "Explore my work on International Scholarship Gateway, GloboExpats, and iPhone Service TZ, with case studies and links to the live websites."
+      "description": "Explore my work on Nashivai Safaris, International Scholarship Gateway, GloboExpats, and iPhone Service TZ, with case studies and live links."
     },
     "studio": {
       "title": "Website Design Concepts | Cisco Studio",

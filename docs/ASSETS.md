@@ -9,6 +9,7 @@ Current presentation: all published photos use WebP and Next Image serves WebP. 
 - `globoexpats-{desktop,mobile}.webp`, captured 22 October 2026 from https://globoexpats.com/
 - `iphone-service-tz-{desktop,mobile}.webp`, captured 22 October 2026 from https://iphoneservicetz.com/
 - `isg-scholarship-{desktop,mobile}.webp`, captured 27 November 2026 from https://www.isgscholarship.org/
+- `nashivai-safaris-{desktop,mobile}.webp`, captured 25 December 2026 from https://nashivaisafaris.com/
 
 The photos, products and testimonials inside these captures belong to those live pages; they are not independent claims about portfolio results or testimonials for Francis.
 

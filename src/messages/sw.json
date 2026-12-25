@@ -112,6 +112,7 @@
     "business": "Tovuti ya biashara",
     "education": "Jukwaa la elimu",
     "marketplace": "Soko la mtandaoni",
+    "travel": "Jukwaa la utalii",
     "challenge": "Changamoto iliyohitaji suluhisho",
     "contribution": "Nilichofanyia kazi",
     "technicalNote": "Teknolojia zitaorodheshwa baada ya kuthibitishwa. Hazikadiriwi kutokana na muonekano wa tovuti.",
@@ -339,7 +340,7 @@
     },
     "projects": {
       "title": "Miradi ya Tovuti | Francis Mwambene",
-      "description": "Fahamu kazi yangu kwenye International Scholarship Gateway, GloboExpats na iPhone Service TZ, pamoja na maelezo ya miradi na viungo vya tovuti."
+      "description": "Fahamu kazi yangu kwenye Nashivai Safaris, International Scholarship Gateway, GloboExpats na iPhone Service TZ, na viungo vya tovuti halisi."
     },
     "studio": {
       "title": "Dhana za Muundo wa Tovuti | Cisco Studio",

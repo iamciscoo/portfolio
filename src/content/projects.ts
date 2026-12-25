@@ -1,5 +1,6 @@
 import { l } from "@/lib/localize";
 import { isgScholarship } from "./project-isg-scholarship";
+import { nashivaiSafaris } from "./project-nashivai-safaris";
 
 export const projects = [
   {
@@ -177,4 +178,5 @@ export const projects = [
     github: null as string | null,
   },
   isgScholarship,
+  nashivaiSafaris,
 ] as const;
