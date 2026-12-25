@@ -193,6 +193,21 @@ describe("contact HTTP contract", () => {
     expect(mocks.send.mock.calls[0][0].replyTo).toBe(valid.email);
     expect(mocks.send.mock.calls[0][0].to).toBe("owner@example.com");
   });
+  it("supports comma-separated destination emails for multi-inbox delivery", async () => {
+    vi.stubEnv(
+      "CONTACT_TO_EMAIL",
+      "francisjac21@gmail.com, dev@justcisco.business",
+    );
+    mocks.send.mockResolvedValue({
+      error: null,
+      data: { id: "multi-to-id" },
+    });
+    expect((await POST(request())).status).toBe(200);
+    expect(mocks.send.mock.calls[0][0].to).toEqual([
+      "francisjac21@gmail.com",
+      "dev@justcisco.business",
+    ]);
+  });
   it("uses the same idempotency key on retry", async () => {
     mocks.send.mockResolvedValue({ error: null, data: { id: "test-id" } });
     await POST(request());

@@ -13,6 +13,14 @@ export async function Footer() {
           </Link>
           <p>{t("footer.tagline")}</p>
           <p className="muted">{t("footer.based")}</p>
+          <div className="footer-emails">
+            {profile.emails.map((address) => (
+              <a key={address} href={`mailto:${address}`}>
+                {address}
+                <ArrowUpRight size={13} />
+              </a>
+            ))}
+          </div>
         </div>
         <div className="footer-nav">
           {[

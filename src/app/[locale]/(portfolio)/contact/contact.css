@@ -52,10 +52,17 @@
 .contact-layout aside {
   padding-top: 20px;
 }
+.contact-emails {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0;
+}
 .contact-email {
   display: block;
+  width: fit-content;
   font-size: 18px;
-  margin: 16px 0;
+  margin: 0;
   letter-spacing: -0.03em;
   overflow-wrap: anywhere;
 }
@@ -228,8 +235,11 @@
   .contact-direct > p {
     font-size: 12px;
   }
+  .contact-page .contact-emails {
+    gap: 6px;
+    margin-block: 6px;
+  }
   .contact-page .contact-email {
-    margin-block: 4px;
     font-size: 15px;
   }
   .contact-layout {

@@ -47,9 +47,17 @@ export default async function Contact({
           </div>
           <div className="contact-direct">
             <p>{t("form.direct")}</p>
-            <a className="contact-email" href={`mailto:${profile.email}`}>
-              {profile.email} ↗
-            </a>
+            <div className="contact-emails">
+              {profile.emails.map((address) => (
+                <a
+                  key={address}
+                  className="contact-email"
+                  href={`mailto:${address}`}
+                >
+                  {address} ↗
+                </a>
+              ))}
+            </div>
             <p>{t("footer.based")}</p>
             <Link className="text-link" href="/pricing">
               {t("pricing.view")} ↗

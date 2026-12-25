@@ -50,6 +50,17 @@ for (const width of [320, 390, 768, 1440]) {
       ).toBeLessThanOrEqual(width + 1);
     }
     await page.goto("/en/contact");
+    for (const address of [
+      "francisjac21@gmail.com",
+      "dev@justcisco.business",
+    ]) {
+      await expect(
+        page.locator(`.contact-emails a[href="mailto:${address}"]`),
+      ).toBeVisible();
+      await expect(
+        page.locator(`.footer-emails a[href="mailto:${address}"]`),
+      ).toBeVisible();
+    }
     await fs.mkdir("tmp/portrait-contact-qa", { recursive: true });
     await page.screenshot({
       path: `tmp/portrait-contact-qa/contact-${width}.png`,

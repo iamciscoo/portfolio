@@ -84,7 +84,8 @@ export function addPage(doc, font, contact) {
   rule(page, 773);
   rule(page, 49);
   // Stable contact details make the downloaded file useful away from the website.
-  page.drawText(`${contact.email}  |  WhatsApp +${contact.whatsapp}`, {
+  const emails = (contact.emails ?? [contact.email]).join("  |  ");
+  page.drawText(`${emails}  |  WhatsApp +${contact.whatsapp}`, {
     x: margin,
     y: 30,
     size: 8.5,

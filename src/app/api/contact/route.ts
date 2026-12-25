@@ -72,7 +72,11 @@ export async function POST(request: Request) {
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) return reply("required", 400);
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
+  const recipients = (process.env.CONTACT_TO_EMAIL || "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  const to = recipients.length > 1 ? recipients : recipients[0];
   const from = "Cisco Portfolio <onboarding@resend.dev>";
   if (!apiKey || !to) return reply("unavailable", 503);
   try {
