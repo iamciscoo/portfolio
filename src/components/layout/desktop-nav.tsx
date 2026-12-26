@@ -8,7 +8,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 export const portfolioLinks = [
   ["about", "/about"],
   ["projects", "/projects"],
-  ["studio", "/studio"],
+  ["skills", "/skills"],
   ["journey", "/journey"],
   ["services", "/services"],
   ["pricing", "/pricing"],

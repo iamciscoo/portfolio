@@ -18,6 +18,9 @@ export async function ProjectExhibits({ locale }: { locale: Locale }) {
       label={text(showcase.projects, locale)}
       previous={text(showcase.previous, locale)}
       next={text(showcase.next, locale)}
+      autoGlide
+      pauseLabel={t("skills.sphere.pause")}
+      playLabel={t("skills.sphere.play")}
     >
       {projects.map((project) => (
         <ProjectScene

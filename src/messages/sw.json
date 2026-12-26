@@ -4,6 +4,7 @@
     "about": "Kunihusu",
     "journey": "Safari yangu",
     "projects": "Miradi",
+    "skills": "Ujuzi",
     "studio": "Studio ya Ubunifu",
     "services": "Huduma",
     "contact": "Mawasiliano",
@@ -83,6 +84,8 @@
     "journeyIntro": "Elimu, uzoefu wa vitendo, na kazi za bidhaa zinazounda namna ninavyojenga.",
     "projects": "Tovuti nilizofanyia kazi.",
     "projectsIntro": "Fahamu majukwaa na tovuti nilizofanyia kazi, matumizi yake na mchango wangu kwa kila mradi.",
+    "skills": "Ujuzi, teknolojia\nna zana.",
+    "skillsIntro": "Tufe la 3D la teknolojia, ramani halisi ya GitHub na nyanja za uhandisi wa programu.",
     "studio": "Ulimwengu mdogo.\nUwezekano mkubwa.",
     "studioIntro": "Sekta tisa. Utambulisho tisa. Jaribu dhana za tovuti ninazoweza kurekebisha kwa biashara yako.",
     "services": "Unahitaji tovuti?\nKompyuta inakusumbua?",
@@ -342,6 +345,10 @@
       "title": "Miradi ya Tovuti | Francis Mwambene",
       "description": "Fahamu kazi yangu kwenye Nashivai Safaris, International Scholarship Gateway, GloboExpats na iPhone Service TZ, na viungo vya tovuti halisi."
     },
+    "skills": {
+      "title": "Ujuzi, Teknolojia na Shughuli za GitHub | Francis Mwambene",
+      "description": "Chunguza teknolojia za full-stack za Francis Mwambene katika tufe la 3D, nyanja za uhandisi na ramani halisi ya michango ya GitHub."
+    },
     "studio": {
       "title": "Dhana za Muundo wa Tovuti | Cisco Studio",
       "description": "Jaribu dhana tisa za tovuti za migahawa, mitindo, ujenzi, ushauri, maduka na utalii. Tuongee kuhusu tovuti inayolingana na biashara yako."
@@ -389,5 +396,56 @@
     "close": "Funga",
     "likeComment": "Penda maoni haya",
     "noComments": "Bado hakuna maoni. Anzisha mazungumzo."
+  },
+  "skills": {
+    "title": "Teknolojia, zana\nna ujenzi wa kila siku.",
+    "homeTitle": "Ujuzi na teknolojia.",
+    "viewPage": "Ujuzi wote na GitHub",
+    "intro": "Zungusha tufe la 3D au telezesha orodha ya zana kuona teknolojia ninazotumia kujenga mifumo.",
+    "githubCta": "Tazama GitHub",
+    "slidePrev": "Sogeza kushoto",
+    "slideNext": "Sogeza kulia",
+    "page": {
+      "disciplinesTitle": "Nyanja na uwezo.",
+      "disciplinesBody": "Namna zana hizi zinavyounganika kuanzia kiolesura, seva na miundombinu hadi utoaji wa bidhaa."
+    },
+    "filterLabel": "Chuja teknolojia kwa kundi",
+    "stackListLabel": "Chagua teknolojia kukagua",
+    "usedIn": "Inatumika katika",
+    "categories": {
+      "all": "Zote",
+      "frontend": "Frontend",
+      "backend": "Backend na data",
+      "infra": "Wingu na seva",
+      "tooling": "Zana na QA"
+    },
+    "sphere": {
+      "region": "Tufe shirikishi la teknolojia la 3D",
+      "dragHint": "Buruta kuzungusha · Gusa kukagua",
+      "pause": "Simamisha mzunguko",
+      "play": "Endeleza mzunguko"
+    },
+    "gitMap": {
+      "eyebrow": "SHUGHULI ZA GITHUB",
+      "title": "Ramani ya michango ya GitHub",
+      "unavailable": "Ramani ya shughuli haijapatikana sasa. Tembelea GitHub moja kwa moja kuona michango ya hivi karibuni.",
+      "contributionsLabel": "michango",
+      "lastYear": "katika mwaka uliopita",
+      "lastYearShort": "Mwaka huu",
+      "inYear": "mwaka {year}",
+      "yearFilter": "Chagua kipindi cha michango",
+      "gridLabel": "Kalenda ya michango ya GitHub ya {username} {period}",
+      "inspectHint": "Gusa au pitisha kielekezi kwenye mraba kuona michango ya siku hiyo.",
+      "less": "Chache",
+      "more": "Zaidi",
+      "dayNone": "Hakuna michango tarehe {date}",
+      "dayOne": "Mchango 1 tarehe {date}",
+      "dayMany": "Michango {count} tarehe {date}",
+      "statTotal": "Jumla ya michango",
+      "statActiveDays": "Siku hai",
+      "statStreak": "Mfululizo mrefu",
+      "statPeak": "Siku yenye kazi nyingi",
+      "daysCount": "Siku {count}"
+    }
   }
 }

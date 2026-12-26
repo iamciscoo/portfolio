@@ -30,6 +30,7 @@ describe("search metadata", () => {
         "about",
         "journey",
         "projects",
+        "skills",
         "studio",
         "services",
         "pricing",
@@ -83,7 +84,7 @@ describe("search metadata", () => {
 
   it("lists every indexable localized route and omits noindex demo pages", async () => {
     const entries = await sitemap();
-    expect(entries).toHaveLength((9 + projects.length) * locales.length);
+    expect(entries).toHaveLength((10 + projects.length) * locales.length);
     expect(new Set(entries.map((entry) => entry.url)).size).toBe(
       entries.length,
     );

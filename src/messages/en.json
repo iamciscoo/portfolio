@@ -4,6 +4,7 @@
     "about": "About",
     "journey": "Journey",
     "projects": "Work",
+    "skills": "Skills",
     "studio": "Design Studio",
     "services": "Services",
     "contact": "Contact",
@@ -83,6 +84,8 @@
     "journeyIntro": "The education, practical experience, and product work shaping how I build.",
     "projects": "Websites I've worked on.",
     "projectsIntro": "Explore the platforms and websites I’ve worked on, what they do, and my contribution to each.",
+    "skills": "Skills, stack,\nand open code.",
+    "skillsIntro": "Interactive 3D tech map, live GitHub activity, and engineering disciplines.",
     "studio": "Small worlds.\nBig possibilities.",
     "studioIntro": "Nine industries. Nine identities. Explore working website concepts that I can adapt for your business.",
     "services": "Need a website?\nComputer giving you trouble?",
@@ -342,6 +345,10 @@
       "title": "Web Development Projects | Francis Mwambene",
       "description": "Explore my work on Nashivai Safaris, International Scholarship Gateway, GloboExpats, and iPhone Service TZ, with case studies and live links."
     },
+    "skills": {
+      "title": "Skills, Tech Stack & GitHub Activity | Francis Mwambene",
+      "description": "Explore Francis Mwambene's interactive 3D tech stack, full-stack web engineering disciplines, tools, and live GitHub contribution map."
+    },
     "studio": {
       "title": "Website Design Concepts | Cisco Studio",
       "description": "Explore nine interactive websites, from a Tanzanian tour company to a record shop and a florist. Try a design for your business."
@@ -389,5 +396,56 @@
     "close": "Close",
     "likeComment": "Like this comment",
     "noComments": "No comments yet. Start the thread."
+  },
+  "skills": {
+    "title": "Stack, tools,\nand daily craft.",
+    "homeTitle": "Skills & stack.",
+    "viewPage": "All skills & GitHub",
+    "intro": "Drag the 3D sphere or slide through the stack to explore the technologies I build with.",
+    "githubCta": "Explore GitHub",
+    "slidePrev": "Scroll left",
+    "slideNext": "Scroll right",
+    "page": {
+      "disciplinesTitle": "Disciplines & capabilities.",
+      "disciplinesBody": "How these tools connect across frontend interfaces, backend systems, infrastructure, and delivery."
+    },
+    "filterLabel": "Filter technologies by discipline",
+    "stackListLabel": "Select a technology to inspect",
+    "usedIn": "Seen in",
+    "categories": {
+      "all": "All",
+      "frontend": "Frontend",
+      "backend": "Backend & data",
+      "infra": "Cloud & infra",
+      "tooling": "Workflow & QA"
+    },
+    "sphere": {
+      "region": "Interactive 3D technology sphere",
+      "dragHint": "Drag to spin · Tap to inspect",
+      "pause": "Pause rotation",
+      "play": "Resume rotation"
+    },
+    "gitMap": {
+      "eyebrow": "GITHUB ACTIVITY",
+      "title": "GitHub contribution map",
+      "unavailable": "Live contribution activity could not be loaded right now. Visit GitHub directly to inspect recent commits.",
+      "contributionsLabel": "contributions",
+      "lastYear": "in the last year",
+      "lastYearShort": "Last year",
+      "inYear": "in {year}",
+      "yearFilter": "Choose contribution period",
+      "gridLabel": "GitHub contribution calendar for {username} {period}",
+      "inspectHint": "Hover or select any square to inspect daily contributions.",
+      "less": "Less",
+      "more": "More",
+      "dayNone": "No contributions on {date}",
+      "dayOne": "1 contribution on {date}",
+      "dayMany": "{count} contributions on {date}",
+      "statTotal": "Total commits & PRs",
+      "statActiveDays": "Active days",
+      "statStreak": "Longest streak",
+      "statPeak": "Busiest day",
+      "daysCount": "{count} days"
+    }
   }
 }

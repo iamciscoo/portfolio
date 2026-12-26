@@ -90,6 +90,7 @@ export const projects = [
     roleConfirmed: true,
     github: null as string | null,
   },
+  nashivaiSafaris,
   {
     slug: "iphone-service-tz",
     name: "iPhone Service TZ",
@@ -178,5 +179,4 @@ export const projects = [
     github: null as string | null,
   },
   isgScholarship,
-  nashivaiSafaris,
 ] as const;

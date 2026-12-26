@@ -6,7 +6,7 @@
   overflow: hidden;
   background: #071322;
   color: #f7f8fa;
-  min-height: min(840px, calc(100svh - 90px));
+  min-height: calc(100dvh - 72px);
 }
 .cinematic-hero .hero-photo-print {
   position: absolute;

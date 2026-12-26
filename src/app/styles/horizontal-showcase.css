@@ -36,10 +36,15 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: var(--muted) transparent;
-  padding: 4px 2px 22px;
+  scrollbar-width: none;
+  padding: 4px 2px 12px;
   align-items: start;
+}
+.showcase-rail::-webkit-scrollbar {
+  display: none;
+}
+.showcase-rail[data-gliding="true"] {
+  scroll-snap-type: none;
 }
 .showcase-rail > article {
   scroll-snap-align: start;

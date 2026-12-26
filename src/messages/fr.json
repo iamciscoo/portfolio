@@ -4,6 +4,7 @@
     "about": "À propos",
     "journey": "Parcours",
     "projects": "Projets",
+    "skills": "Compétences",
     "studio": "Studio créatif",
     "services": "Services",
     "contact": "Contact",
@@ -83,6 +84,8 @@
     "journeyIntro": "Les études, l’expérience pratique et les produits qui façonnent ma façon de créer.",
     "projects": "Les sites sur lesquels j’ai travaillé.",
     "projectsIntro": "Découvrez les plateformes et sites sur lesquels j’ai travaillé, à quoi ils servent et ce que j’ai réalisé sur chacun.",
+    "skills": "Compétences, stack\net outils.",
+    "skillsIntro": "Sphère 3D des technologies, activité GitHub en direct et domaines d’ingénierie.",
     "studio": "De petits univers.\nDe grandes possibilités.",
     "studioIntro": "Neuf secteurs, neuf identités. Explorez des concepts interactifs que je peux adapter à votre activité.",
     "services": "Besoin d’un site ?\nUn souci avec votre PC ?",
@@ -342,6 +345,10 @@
       "title": "Projets de développement web | Francis Mwambene",
       "description": "Découvrez mon travail sur Nashivai Safaris, International Scholarship Gateway, GloboExpats et iPhone Service TZ, avec études de cas et liens."
     },
+    "skills": {
+      "title": "Compétences, Stack et Activité GitHub | Francis Mwambene",
+      "description": "Explorez la sphère 3D des technologies de Francis Mwambene, ses domaines full-stack, ses outils et sa carte de contributions GitHub."
+    },
     "studio": {
       "title": "Concepts de sites web | Cisco Studio",
       "description": "Essayez neuf concepts interactifs pour la restauration, la mode, la construction, le conseil, le commerce et le tourisme. Discutons d’un site pour votre activité."
@@ -389,5 +396,56 @@
     "close": "Fermer",
     "likeComment": "Aimer ce commentaire",
     "noComments": "Aucun commentaire pour l’instant. Lancez la discussion."
+  },
+  "skills": {
+    "title": "Stack, outils\net pratique quotidienne.",
+    "homeTitle": "Compétences et stack.",
+    "viewPage": "Toutes les compétences",
+    "intro": "Faites pivoter la sphère 3D ou faites défiler la liste pour découvrir les technologies que j’utilise.",
+    "githubCta": "Explorer GitHub",
+    "slidePrev": "Défiler vers la gauche",
+    "slideNext": "Défiler vers la droite",
+    "page": {
+      "disciplinesTitle": "Domaines et savoir-faire.",
+      "disciplinesBody": "Comment ces outils s’articulent entre interfaces, systèmes backend, infrastructure et livraison."
+    },
+    "filterLabel": "Filtrer les technologies par domaine",
+    "stackListLabel": "Sélectionner une technologie à inspecter",
+    "usedIn": "Utilisé dans",
+    "categories": {
+      "all": "Tout",
+      "frontend": "Frontend",
+      "backend": "Backend et données",
+      "infra": "Cloud et infra",
+      "tooling": "Workflow et QA"
+    },
+    "sphere": {
+      "region": "Sphère 3D interactive des technologies",
+      "dragHint": "Glisser pour pivoter · Cliquer pour inspecter",
+      "pause": "Mettre la rotation en pause",
+      "play": "Reprendre la rotation"
+    },
+    "gitMap": {
+      "eyebrow": "ACTIVITÉ GITHUB",
+      "title": "Carte des contributions GitHub",
+      "unavailable": "L’activité en direct n’a pas pu être chargée. Consultez GitHub directement pour voir mes derniers commits.",
+      "contributionsLabel": "contributions",
+      "lastYear": "sur les 12 derniers mois",
+      "lastYearShort": "12 mois",
+      "inYear": "en {year}",
+      "yearFilter": "Choisir une période de contributions",
+      "gridLabel": "Calendrier des contributions GitHub de {username} {period}",
+      "inspectHint": "Survolez ou sélectionnez une case pour voir l’activité du jour.",
+      "less": "Moins",
+      "more": "Plus",
+      "dayNone": "Aucune contribution le {date}",
+      "dayOne": "1 contribution le {date}",
+      "dayMany": "{count} contributions le {date}",
+      "statTotal": "Contributions totales",
+      "statActiveDays": "Jours actifs",
+      "statStreak": "Plus longue série",
+      "statPeak": "Jour le plus actif",
+      "daysCount": "{count} jours"
+    }
   }
 }

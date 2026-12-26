@@ -1,27 +1,29 @@
 .case-header {
-  padding: 65px 0 45px;
+  padding: clamp(20px, 2.5vw, 30px) 0 clamp(16px, 2vw, 22px);
 }
 .case-header h1 {
-  margin: 35px 0 20px;
+  font-size: clamp(34px, 4.4vw, 58px);
+  margin: 14px 0 8px;
 }
 .case-header > p {
-  font-size: clamp(20px, 3vw, 36px);
-  letter-spacing: -0.035em;
+  font-size: clamp(17px, 2vw, 23px);
+  letter-spacing: -0.025em;
+  max-width: 60ch;
 }
 .case-meta {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  gap: 40px;
-  margin: 40px 0;
+  gap: 24px;
+  margin: 18px 0 0;
   align-items: end;
 }
 .case-meta p {
   font-size: 12px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 .case-cover {
   background: var(--surface);
-  padding: 35px;
+  padding: clamp(12px, 1.8vw, 20px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
@@ -32,8 +34,8 @@
 .case-section {
   display: grid;
   grid-template-columns: 0.7fr 1.3fr;
-  gap: 70px;
-  padding: 70px 0;
+  gap: 56px;
+  padding: 48px 0;
   border-bottom: 1px solid var(--line);
 }
 .case-section h2 {

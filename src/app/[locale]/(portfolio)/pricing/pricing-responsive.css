@@ -28,10 +28,10 @@
     gap: 28px;
   }
   .pricing-intro h1 {
-    font-size: clamp(36px, 8vw, 52px);
+    font-size: clamp(32px, 7.6vw, 44px);
   }
   .pricing-intro-grid {
-    margin-block: 24px 32px;
+    margin-block: 14px 20px;
   }
   .pricing-meta {
     gap: 12px 20px;
@@ -40,7 +40,7 @@
     margin-inline-start: 0;
   }
   .pricing-page {
-    padding-top: 36px;
+    padding-top: 20px;
   }
   .pricing-intro-grid p {
     font-size: 15px;

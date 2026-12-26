@@ -16,24 +16,24 @@ test("homepage rails are compact and can be browsed with buttons and keyboard", 
     .poll(() => rail.evaluate((el) => el.scrollLeft))
     .toBeGreaterThan(100);
   await expect(
+    showcase.getByRole("link", {
+      name: "Nashivai Safaris - See how I built it",
+    }),
+  ).toBeInViewport();
+  await expect(
     showcase.getByRole("button", { name: "Next website" }),
   ).toBeEnabled();
   await showcase.getByRole("button", { name: "Next website" }).click();
   await expect(
     showcase.getByRole("button", { name: "Next website" }),
   ).toBeEnabled();
-  await expect(
-    showcase.getByRole("link", {
-      name: "International Scholarship Gateway - See how I built it",
-    }),
-  ).toBeInViewport();
   await showcase.getByRole("button", { name: "Next website" }).click();
   await expect(
     showcase.getByRole("button", { name: "Next website" }),
   ).toBeDisabled();
   await expect(
     showcase.getByRole("link", {
-      name: "Nashivai Safaris - See how I built it",
+      name: "International Scholarship Gateway - See how I built it",
     }),
   ).toBeInViewport();
   await showcase.getByRole("button", { name: "Previous website" }).click();

@@ -1,0 +1,922 @@
+/* Tighter homepage vertical rhythm */
+.home-flow .work-section {
+  padding: 20px 0 54px;
+}
+
+.home-flow .section-heading {
+  margin-bottom: 24px;
+}
+
+.home-flow .showcase-offer {
+  margin-top: 18px;
+  padding-top: 18px;
+}
+
+.home-flow .studio-section {
+  padding: 58px 0;
+}
+
+.home-flow .journey-preview {
+  padding: 52px 0 56px;
+  gap: 48px;
+}
+
+.home-flow .journey-preview h2 {
+  margin: 0 0 22px;
+}
+
+.home-flow .mini-milestone {
+  padding: 16px 0;
+}
+
+.home-flow .services-preview {
+  padding: 12px 0 48px;
+}
+
+.home-flow .service-row {
+  padding: 20px 0;
+}
+
+.home-flow .software-support {
+  padding-block: 48px;
+  margin-bottom: 44px;
+  gap: 48px;
+}
+
+.home-flow .pricing-preview {
+  padding-block: 36px;
+}
+
+.home-flow .pricing-preview h2 {
+  margin-top: 0;
+}
+
+.home-flow .contact-band.personal-contact {
+  padding-block: 52px;
+}
+
+/* Compact top header on /skills so the 3D sphere and stack appear on initial load */
+.skills-page .page-heading {
+  padding-block: clamp(14px, 1.8vw, 22px) clamp(14px, 1.6vw, 20px);
+}
+
+.skills-page .page-heading .eyebrow {
+  margin-bottom: 6px;
+}
+
+.skills-page .page-heading:not(.illustrated) h1 {
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1.08;
+  white-space: normal;
+}
+
+.skills-page .page-heading:not(.illustrated) p {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* Interactive 3D tech constellation, categorized stack, and live GitHub map */
+.skills-showcase.is-home {
+  padding: 46px 0 54px;
+  border-top: 1px solid var(--line);
+}
+
+.skills-showcase.is-page {
+  padding: 0 0 56px;
+}
+
+.skills-home-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px 28px;
+  margin-bottom: 24px;
+}
+
+.skills-home-head h2 {
+  margin: 0;
+}
+
+.skills-constellation-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: clamp(22px, 3.2vw, 44px);
+  align-items: stretch;
+}
+
+.skills-explorer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Desktop wraps full filter & chip grids cleanly; mobile turns both into horizontal sliders */
+.pill-slider {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pill-slider-track {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+}
+
+.pill-slider-track::-webkit-scrollbar {
+  display: none;
+}
+
+.pill-slider-btn {
+  display: none;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background-color: var(--bg);
+  color: var(--text);
+  place-items: center;
+  padding: 0;
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 140ms ease;
+}
+
+.pill-slider-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.pill-slider-btn:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+/* Instant color switch avoids mid-transition contrast drops on toggle buttons. */
+.skills-filter-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background-color: transparent;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 140ms ease;
+}
+
+.skills-filter-btn:active {
+  transform: scale(0.97);
+}
+
+.skills-filter-btn[aria-pressed="true"] {
+  background-color: var(--button);
+  border-color: var(--button);
+  color: var(--button-text);
+}
+
+.skills-filter-count {
+  font-family: monospace;
+  font-size: 10px;
+  opacity: 0.72;
+}
+
+.skills-inspector {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.skills-inspector-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.skills-inspector-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.skills-inspector-icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.skills-inspector-cat {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: light-dark(#294fb9, #a9c0ff);
+  margin-bottom: 2px;
+}
+
+.skills-inspector-head h3 {
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.skills-inspector-copy {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.skill-chip {
+  flex-shrink: 0;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 140ms ease;
+}
+
+.skill-chip:active {
+  transform: scale(0.97);
+}
+
+.skill-chip[aria-pressed="true"] {
+  background-color: var(--button);
+  border-color: var(--button);
+  color: var(--button-text);
+}
+
+.skill-chip-icon {
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.skill-chip-icon img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+:root[data-theme="dark"] [data-invert-dark="true"] img {
+  filter: brightness(0) invert(0.94);
+}
+
+:root[data-theme="light"] .skill-chip[aria-pressed="true"] [data-invert-dark="true"] img {
+  filter: brightness(0) invert(0.94);
+}
+
+:root[data-theme="dark"] .skill-chip[aria-pressed="true"] [data-invert-dark="true"] img {
+  filter: brightness(0);
+}
+
+/* 3D Spinning Constellation Stage */
+.tech-sphere-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 370px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background-color: var(--surface);
+  background-image: radial-gradient(
+    circle,
+    rgba(32, 34, 36, 0.14) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  display: grid;
+  place-items: center;
+}
+
+.skills-showcase.is-page .tech-sphere-stage {
+  min-height: 410px;
+}
+
+:root[data-theme="dark"] .tech-sphere-stage {
+  background-color: #131518;
+  background-image: radial-gradient(
+    circle,
+    rgba(239, 239, 235, 0.14) 1px,
+    transparent 1px
+  );
+}
+
+.tech-sphere-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.tech-sphere-stage[data-hovering="true"] .tech-sphere-canvas {
+  cursor: pointer;
+}
+
+.tech-sphere-stage[data-dragging="true"] .tech-sphere-canvas {
+  cursor: grabbing;
+}
+
+.tech-sphere-hud {
+  position: absolute;
+  inset: auto 12px 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.tech-sphere-hint {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+}
+
+.tech-sphere-toggle {
+  pointer-events: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 140ms ease;
+}
+
+.tech-sphere-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Live GitHub Contribution Map (scales down smoothly to fit 320px+ with zero scroll) */
+.git-map-section {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+
+.git-map-section.is-compact {
+  margin-top: 28px;
+  padding-top: 24px;
+}
+
+.git-map-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 16px;
+}
+
+.git-map-headline h3 {
+  margin-top: 6px;
+  font-size: clamp(20px, 2.5vw, 30px);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.git-map-section.is-compact .git-map-headline h3 {
+  margin-top: 0;
+  font-size: clamp(19px, 2.2vw, 26px);
+}
+
+.git-map-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.git-map-period {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.git-map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.git-map-years {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  gap: 2px;
+}
+
+.git-year-btn {
+  min-height: 28px;
+  padding: 4px 11px;
+  border: 0;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.git-year-btn:active {
+  transform: scale(0.97);
+}
+
+.git-year-btn[aria-pressed="true"] {
+  background-color: var(--button);
+  color: var(--button-text);
+}
+
+.git-profile-link {
+  white-space: nowrap;
+}
+
+.git-map-frame {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 16px 18px 14px;
+  min-width: 0;
+}
+
+.git-map-board {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.git-map-weekdays {
+  display: grid;
+  grid-template-rows: 16px repeat(7, 1fr);
+  gap: clamp(1px, 0.28vw, 3px);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  align-items: center;
+}
+
+.git-weekday-head {
+  display: block;
+}
+
+.git-map-track {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.git-map-months {
+  display: grid;
+  gap: clamp(1px, 0.28vw, 3px);
+  align-items: end;
+  font-size: clamp(9px, 1vw, 11px);
+  font-weight: 600;
+  color: var(--muted);
+  min-height: 15px;
+}
+
+.git-map-months span {
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.git-map-weeks {
+  display: grid;
+  gap: clamp(1px, 0.28vw, 3px);
+  width: 100%;
+}
+
+.git-map-week {
+  display: grid;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: clamp(1px, 0.28vw, 3px);
+  min-width: 0;
+}
+
+.git-cell,
+.git-cell-pad {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  border-radius: clamp(1px, 0.24vw, 3px);
+}
+
+.git-cell {
+  border: 0;
+  padding: 0;
+  background: var(--git-0);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  transition: transform 120ms ease-out;
+}
+
+:root,
+:root[data-theme="light"] {
+  --git-0: #e0dfd9;
+  --git-1: #b5e4c0;
+  --git-2: #66c17f;
+  --git-3: #2e934d;
+  --git-4: #1a6131;
+}
+
+:root[data-theme="dark"] {
+  --git-0: #26292e;
+  --git-1: #163e28;
+  --git-2: #1e683d;
+  --git-3: #2f9f5b;
+  --git-4: #4cd67d;
+}
+
+:root[data-theme="dark"] .git-cell {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.git-cell[data-level="1"],
+.git-legend-swatch[data-level="1"] {
+  background: var(--git-1);
+}
+
+.git-cell[data-level="2"],
+.git-legend-swatch[data-level="2"] {
+  background: var(--git-2);
+}
+
+.git-cell[data-level="3"],
+.git-legend-swatch[data-level="3"] {
+  background: var(--git-3);
+}
+
+.git-cell[data-level="4"],
+.git-legend-swatch[data-level="4"] {
+  background: var(--git-4);
+}
+
+.git-cell[data-active="true"],
+.git-cell:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  position: relative;
+  z-index: 2;
+}
+
+.git-map-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.git-map-readout {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  min-height: 18px;
+}
+
+.git-map-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.git-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--git-0);
+  display: inline-block;
+}
+
+.git-map-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 22px 0 0;
+}
+
+.git-map-stats > div {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.git-map-stats dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.git-map-stats dd {
+  margin: 6px 0 0;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.git-map-empty {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Dedicated /skills page disciplines section */
+.skills-disciplines {
+  padding: 52px 0 68px;
+  border-top: 1px solid var(--line);
+}
+
+.skills-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 32px;
+}
+
+.skills-subhead h2 {
+  font-size: clamp(28px, 3.6vw, 48px);
+  margin: 0;
+}
+
+.skills-subhead p {
+  max-width: 56ch;
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+.skills-discipline-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.skills-discipline-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skills-discipline-card h3 {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+.skills-capability-list {
+  margin: 0;
+  padding: 0 0 0 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.skills-discipline-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.skills-tool-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skills-filter-btn:not([aria-pressed="true"]):hover,
+  .skill-chip:not([aria-pressed="true"]):hover,
+  .pill-slider-btn:not(:disabled):hover,
+  .tech-sphere-toggle:hover {
+    border-color: var(--accent);
+    background-color: var(--raised);
+  }
+  .git-year-btn:not([aria-pressed="true"]):hover {
+    color: var(--text);
+  }
+  .git-cell:hover {
+    transform: scale(1.22);
+  }
+}
+
+@media (max-width: 960px) {
+  .skills-constellation-grid {
+    grid-template-columns: 1fr;
+  }
+  .tech-sphere-stage,
+  .skills-showcase.is-page .tech-sphere-stage {
+    order: -1;
+    min-height: 320px;
+  }
+  .skills-discipline-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .pill-slider-track {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding: 2px 1px;
+  }
+  .pill-slider-btn {
+    display: grid;
+  }
+  .pill-slider[data-fade-right="true"]:not([data-fade-left="true"]) .pill-slider-track {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
+  }
+  .pill-slider[data-fade-left="true"]:not([data-fade-right="true"]) .pill-slider-track {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 26px);
+    mask-image: linear-gradient(to right, transparent, #000 26px);
+  }
+  .pill-slider[data-fade-left="true"][data-fade-right="true"] .pill-slider-track {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 22px,
+      #000 calc(100% - 22px),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 22px,
+      #000 calc(100% - 22px),
+      transparent
+    );
+  }
+  .home-flow .work-section {
+    padding: 24px 0 38px;
+  }
+  .home-flow .studio-section {
+    padding: 44px 0;
+  }
+  .home-flow .journey-preview {
+    padding: 40px 0 44px;
+    gap: 24px;
+  }
+  .home-flow .services-preview {
+    padding: 0 0 38px;
+  }
+  .home-flow .software-support {
+    padding-block: 38px;
+    margin-bottom: 34px;
+  }
+  .home-flow .contact-band.personal-contact {
+    padding-block: 42px;
+  }
+  .skills-showcase.is-home {
+    padding: 36px 0 42px;
+  }
+  .skills-home-head {
+    margin-bottom: 18px;
+  }
+  .tech-sphere-stage,
+  .skills-showcase.is-page .tech-sphere-stage {
+    min-height: 286px;
+  }
+  .skills-inspector {
+    padding: 14px;
+  }
+  .git-map-section {
+    margin-top: 28px;
+    padding-top: 22px;
+  }
+  .git-map-frame {
+    padding: 12px 10px 10px;
+  }
+  .git-map-board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .git-map-weekdays {
+    display: none;
+  }
+  .git-map-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .skills-disciplines {
+    padding: 40px 0 48px;
+  }
+  .skills-discipline-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .git-map-months span:nth-child(even) {
+    display: none;
+  }
+  .tech-sphere-stage,
+  .skills-showcase.is-page .tech-sphere-stage {
+    min-height: 266px;
+  }
+  .skills-filter-btn {
+    padding: 5px 11px;
+    font-size: 11px;
+  }
+  .skill-chip {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+  .git-year-btn {
+    padding: 4px 9px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-filter-btn:active,
+  .skill-chip:active,
+  .pill-slider-btn:active,
+  .git-year-btn:active,
+  .tech-sphere-toggle:active,
+  .git-cell:hover {
+    transform: none;
+  }
+}
