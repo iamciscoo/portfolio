@@ -116,6 +116,7 @@
     "education": "Education platform",
     "marketplace": "Marketplace",
     "travel": "Travel platform",
+    "streaming": "Streaming platform",
     "challenge": "The problem worth solving",
     "contribution": "What I worked on",
     "technicalNote": "Implementation stack will be listed once confirmed. No technology is inferred from the public interface.",
@@ -343,7 +344,7 @@
     },
     "projects": {
       "title": "Web Development Projects | Francis Mwambene",
-      "description": "Explore my work on Nashivai Safaris, International Scholarship Gateway, GloboExpats, and iPhone Service TZ, with case studies and live links."
+      "description": "Explore my work on GloboExpats, Nashivai Safaris, Contigo, iPhone Service TZ, and International Scholarship Gateway, with case studies and live links."
     },
     "skills": {
       "title": "Skills, Tech Stack & GitHub Activity | Francis Mwambene",

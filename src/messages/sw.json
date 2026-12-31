@@ -116,6 +116,7 @@
     "education": "Jukwaa la elimu",
     "marketplace": "Soko la mtandaoni",
     "travel": "Jukwaa la utalii",
+    "streaming": "Jukwaa la utiririshaji",
     "challenge": "Changamoto iliyohitaji suluhisho",
     "contribution": "Nilichofanyia kazi",
     "technicalNote": "Teknolojia zitaorodheshwa baada ya kuthibitishwa. Hazikadiriwi kutokana na muonekano wa tovuti.",
@@ -343,7 +344,7 @@
     },
     "projects": {
       "title": "Miradi ya Tovuti | Francis Mwambene",
-      "description": "Fahamu kazi yangu kwenye Nashivai Safaris, International Scholarship Gateway, GloboExpats na iPhone Service TZ, na viungo vya tovuti halisi."
+      "description": "Fahamu kazi yangu kwenye GloboExpats, Nashivai Safaris, Contigo, iPhone Service TZ na International Scholarship Gateway, na viungo halisi."
     },
     "skills": {
       "title": "Ujuzi, Teknolojia na Shughuli za GitHub | Francis Mwambene",

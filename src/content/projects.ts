@@ -1,4 +1,5 @@
 import { l } from "@/lib/localize";
+import { contigo } from "./project-contigo";
 import { isgScholarship } from "./project-isg-scholarship";
 import { nashivaiSafaris } from "./project-nashivai-safaris";
 
@@ -91,6 +92,7 @@ export const projects = [
     github: null as string | null,
   },
   nashivaiSafaris,
+  contigo,
   {
     slug: "iphone-service-tz",
     name: "iPhone Service TZ",

@@ -1,0 +1,91 @@
+import { l } from "@/lib/localize";
+
+const url = "https://watchcontigo.online/";
+
+export const contigo = {
+  slug: "contigo",
+  name: "Contigo",
+  category: "streaming",
+  year: "2027",
+  url,
+  source: url,
+  sourceDate: "01.01.2027",
+  color: "#ebe5f0",
+  cover: "/images/projects/contigo-desktop.webp",
+  mobile: "/images/projects/contigo-mobile.webp",
+  tagline: l(
+    "Watch movies and series together, in real-time sync.",
+    "Смотрите фильмы и сериалы вместе в реальном времени.",
+    "Tazama filamu na tamthilia pamoja kwa usawazishaji wa papo hapo.",
+    "Regardez films et séries ensemble, synchronisés en temps réel.",
+    "Ve películas y series en compañía, sincronizados en tiempo real.",
+  ),
+  intro: l(
+    "Contigo is a synchronized watch-party web app for streaming movies and series together with friends, featuring shared playback controls, live room chat and solo viewing handoff.",
+    "Contigo — веб-приложение для совместного просмотра фильмов и сериалов с друзьями в реальном времени: общее управление воспроизведением, чат комнаты и плавный переход в одиночный просмотр.",
+    "Contigo ni programu ya wavuti ya kutazama filamu na tamthilia pamoja na marafiki kwa usawazishaji wa moja kwa moja, ikiwa na udhibiti wa pamoja wa video, gumzo la chumba na hali ya kutazama pekee.",
+    "Contigo est une application web de visionnage partagé pour regarder films et séries entre amis en temps réel, avec commandes synchronisées, chat en direct et bascule fluide vers le mode solo.",
+    "Contigo es una aplicación web de visionado compartido para ver películas y series con amigos en tiempo real, con controles sincronizados, chat en directo y cambio fluido al modo en solitario.",
+  ),
+  problem: l(
+    "Watching a movie together from different places usually turns into counting down to press play and constantly pausing to re-sync timestamps. Viewers needed one room where playback stays aligned automatically, with room chat and catalogue discovery close at hand.",
+    "Совместный просмотр фильма на расстоянии обычно превращается в обратный отсчёт перед нажатием Play и постоянные паузы ради синхронизации времени. Зрителям нужна была единая комната, где воспроизведение держится в такт автоматически, а чат и каталог всегда под рукой.",
+    "Kutazama filamu pamoja ukiwa maeneo tofauti mara nyingi hubadilika kuwa kuhesabu kabla ya kubonyeza cheza na kusimamisha mara kwa mara kusawazisha muda. Watazamaji walihitaji chumba kimoja ambapo video hubaki sawa moja kwa moja, pamoja na gumzo na orodha ya filamu karibu.",
+    "Regarder un film ensemble à distance finit souvent en décompte pour appuyer sur lecture et en pauses répétées pour se resynchroniser. Les spectateurs avaient besoin d’une salle unique où la lecture reste alignée automatiquement, avec le chat et le catalogue à portée de main.",
+    "Ver una película juntos a distancia suele acabar en cuentas atrás para pulsar reproducir y pausas constantes para volver a sincronizar el minuto. Hacía falta una sala donde la reproducción se mantenga alineada de forma automática, con el chat y el catálogo siempre a mano.",
+  ),
+  role: l(
+    "Independent full-stack developer",
+    "Самостоятельный full-stack-разработчик",
+    "Msanidi pekee wa full-stack",
+    "Développeur full-stack indépendant",
+    "Desarrollador full-stack independiente",
+  ),
+  contributions: l(
+    "I designed and built the entire application independently, from the dark cinema interface and TMDB catalogue explorer to the real-time watch-party sync engine, room permissions, live chat and Appwrite Cloud backend.",
+    "Я самостоятельно спроектировал и разработал всё приложение — от тёмного кинематографичного интерфейса и каталога TMDB до движка синхронизации совместного просмотра, прав управления комнатой, чата и бэкенда на Appwrite Cloud.",
+    "Nilibuni na kujenga programu nzima mwenyewe, kuanzia kiolesura chenye mandhari ya sinema na katalogi ya TMDB hadi mfumo wa usawazishaji wa vyumba vya kutazama pamoja, ruhusa za mwenyeji, gumzo la moja kwa moja na mfumo wa nyuma wa Appwrite Cloud.",
+    "J’ai conçu et développé l’ensemble de l’application seul, de l’interface cinéma sombre et de l’explorateur de catalogue TMDB au moteur de synchronisation temps réel, aux permissions de salle, au chat en direct et au backend Appwrite Cloud.",
+    "Diseñé y desarrollé toda la aplicación de forma independiente, desde la interfaz oscura de cine y el explorador del catálogo TMDB hasta el motor de sincronización en tiempo real, los permisos de sala, el chat en directo y el backend en Appwrite Cloud.",
+  ),
+  approach: l(
+    "Keep the interface atmospheric and focused on the screen while making room creation effortless. Viewers can start a watch party with a shareable invite code, coordinate playback with a ready-to-play gate and host controls, or switch smoothly between a room and solo viewing without losing their place.",
+    "Сохранить атмосферу кинозала и фокус на экране, сделав создание комнаты делом пары секунд. Зрители запускают совместный просмотр по коду приглашения, координируют старт и права ведущего или свободно переключаются между комнатой и одиночным режимом без потери позиции.",
+    "Kuweka muonekano tulivu wenye hisia za sinema huku kuunda chumba kukiwa rahisi. Watazamaji wanaweza kuanzisha chumba kwa msimbo wa mwaliko, kuratibu uchezaji kwa udhibiti wa mwenyeji, au kuhama kirahisi kati ya chumba cha pamoja na kutazama pekee bila kupoteza mahali walipofika.",
+    "Préserver une atmosphère de salle de cinéma tout en rendant la création d’une salle immédiate. Les spectateurs lancent une séance avec un code d’invitation, coordonnent le départ avec les contrôles d’hôte, ou basculent entre salle partagée et mode solo sans perdre leur progression.",
+    "Mantener una atmósfera de cine centrada en la pantalla haciendo que crear una sala sea inmediato. Los usuarios inician una sesión con un código de invitación, coordinan la reproducción con controles de anfitrión o pasan del modo en grupo al modo en solitario sin perder el minuto.",
+  ),
+  features: [
+    l(
+      "Real-time watch-party rooms with invite codes, ready-to-play start and drift resync",
+      "Комнаты совместного просмотра с кодами приглашения, общим стартом и автосинхронизацией",
+      "Vyumba vya kutazama pamoja vyenye misimbo ya mwaliko, kuanza kwa pamoja na usawazishaji",
+      "Salles de visionnage temps réel avec codes d’invitation, départ groupé et resynchronisation",
+      "Salas en tiempo real con códigos de invitación, inicio conjunto y resincronización",
+    ),
+    l(
+      "Live room chat, participant presence and host playback permissions",
+      "Чат комнаты в реальном времени, список участников и права управления ведущего",
+      "Gumzo la moja kwa moja la chumba, orodha ya washiriki na ruhusa za mwenyeji",
+      "Chat de salle en direct, présence des participants et permissions de l’hôte",
+      "Chat de sala en directo, presencia de participantes y permisos del anfitrión",
+    ),
+    l(
+      "TMDB movie and series discovery with endless browsing, search and genre filters",
+      "Каталог фильмов и сериалов TMDB с бесконечной лентой, поиском и фильтрами по жанрам",
+      "Utafutaji wa filamu na tamthilia wa TMDB wenye vichujio vya aina na usogezaji endelevu",
+      "Catalogue films et séries TMDB avec exploration continue, recherche et filtres par genre",
+      "Descubrimiento de películas y series con TMDB, búsqueda y filtros por género",
+    ),
+    l(
+      "Watch Solo mode, seamless room handoff, favorites and continue-watching tracking",
+      "Режим одиночного просмотра, переход в комнату, избранное и продолжение просмотра",
+      "Hali ya kutazama pekee, kuhamia kwenye chumba, vipendwa na kuendelea ulipoishia",
+      "Mode solo, passage fluide vers une salle partagée, favoris et reprise de lecture",
+      "Modo en solitario, paso fluido a sala compartida, favoritos y seguimiento de progreso",
+    ),
+  ],
+  stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Appwrite"],
+  roleConfirmed: true,
+  github: null,
+} as const;

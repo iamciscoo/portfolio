@@ -75,7 +75,7 @@ test("sitemap advertises all languages and concept demos stay noindex", async ({
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.status()).toBe(200);
   const xml = await sitemap.text();
-  expect(xml.match(/<loc>/g)!.length).toBeGreaterThanOrEqual(65);
+  expect(xml.match(/<loc>/g)!.length).toBeGreaterThanOrEqual(70);
   expect(xml.match(/hreflang="x-default"/g)).toHaveLength(
     xml.match(/<loc>/g)!.length,
   );
@@ -83,6 +83,7 @@ test("sitemap advertises all languages and concept demos stay noindex", async ({
   for (const locale of locales) {
     expect(xml).toContain(`/${locale}/projects/isg-scholarship</loc>`);
     expect(xml).toContain(`/${locale}/projects/nashivai-safaris</loc>`);
+    expect(xml).toContain(`/${locale}/projects/contigo</loc>`);
   }
   expect(xml).not.toContain("/studio/restaurant");
   await page.goto("/en/studio/restaurant");

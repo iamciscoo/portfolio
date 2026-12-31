@@ -116,6 +116,7 @@
     "education": "Образовательная платформа",
     "marketplace": "Маркетплейс",
     "travel": "Платформа для путешествий",
+    "streaming": "Стриминг-платформа",
     "challenge": "Задача, которую стоило решить",
     "contribution": "Мой вклад",
     "technicalNote": "Стек будет указан после подтверждения. По внешнему виду сайта технологии не определяются.",
@@ -343,7 +344,7 @@
     },
     "projects": {
       "title": "Проекты веб-разработки | Фрэнсис Мвамбене",
-      "description": "Моя работа над Nashivai Safaris, International Scholarship Gateway, GloboExpats и iPhone Service TZ: кейсы и ссылки на работающие сайты."
+      "description": "Моя работа над GloboExpats, Nashivai Safaris, Contigo, iPhone Service TZ и International Scholarship Gateway: кейсы и ссылки на сайты."
     },
     "skills": {
       "title": "Навыки, стек и активность GitHub | Фрэнсис Мвамбене",

@@ -25,6 +25,15 @@ test("homepage rails are compact and can be browsed with buttons and keyboard", 
   ).toBeEnabled();
   await showcase.getByRole("button", { name: "Next website" }).click();
   await expect(
+    showcase.getByRole("link", {
+      name: "Contigo - See how I built it",
+    }),
+  ).toBeInViewport();
+  await expect(
+    showcase.getByRole("button", { name: "Next website" }),
+  ).toBeEnabled();
+  await showcase.getByRole("button", { name: "Next website" }).click();
+  await expect(
     showcase.getByRole("button", { name: "Next website" }),
   ).toBeEnabled();
   await showcase.getByRole("button", { name: "Next website" }).click();
@@ -40,6 +49,7 @@ test("homepage rails are compact and can be browsed with buttons and keyboard", 
   await expect(
     showcase.getByRole("button", { name: "Next website" }),
   ).toBeEnabled();
+  await showcase.getByRole("button", { name: "Previous website" }).click();
   await showcase.getByRole("button", { name: "Previous website" }).click();
   await showcase.getByRole("button", { name: "Previous website" }).click();
   await expect.poll(() => rail.evaluate((el) => el.scrollLeft)).toBeLessThan(2);

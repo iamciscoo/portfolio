@@ -21,11 +21,12 @@ test("desktop hero fills viewport, Nashivai is second, projects auto-glide conti
   await expect(nav.getByRole("link", { name: "Skills", exact: true })).toBeVisible();
   await expect(nav.getByRole("link", { name: "Design Studio", exact: true })).toHaveCount(0);
 
-  // Nashivai Safaris is in the second position in "A few things I've built".
+  // Nashivai Safaris is second and Contigo is third in "A few things I've built".
   const projectTitles = await page
     .locator("#selected-work .showcase-rail article h3")
     .allInnerTexts();
   expect(projectTitles[1]).toBe("Nashivai Safaris");
+  expect(projectTitles[2]).toBe("Contigo");
 
   // Native scrollbar is hidden on the showcase rail.
   await expect(page.locator("#selected-work .showcase-rail")).toHaveCSS(

@@ -19,9 +19,10 @@ const routes = [
   "/journey",
   "/projects",
   "/projects/globoexpats",
+  "/projects/nashivai-safaris",
+  "/projects/contigo",
   "/projects/iphone-service-tz",
   "/projects/isg-scholarship",
-  "/projects/nashivai-safaris",
   "/studio",
   "/services",
   "/contact",
@@ -123,15 +124,18 @@ test("project and timeline filters update their collections", async ({
   );
   await page.getByRole("button", { name: "Travel platform" }).click();
   await expect(page.locator(".project-card")).toHaveCount(1);
+  await expect(page.locator(".project-card")).toContainText("Nashivai Safaris");
+  await page.getByRole("button", { name: "Streaming platform" }).click();
+  await expect(page.locator(".project-card")).toHaveCount(1);
   await page
     .getByRole("link", {
-      name: "Nashivai Safaris",
+      name: "Contigo",
       exact: true,
     })
     .click();
-  await expect(page).toHaveURL(/\/en\/projects\/nashivai-safaris$/);
+  await expect(page).toHaveURL(/\/en\/projects\/contigo$/);
   await expect(
-    page.locator('.case-meta a[href="https://nashivaisafaris.com/"]'),
+    page.locator('.case-meta a[href="https://watchcontigo.online/"]'),
   ).toBeVisible();
   await page.goto("/en/journey");
   await page.getByRole("button", { name: "Education", exact: true }).click();

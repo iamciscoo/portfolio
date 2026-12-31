@@ -116,6 +116,7 @@
     "education": "Plataforma educativa",
     "marketplace": "Mercado digital",
     "travel": "Plataforma de viajes",
+    "streaming": "Plataforma de streaming",
     "challenge": "El problema que merece resolverse",
     "contribution": "Mi contribución",
     "technicalNote": "Las tecnologías se indicarán cuando estén confirmadas. No se deducen de la interfaz pública.",
@@ -343,7 +344,7 @@
     },
     "projects": {
       "title": "Proyectos de desarrollo web | Francis Mwambene",
-      "description": "Descubre mi trabajo en Nashivai Safaris, International Scholarship Gateway, GloboExpats y iPhone Service TZ, con casos y sitios publicados."
+      "description": "Descubre mi trabajo en GloboExpats, Nashivai Safaris, Contigo, iPhone Service TZ e International Scholarship Gateway, con casos y sitios en vivo."
     },
     "skills": {
       "title": "Habilidades, Stack y Actividad GitHub | Francis Mwambene",
